@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Check a profile against a printed sheet · Lightpress Printer Profiler Help</title>
+  <style>
+    :root { font: 100%/1.55 system-ui, sans-serif; color-scheme: light dark; }
+    body { max-width: 58rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; }
+    h1, h2 { line-height: 1.16; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .4em 0; }
+    h2 { margin: 2em 0 .5em; }
+    p, li, dd { max-width: 76ch; }
+    figure { margin: 1.1rem 0 1.6rem; }
+    img { display: block; max-width: 100%; height: auto; border: 1px solid GrayText; border-radius: .35rem; }
+    figcaption { margin-top: .45rem; font-size: .94rem; }
+    dt { font-weight: 650; margin-top: .5em; }
+    dd { margin-left: 0; }
+    footer { border-top: 1px solid GrayText; margin-top: 3rem; font-size: .94rem; }
+    @media print { body { max-width: none; padding: 0; } figure { break-inside: avoid; } h2 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Check a profile against a printed sheet</h1>
+  <p>How closely does your profile predict the colors on this print? Lightpress Printer Profiler takes the printer RGB for each measured patch, predicts its Lab color through the profile, and compares that prediction with the reading. The source of the sheet determines what you can conclude from the difference. <a href="#method">How the check works</a></p>
+  <p><strong>Before you start</strong>, open the project that holds the profile revision. Have the printed sheet’s identifier, print settings, measurement condition and TI3 readings handy. If the sheet still needs measuring, open <strong>“Measure &amp; review”</strong> and choose <strong>“Scan Chart…”</strong> with its matching TI2 target. <a href="#inputs">Input files</a></p>
+  <p>The four screenshots follow one six-patch sheet with example readings calculated for this guide. Each image links to a full-size view.</p>
+
+  <h2>1. Select the sheet and revision</h2>
+  <p>Open <strong>“Validate”</strong>. Under <strong>“Profile”</strong>, select the revision you want to check. Under <strong>“Measurements”</strong>, check the patch count and select the measurement set if several are available. The line below the checklist identifies the original build sheet when the project has that record. Once both inputs have a green check, choose <strong>“Compare with Readings”</strong>. <a href="#validate">Validate controls</a></p>
+  <p>If your check sheet and its readings are in separate files outside the project, choose <strong>“Import Verification…”</strong> for the selected revision. Open the sheet’s TI2 target first, then its TI3 readings. Lightpress Printer Profiler opens the source dialog in step 2 for you. <a href="#source-dialog">Verification import</a></p>
+  <figure><a href="select-sheet.png"><img src="select-sheet.png" alt="“Validate” shows six measured patches, “Printer profile · revision 1” selected, and “Compare with Readings” available."></a><figcaption>“Sheet 02.ti2” identifies the chart layout. All six patches have readings. Multiple prints can share this layout.</figcaption></figure>
+
+  <h2>2. Identify the physical print</h2>
+  <p>In the <strong>“Readings”</strong> menu on the <strong>“Profiles”</strong> page, choose <strong>“Record Source for A…”</strong>. Choose the description that matches what happened at the printer. For a newly printed sheet, choose <strong>“Separate print run · same condition”</strong> only if the printer, paper, media setting, quality, color-correction bypass and measurement condition match. Enter the sheet or job identifier in <strong>“Job reference”</strong>, then choose <strong>“Record source”</strong>. With two profiles on screen, use <strong>“Record Source for B…”</strong> to describe the sheet’s relationship to the second profile separately. <a href="#source-dialog">Print-source choices</a></p>
+  <figure><a href="record-source.png"><img src="record-source.png" alt="“Separate print run · same condition” is selected, with “Print trial · sheet 02” in “Job reference”."></a><figcaption><strong>“Rereading the same printed spots”</strong> identifies a second measurement of the original patches. <strong>“Other impression on the same run”</strong> identifies another copy from that run. <strong>“Source not recorded”</strong> leaves the print source unspecified.</figcaption></figure>
+
+  <h2>3. Read the result and inspect a patch</h2>
+  <p>Read the group label above the table. It identifies which patches contribute to the summary. ΔE00 measures the difference between the predicted and measured colors. The median is the middle of the group’s errors. At least 95% of its patches have an error at or below the 95th percentile. <strong>“Worst”</strong> is the largest difference. Select the first row to see the largest error, its chart position and both Lab values. Use the position to find that patch on the sheet. <a href="#method">Result calculation and labels</a></p>
+  <figure><a href="inspect-patch.png"><img src="inspect-patch.png" alt="“Readings” shows the six-patch summary with patch 3, chart position A3, selected."></a><figcaption>Patch A3 has the largest ΔE00. Its measured lightness (L*) is 4.0 units higher than the profile predicted. The other five readings are each 0.5 L* units lighter than predicted.</figcaption></figure>
+  <dl>
+    <dt>“Build fit”</dt><dd>The profile was built from these readings. The errors show how closely its predictions match the readings used in the fit.</dd>
+    <dt>“Characterization-chart holdout”</dt><dd>These patches were printed with the chart used to build the profile. Their readings were held out of the fit, so they test predictions on that same print run.</dd>
+    <dt>“Independent check”</dt><dd>The readings come from a separate print run under the same condition. The label also says whether the patch’s printer RGB values were used to build the profile.</dd>
+    <dt>“Relationship unknown” and “Separate print · fit ancestry unknown”</dt><dd>With the first label, the available records do not establish how these readings relate to the build. With the second, the print is known to be separate, but the readings used to build the profile are unavailable.</dd>
+    <dt>“Different print condition”</dt><dd>These readings describe a different printing or measurement condition. They are excluded from the summary statistics for this revision.</dd>
+  </dl>
+
+  <h2>4. Save the check and find it again</h2>
+  <p>Choose <strong>“Readings” → “Save Check to Library…”</strong>. Wait for the files to finish copying. Open the project’s overview from the sidebar and look for <strong>“Readings check”</strong> in <strong>“History”</strong>. The entry identifies the revision and summarizes the saved result. Simply viewing the comparison does not add that history entry. Readings from a simulated instrument can be inspected, but cannot be saved as a profile check. <a href="#saving">Saving and project history</a></p>
+  <p>With the project goal <strong>“Keep a profile in check”</strong>, a saved <strong>“Build fit”</strong> stays in the project history. Qualifying measurements from a separate print run under the same conditions complete the check for the current revision. The date beside <strong>“independent check saved”</strong> is when the result was saved. The sheet may have been printed and measured earlier.</p>
+  <figure><a href="saved-check.png"><img src="saved-check.png" alt="Project overview with a dated “Readings check” entry in “History”."></a><figcaption><strong>“History”</strong> shows when the <strong>“Readings check”</strong> was saved. Above it, <strong>“Latest check”</strong> shows revision 1 and its six-patch result, with a median of 0.43 ΔE00 and a largest difference of 3.96 ΔE00.</figcaption></figure>
+</main>
+<footer>
+  <h2>Sources and screenshots</h2>
+  <p>The screenshots show the app running with a six-patch example project. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/main.swift#L4374-L4381">sample reading calculation</a> starts with the profile’s predicted Lab values and changes only the lightness of each patch.</p>
+  <ul>
+    <li id="inputs">ArgyllCMS documents the printed <a href="https://www.argyllcms.com/doc/printtarg.html">target files</a>, <a href="https://www.argyllcms.com/doc/chartread.html">chart measurement and filter settings</a>, and the <a href="https://www.argyllcms.com/doc/ti3_format.html">TI3 measurement format</a>.</li>
+    <li id="validate">The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/main.swift#L4639">Validate page</a> selects the inputs and shows the relationship to the build sheet.</li>
+    <li id="source-dialog">The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/main.swift#L4705-L4721">verification importer and source dialog</a> and the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/ProfileLibrary.swift#L653-L657">Readings menu</a> define the file order and commands.</li>
+    <li id="method">Lightpress Printer Profiler defines the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/WorkPatchEvidence.swift">patch groups and summary statistics</a> and the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/WorkEvaluation.swift#L26-L38">comparison of predictions and readings</a>.</li>
+    <li id="saving">The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/WorkEvaluation.swift#L83">saved check</a> supplies the results shown in <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/v0.1.0-pre.1/Sources/main.swift#L3001-L3015">project history</a>.</li>
+  </ul>
+  <p><a href="sources.html">Sources for the rest of Lightpress Printer Profiler Help</a></p>
+</footer>
+</body>
+</html>
