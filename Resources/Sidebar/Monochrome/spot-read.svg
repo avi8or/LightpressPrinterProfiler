@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-spot-read-title">
+  <title id="lp-monochrome-spot-read-title">Spot Read</title>
+  <g id="lp-monochrome-spot-read" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="12" cy="12" r="8.41" fill="none" stroke="currentColor" stroke-width="1.88"/>
+    <path d="M12 1.14V6.2 M12 17.8V22.86 M1.14 12H6.2 M17.8 12H22.86" fill="none" stroke="currentColor" stroke-width="1.92"/>
+    <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="0.62" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

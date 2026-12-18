@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-printers-title">
+  <title id="lp-monochrome-printers-title">Printers</title>
+  <defs>
+    <clipPath id="lp-monochrome-printers-1" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M49.02 12.35H52.58Q53.2 12.35 53.2 12.97V15.08Q53.2 15.7 52.58 15.7H49.02Q48.4 15.7 48.4 15.08V12.97Q48.4 12.35 49.02 12.35Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-2" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M6.2 13.25H44.45Q45.45 13.25 45.45 14.25V16.8H6.2Q5.2 16.8 5.2 15.8V14.25Q5.2 13.25 6.2 13.25Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-3" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M9.4 16.6H45.45V22.5H9.4Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-4" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M15.45 15.75H39.9V28.7Q39.9 31.4 39 33H15.35Q15.45 30.7 15.45 28Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-5" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M22.31 43L27.35 36.5Q28 35.82 29 35.82H32.25L31.7 30.67Q31.21 26.35 35.78 26.48L56.64 27.44Q60.6 27.61 60.22 31.61L59.68 36.2H70V70H22Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-6" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M35.8 33.4L35 29L53.05 29.9L52.6 34.15Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-7" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M24 44L53.7 45.4Q54.7 45.4 54.7 46.4V48Q54.7 49.05 53.7 49L23.75 47.6Q22.6 47.55 22.6 46.55V45Q22.6 43.95 24 44Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-8" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M26.1 47H51.2L51.95 55.5L22.95 54.4Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-9" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M57.9 44.7L58 55.65L60.4 54.65V43.45L58.4 38.75L56.3 39.65Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-10" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M48.8 38.85L52.3 39.05Q53.5 39.1 53.5 40.42Q53.4 41.72 52.11 41.64L48.61 41.44Q47.35 41.31 47.4 40.08Q47.46 38.75 48.8 38.85Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-11" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M28.55 37.72L43.2 38.4Q44.56 38.46 44.47 39.81Q44.4 41.11 43.1 41.05L28.45 40.37Q27.13 40.31 27.18 38.97Q27.23 37.66 28.55 37.72Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-printers-12" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M33.05 47.15L44.75 47.7L45.45 59.25L29.2 58.45Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+  </defs>
+  <g id="lp-monochrome-printers" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="scale(.375)">
+      <g clip-path="url(#lp-monochrome-printers-5)">
+        <g opacity=".87">
+          <g clip-path="url(#lp-monochrome-printers-3)">
+            <g clip-path="url(#lp-monochrome-printers-2)">
+              <g clip-path="url(#lp-monochrome-printers-1)">
+                <rect x="5.2" y="15.6" width="4.2" height="27" rx="0.65" fill="currentColor" stroke="none"/>
+                <rect x="47.6" y="15.6" width="4.2" height="26" rx="0.65" fill="currentColor" stroke="none"/>
+                <path d="M2.6 40.5H12.1Q12.9 40.5 13.1 41.45L13.55 43.85Q13.7 44.75 12.65 44.75H1.7Q.6 44.75 .95 43.7L1.6 41.4Q1.8 40.5 2.6 40.5Z" fill="currentColor" stroke="none"/>
+                <path d="M6 6.15V5.4Q6 1.9 9.5 1.9H46.7Q50.2 1.9 50.2 5.4V6.15Z" fill="currentColor" stroke="none"/>
+                <path d="M.95 10.9Q.95 8.9 3.1 8.9H54.1Q56.25 8.9 56.25 10.9V18.4Q56.25 20.6 54.05 20.6H3.15Q.95 20.6 .95 18.4Z" fill="currentColor" stroke="none"/>
+              </g>
+            </g>
+          </g>
+          <g clip-path="url(#lp-monochrome-printers-4)">
+            <path d="M12.35 16.8H43V29Q43 32 41 34.15Q40.3 34.8 39.4 34.8H13.55Q12.35 34.8 12.35 33.55Z" fill="currentColor" stroke="none"/>
+          </g>
+          <path d="M14.15 31.6L24.2 21.4Q24.95 20.6 25.7 21.35L29.2 24.8L33.2 20.85Q33.95 20.15 34.7 20.9L40.45 26.55V34.15H14.15Z" fill="currentColor" stroke="none"/>
+          <circle cx="19.45" cy="21.75" r="1.95" fill="currentColor" stroke="none"/>
+        </g>
+      </g>
+      <g transform="translate(6.3 6.2) scale(.9)">
+        <g clip-path="url(#lp-monochrome-printers-6)">
+          <path d="M32.5 36.3L31.25 27.15Q31 25.55 32.7 25.65L55.6 26.75Q57.1 26.85 56.9 28.45L55.5 37Z" fill="currentColor" stroke="none"/>
+        </g>
+        <g clip-path="url(#lp-monochrome-printers-11)">
+          <g clip-path="url(#lp-monochrome-printers-10)">
+            <g clip-path="url(#lp-monochrome-printers-9)">
+              <g clip-path="url(#lp-monochrome-printers-8)">
+                <g clip-path="url(#lp-monochrome-printers-7)">
+                  <path d="M20 40.9L25.1 35.55Q26 34.6 27.45 34.7L59.25 36.05Q60.7 36.1 61 37.5L63 44V51Q63 52 62.25 52.5L59.4 54.9Q58.9 55.35 57.7 55.25L20.9 53.35Q19.1 53.25 19.1 51.35V43.1Q19.1 41.9 20 40.9Z" fill="currentColor" stroke="none"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g clip-path="url(#lp-monochrome-printers-12)">
+          <path d="M30.1 47.8L47.8 48.7L48.95 61.45Q49.15 62.85 47.75 62.75L25.45 61.6Q24.05 61.5 24.55 60.15Z" fill="currentColor" stroke="none"/>
+        </g>
+        <path d="M28.9 56.3L34.1 51.9Q34.7 51.3 35.3 51.95L37.3 54.6L41 51.65Q41.6 51.05 42.15 51.7L46 57.6L45.8 60.3L28.3 59.3Z" fill="currentColor" stroke="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

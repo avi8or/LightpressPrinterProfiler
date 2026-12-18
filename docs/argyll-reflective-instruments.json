@@ -1,0 +1,172 @@
+{
+  "argyllcms_version": "3.5.0",
+  "count": 14,
+  "scope": "Reflective printer chart simulation in Lightpress Printer Profiler. The mode and condition fields describe the simulator. Actual availability depends on the instrument, its accessories, and the ArgyllCMS driver. A null printtarg_flag means a model-specific target layout flag was not established.",
+  "instruments": [
+    {
+      "id": "dtp20",
+      "name": "X-Rite DTP20",
+      "printtarg_flag": "20",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "dtp22",
+      "name": "X-Rite DTP22",
+      "printtarg_flag": "22",
+      "simulated_chart_reading": "patch by patch",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "dtp41",
+      "name": "X-Rite DTP41",
+      "printtarg_flag": "41",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "dtp41t",
+      "name": "X-Rite DTP41T",
+      "printtarg_flag": "41",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "dtp51",
+      "name": "X-Rite DTP51",
+      "printtarg_flag": "51",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": false,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "spectrolino",
+      "name": "GretagMacbeth Spectrolino",
+      "printtarg_flag": null,
+      "simulated_chart_reading": "patch by patch",
+      "simulated_measurement_conditions": [
+        "M0",
+        "M2",
+        "M3"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "spectroscan",
+      "name": "GretagMacbeth SpectroScan",
+      "printtarg_flag": "SS",
+      "simulated_chart_reading": "XY table",
+      "simulated_measurement_conditions": [
+        "M0",
+        "M2",
+        "M3"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "spectroscant",
+      "name": "GretagMacbeth SpectroScanT",
+      "printtarg_flag": "SS",
+      "simulated_chart_reading": "XY table",
+      "simulated_measurement_conditions": [
+        "M0",
+        "M2",
+        "M3"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "i1pro",
+      "name": "GretagMacbeth i1 Pro",
+      "printtarg_flag": "i1",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "i1pro2",
+      "name": "X-Rite i1 Pro 2",
+      "printtarg_flag": "i1",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "i1pro3",
+      "name": "X-Rite i1 Pro 3",
+      "printtarg_flag": "i1",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "i1pro3plus",
+      "name": "X-Rite i1 Pro 3 Plus",
+      "printtarg_flag": "3p",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M0",
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Compared with a physical instrument recording."
+    },
+    {
+      "id": "colormunki",
+      "name": "X-Rite ColorMunki",
+      "printtarg_flag": "CM",
+      "simulated_chart_reading": "strip",
+      "simulated_measurement_conditions": [
+        "M2"
+      ],
+      "simulated_spectral_readings": true,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    },
+    {
+      "id": "smcube",
+      "name": "SwatchMate Cube",
+      "printtarg_flag": null,
+      "simulated_chart_reading": "patch by patch",
+      "simulated_measurement_conditions": [
+        "M0"
+      ],
+      "simulated_spectral_readings": false,
+      "evidence": "Hardware prompt sequence and measurement behavior unverified."
+    }
+  ]
+}

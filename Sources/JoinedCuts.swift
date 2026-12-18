@@ -1,0 +1,240 @@
+import AppKit
+
+struct JoinedCutBundle {
+    let names:[String],targets:[String:String],manifestSHA256:String,inventorySHA256:String
+    private let inventoryID:UUID
+    static func names(in design:ImportedTargetDesign)throws->[String]{
+        guard let item=design.companions.first(where:{$0.0.name=="patch-roles.csv"}) else{return []}
+        guard let table=try WorkTable.read(item.1).first,let i=table.fields.firstIndex(of:"chart") else{throw WorkError("Couldn’t find the chart column in “\(item.1.path)”. Restore patch-roles.csv from the complete target set.")}
+        var seen=Set<String>()
+        return table.rows.map{$0[i]}.filter{seen.insert($0).inserted}
+    }
+    init(_ design:ImportedTargetDesign)throws {
+        names=try Self.names(in:design)
+        guard names.count>1,let manifest=design.companions.first(where:{$0.0.name=="patch-roles.csv"}),
+              let inventory=design.companions.first(where:{$0.0.name=="SHA256SUMS"}) else{throw WorkError("Restore the full set of cuts, including the original patch-roles.csv and SHA256SUMS files.")}
+        inventoryID=inventory.0.id
+        manifestSHA256=try OpenWork.stream(manifest.1).digest;inventorySHA256=try OpenWork.stream(inventory.1).digest
+        guard manifest.0.digest==manifestSHA256,inventory.0.digest==inventorySHA256 else{
+            throw WorkError("The patch roles or target inventory changed. Restore the original chart set.")
+        }
+        let hashes=try ChartAssets.manifestHashes(inventory.1)
+        guard hashes["patch-roles.csv"]==manifestSHA256 else{throw WorkError("The patch roles don’t match the original set of cuts. Restore patch-roles.csv and SHA256SUMS from the same target folder.")}
+        var targets=[String:String]()
+        for name in names {
+            guard !name.isEmpty,name==(name as NSString).lastPathComponent,let digest=hashes[name+".ti2"] else{throw WorkError("Couldn’t verify the inventory entry for cut “"+name+"”. Restore SHA256SUMS from the complete set.")}
+            targets[name]=digest
+        }
+        self.targets=targets
+    }
+    func sources(for name:String,in designs:[ImportedTargetDesign])throws->[ImportedTargetDesign] {
+        let matches=designs.filter{design in
+            design.file.name==name+".ti2" && design.file.digest==targets[name] &&
+            design.companions.contains{$0.0.name=="SHA256SUMS" && $0.0.digest==inventorySHA256} &&
+            design.companions.contains{$0.0.name=="patch-roles.csv" && $0.0.digest==manifestSHA256}
+        }
+        guard !matches.isEmpty else{throw WorkError("Restore "+name+".ti2 with the original patch roles and inventory for these cuts.")}
+        // Generated cuts share an inventory ID, but separately imported siblings may share only its checksum
+        let sameInventory=matches.filter{$0.companions.contains{$0.0.id==inventoryID}}
+        return sameInventory.isEmpty ? matches:sameInventory
+    }
+}
+
+struct JoinedCutReceipt:Codable {
+    struct Member:Codable {
+        let name:String,chart:UUID,chartSHA256:String,raw:UUID,rawSHA256:String,printJobID:UUID?
+        let sampleIDs:[String],roles:[ChartPatchRole]
+    }
+    let inputSHA256:String,manifestSHA256:String,inventorySHA256:String,precision:PatchPrecision
+    let conditionSHA256:String?,condition:[String:String]?,physicalConditionID:String?,conditionEvidence:String,mode:String
+    let members:[Member],manifest:UUID,document:UUID
+}
+
+extension OpenWork {
+    func joinedCutSource(for reading:WorkFile)->(WorkFile,JoinedCutReceipt)? {
+        guard record.roundMerges?[reading.id.uuidString]==nil,let receipts=record.joinedCuts else{return nil}
+        let occurrence=record.files.first{$0.id==reading.id} ?? reading
+        if let receipt=receipts[occurrence.id.uuidString]{return (occurrence,receipt)}
+        for id in occurrence.dependencies ?? [] {
+            if let parent=record.files.first(where:{$0.id==id}),let receipt=receipts[id.uuidString] {return (parent,receipt)}
+        }
+        return nil
+    }
+    func joinedCutPlan(_ reading:WorkFile,table:WorkTable)throws->PatchPlan? {
+        guard let (source,receipt)=joinedCutSource(for:reading) else{return nil}
+        let original=source.id==reading.id ? table:try WorkTable.read(url(source)).first
+        guard let original,original.sourceDigest==receipt.inputSHA256,original.fields==table.fields,
+              let id=table.fields.firstIndex(of:"SAMPLE_ID") else{throw WorkError("“\(reading.name)” doesn’t match the joined record. Restore the original joined TI3 or join the complete scans again.")}
+        let roles=receipt.members.flatMap(\.roles)
+        guard roles.count==original.rows.count else{throw WorkError("The joined record lists \(roles.count) patch roles for \(original.rows.count) rows. Restore the original TI3 or join the cuts again.")}
+        var used=Set<Int>()
+        let selected=try table.rows.map{row->ChartPatchRole in
+            guard let number=Int(row[id]),number>0,number<=roles.count,used.insert(number).inserted,
+                  original.rows[number-1]==row else{throw WorkError("Sample “\(row[id])” in “\(reading.name)” doesn’t match a unique original row. Rejoin the original cut measurements.")}
+            return roles[number-1]
+        }
+        var plan=PatchPlan(roles:selected,readingsSHA256:table.sourceDigest,chartSHA256:receipt.inventorySHA256,manifestSHA256:receipt.manifestSHA256,conditionSHA256:receipt.conditionSHA256,condition:receipt.condition,precision:receipt.precision,measurementMode:receipt.mode)
+        plan.files=record.files.filter{[receipt.manifest,receipt.document].contains($0.id)}
+        return plan
+    }
+}
+
+struct JoinedCuts {
+    static func selectedIndex(_ choices:[ProjectMeasurements.Input],selection:ProjectMeasurements.Input?)->Int? {
+        choices.firstIndex{$0.file.id==selection?.file.id}
+    }
+    static func choose(_ cuts:[ProjectMeasurements],bundle:JoinedCutBundle,window:NSWindow,
+                       accept:@escaping([ProjectMeasurements],String?,String)->Void)throws {
+        let choices=try zip(bundle.names,cuts).map{name,data->[ProjectMeasurements.Input] in
+            let complete=data.sets.filter(data.isComplete)
+            guard !complete.isEmpty else{throw WorkError("Measure or import a complete TI3 for "+name+" before joining this target.")}
+            return complete
+        }
+        var pickers=[LivePopUpButton](),rows=[[NSView]]()
+        for i in cuts.indices {
+            let picker=LivePopUpButton()
+            for input in choices[i] {
+                let id=input.file.id
+                let label=cuts[i].sources[id.uuidString]?.print.map{$0.name+" · "+$0.printed.formatted(date:.abbreviated,time:.shortened)} ?? input.file.name
+                let title=label+" · "+String(id.uuidString.prefix(8))
+                picker.menu?.addItem(withTitle:title,action:nil,keyEquivalent:"").toolTip=input.url.path
+            }
+            if let current=selectedIndex(choices[i],selection:cuts[i].selection){picker.selectItem(at:current)}
+            else if choices[i].count>1{picker.insertItem(withTitle:"Choose a complete scan…",at:0);picker.selectItem(at:0)}
+            let cut=NSTextField(labelWithString:bundle.names[i]);cut.lineBreakMode = .byTruncatingMiddle;cut.toolTip=bundle.names[i]
+            cut.setContentCompressionResistancePriority(.defaultLow,for:.horizontal)
+            picker.lineBreakMode = .byTruncatingMiddle;picker.setAccessibilityLabel(bundle.names[i]+" readings")
+            pickers.append(picker);rows.append([cut,picker])
+        }
+        let mode=NSPopUpButton();mode.addItems(withTitles:["Use recorded condition"]+ChartAcquisition.modes.map(\.0))
+        let ticket=FormTextField();ticket.placeholderString="Job ID or setup record"
+        rows += [[NSTextField(labelWithString:"Job reference"),ticket],[NSTextField(labelWithString:"Measurement condition"),mode]]
+        let grid=NSGridView(views:rows);grid.column(at:0).xPlacement = .trailing
+        let a=NSAlert();a.messageText="Join all cuts";a.informativeText="Choose one complete scan per cut. All cuts must use the same printer, media, quality, color correction bypass and measurement condition. If any settings are missing, enter a job reference and confirm the measurement condition."
+        let confirm=a.addButton(withTitle:"Prepare build");a.addButton(withTitle:"Cancel")
+        let gated=formGate(grid,confirm:confirm,watching:[]){
+            for i in pickers.indices where pickers[i].indexOfSelectedItem < pickers[i].numberOfItems-choices[i].count {
+                return "Choose a complete scan for "+bundle.names[i]+"."
+            }
+            return nil
+        }
+        for picker in pickers {picker.changed=gated.refresh}
+        a.fitAccessory(gated.view,relativeTo:window,preferredWidth:460)
+        a.beginSheetModal(for:window){response in
+            guard response == .alertFirstButtonReturn else{return}
+            var selected=cuts
+            for i in selected.indices{
+                let index=pickers[i].indexOfSelectedItem-(pickers[i].numberOfItems-choices[i].count)
+                guard choices[i].indices.contains(index) else{failureAlert(WorkError("Choose a completed scan for “"+bundle.names[i]+"” and try again."),operation:"Couldn’t join the cuts").beginSheetModal(for:window);return}
+                selected[i].selection=choices[i][index]
+            }
+            accept(selected,mode.indexOfSelectedItem==0 ? nil:mode.titleOfSelectedItem,ticket.stringValue)
+        }
+    }
+    struct Cut {
+        let name:String,work:OpenWork,target:WorkFile,raw:WorkFile
+    }
+    /// The receipt maps each local row ID back to its cut and original SAMPLE_ID
+    static func assemble(_ cuts:[Cut],bundle:JoinedCutBundle,mode requestedMode:String?,evidence:String,folder:URL)throws->(OpenWork,WorkFile) {
+        let fm=FileManager.default
+        guard cuts.map(\.name)==bundle.names,let first=cuts.first else{throw WorkError("Choose a complete scan for every cut in this target.")}
+        var result=OpenWork(record:WorkRecord(name:"Joined characterization cuts",project:first.work.record.project))
+        var captured=[JoinedCutReceipt.Member](),lines=[String](),allModes=Set<String>(),confirmed=[PrintJobSnapshot]()
+        var base:WorkTable?,calibration=[WorkTable](),precision:PatchPrecision?,conditionSHA:String?,condition:[String:String]?,manifest:WorkFile?
+        var rawHashes=Set<String>(),dependencies=[WorkFile]()
+        let fields=["COLOR_REP","TARGET_INSTRUMENT","SPECTRAL_BANDS","SPECTRAL_START_NM","SPECTRAL_END_NM","SPECTRAL_NORM","NORMALIZED_TO_Y_100","INSTRUMENT_TYPE_SPECTRAL","DEVCALSTD","INSTRUMENT_FILTER","MEASUREMENT_SOURCE"]
+        var missingPhysical=false,missingMode=false
+        for cut in cuts {
+            let work=cut.work,rawURL=try work.url(cut.raw)
+            let tables=try WorkTable.read(rawURL)
+            guard let raw=tables.first,let hash=raw.sourceDigest,rawHashes.insert(hash).inserted,
+                  cut.raw.digest.map({$0==hash}) ?? true,
+                  let target=try WorkTable.read(work.url(cut.target),indexOnly:true).first,let chartHash=target.sourceDigest,
+                  bundle.targets[cut.name]==chartHash,raw.rows.count==target.rows.count,
+                  let id=raw.fields.firstIndex(of:"SAMPLE_ID"),Set(raw.fields).count==raw.fields.count else{throw WorkError("Couldn’t verify “"+cut.raw.name+"” for “"+cut.name+"”. Choose a different complete scan for each cut, with the original TI2 and unique sample IDs.")}
+            try ProjectChart.check(raw,against:target)
+            // Reusing the first TI3 header could hide a simulated reading on another cut
+            try work.record.requireBuildInput(cut.raw,table:raw)
+            let spectral=raw.fields.indices.filter{raw.fields[$0].hasPrefix("SPEC_")}
+            guard raw.metadata["SPECTRAL_BANDS"].map({Int($0)==spectral.count}) ?? true,
+                  raw.rows.allSatisfy({raw.values($0,spectral) != nil}) else{throw WorkError("Invalid spectral readings for "+cut.name+". Check SPECTRAL_BANDS and the spectral columns in “"+cut.raw.name+"”.")}
+            let plan=try work.patchPlan(cut.raw,table:raw,target:cut.target)
+            guard plan.manifestSHA256==bundle.manifestSHA256,let sum=plan.files.first(where:{$0.name=="SHA256SUMS"}),
+                  try OpenWork.stream(work.url(sum)).digest==bundle.inventorySHA256,
+                  let roles=plan.files.first(where:{$0.name=="patch-roles.csv"}) else{throw WorkError("“"+cut.name+"” belongs to another target set. Choose cuts from the same generated target folder.")}
+            if let p=precision,plan.precision != p{throw WorkError("Printed RGB precision differs between cuts. Use scans from the same printed target set.")}
+            precision=plan.precision
+            guard let basis=raw.comparisonBasis,base.map({$0.comparisonBasis==basis}) ?? true else{
+                throw WorkError(cut.name+" has a different or unavailable illuminant, observer or reference white. Choose cuts measured under the same conditions.")
+            }
+            if let parent=base {
+                guard Set(parent.fields)==Set(raw.fields),fields.allSatisfy({parent.metadata[$0]==raw.metadata[$0]}),
+                      calibration.count==tables.count-1,
+                      zip(calibration,tables.dropFirst()).allSatisfy({a,b in a.kind==b.kind && a.fields==b.fields && a.rows==b.rows && a.metadata.filter{$0.key != "CREATED"}==b.metadata.filter{$0.key != "CREATED"}})
+                else{throw WorkError("The instrument, measured fields, spectral sampling or calibration tables differ between cuts. Choose a scan for “\(cut.name)” with the same settings as “\(first.name)”.")}
+            }else{base=raw;calibration=Array(tables.dropFirst());conditionSHA=plan.conditionSHA256;condition=plan.condition;manifest=roles}
+            guard plan.conditionSHA256==conditionSHA else{throw WorkError("The planned print conditions differ between cuts.")}
+            let attempt=work.record.acquisition(for:cut.raw)
+            if let attempt,attempt.outcome != .complete || attempt.targetSHA256 != chartHash || attempt.rawSHA256 != hash {throw WorkError("Choose a complete scan for "+cut.name)}
+            let source=work.record.fileSources?[cut.raw.id.uuidString]
+            let acquired=work.record.printJobs?.first{$0.id==attempt?.printJobID}
+            if let id=attempt?.printJobID,let identified=source?.print,id != identified.id{
+                throw WorkError("The identified print and the scan record disagree for "+cut.name+". Check which print was measured before joining.")
+            }
+            let job=acquired ?? source?.print
+            if let job {
+                guard job.targetSHA256==chartHash else{throw WorkError("The print record for “\(cut.name)” belongs to another cut. Select the scan made from this cut’s print.")}
+                if let identified=source?.print {try CompatibleRound.checkConditions([identified.condition,job.condition])}
+                confirmed.append(job)
+                try CompatibleRound.checkConditions(confirmed.map(\.condition)+[condition ?? [:]])
+                if result.record.printJobs?.contains(where:{$0.id==job.id}) != true {
+                    result.record.printJobs=(result.record.printJobs ?? [])+[job]
+                }
+            }
+            if let source {
+                if result.record.fileSources==nil {result.record.fileSources=[:]}
+                result.record.fileSources?[cut.raw.id.uuidString]=source
+            }
+            if job?.conditionID==nil {missingPhysical=true}
+            if let mode=try work.record.buildMode(for:cut.raw,table:raw) {allModes.insert(mode)}else{missingMode=true}
+            let permutation=base!.fields.map{raw.fields.firstIndex(of:$0)!},commonID=base!.fields.firstIndex(of:"SAMPLE_ID")!,loc=base!.fields.firstIndex(of:"SAMPLE_LOC")
+            for row in raw.rows {
+                var out=permutation.map{row[$0]};out[commonID]=String(lines.count+1)
+                if let loc {out[loc]=cut.name+"-"+out[loc]}
+                lines.append(base!.cgatsRow(out))
+            }
+            captured.append(.init(name:cut.name,chart:cut.target.id,chartSHA256:chartHash,raw:cut.raw.id,rawSHA256:hash,printJobID:job?.id,sampleIDs:raw.rows.map{$0[id]},roles:plan.roles))
+            let kept=work.selection(Set([cut.target.id,cut.raw.id]+plan.files.map(\.id)),includeComparison:false)
+            for f in kept.record.files where result.urls[f.id]==nil{result.record.files.append(f);result.urls[f.id]=try kept.url(f)}
+            dependencies += [cut.target,cut.raw]+plan.files
+            result.record.targets[cut.raw.id.uuidString]=cut.target.id.uuidString
+            for attempt in kept.record.acquisitionAttempts ?? [] where result.record.acquisitionAttempts?.contains(where:{$0.id==attempt.id}) != true {
+                result.record.acquisitionAttempts=(result.record.acquisitionAttempts ?? [])+[attempt]
+            }
+            for j in kept.record.printJobs ?? [] where result.record.printJobs?.contains(where:{$0.id==j.id}) != true{result.record.printJobs=(result.record.printJobs ?? [])+[j]}
+        }
+        if let requestedMode{allModes.insert(requestedMode)}
+        let note=evidence.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard allModes.count==1,let mode=allModes.first,ChartAcquisition.modes.contains(where:{$0.0==mode}),
+              (!missingMode || requestedMode==mode),(!(missingMode || missingPhysical) || !note.isEmpty)
+        else{throw WorkError("Choose the same measurement condition for every cut. Enter a job reference for any missing settings.")}
+        try fm.createDirectory(at:folder,withIntermediateDirectories:false)
+        do {
+            let orig=try Data(contentsOf:first.work.url(first.raw)),encoding:String.Encoding=String(data:orig,encoding:.utf8)==nil ? .isoLatin1:.utf8
+            var document=String(data:orig,encoding:encoding)!.components(separatedBy:.newlines)
+            guard let start=document.firstIndex(where:{$0.trimmingCharacters(in:.whitespaces)=="BEGIN_DATA"}),
+                  let end=document[(start+1)...].firstIndex(where:{$0.trimmingCharacters(in:.whitespaces)=="END_DATA"}),
+                  let count=document[..<start].lastIndex(where:{$0.split(whereSeparator:\.isWhitespace).first=="NUMBER_OF_SETS"}) else{throw WorkError("“\(first.raw.name)” has an incomplete TI3 data section. Restore the original measurements for “\(first.name)” before joining.")}
+            document[count]="NUMBER_OF_SETS "+String(lines.count);document.replaceSubrange((start+1)..<end,with:lines)
+            let combined=folder.appendingPathComponent("joined-cuts.ti3"),log=folder.appendingPathComponent("joined-cuts.json")
+            try document.joined(separator:"\n").write(to:combined,atomically:false,encoding:encoding)
+            guard let verified=try WorkTable.read(combined).first,verified.rows.count==lines.count,let sha=verified.sourceDigest,let manifest,let precision else{throw WorkError("Lightpress couldn’t verify the combined readings. Check that every cut has a complete scan.")}
+            let file=result.add(combined),receipt=result.add(log)
+            let report=JoinedCutReceipt(inputSHA256:sha,manifestSHA256:bundle.manifestSHA256,inventorySHA256:bundle.inventorySHA256,precision:precision,conditionSHA256:conditionSHA,condition:condition,physicalConditionID:missingPhysical ? nil:confirmed.first?.conditionID,conditionEvidence:note,mode:mode,members:captured,manifest:manifest.id,document:receipt.id)
+            let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys,.prettyPrinted];try encoder.encode(report).write(to:log,options:.withoutOverwriting)
+            var seen=Set<UUID>();result.depend(file,on:([receipt]+dependencies).filter{seen.insert($0.id).inserted})
+            result.record.joinedCuts=[file.id.uuidString:report];result.record.targets[file.id.uuidString]="none"
+            result.record.selected=file.id;result.record.mode="File";return (result,file)
+        }catch{try? fm.removeItem(at:folder);throw error}
+    }
+}

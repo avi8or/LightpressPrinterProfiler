@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-validate-title">
+  <title id="lp-monochrome-validate-title">Validate</title>
+  <g id="lp-monochrome-validate" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1.87 7.37Q1.69 6.61 2.31 6.26L8.54 2.79Q8.98 2.56 9.5 2.77Q15.15 5.28 21.57 6.53Q22.42 6.72 22.14 7.57L19.55 15.69Q19.4 16.16 18.92 16.38Q14.04 18.38 8.94 20.99Q8.38 21.28 7.96 20.73Q3.66 14.52 1.87 7.37Z" fill="none" stroke="currentColor" stroke-width="1.88"/>
+    <path d="M7.91 11.63L10.70 14.43L16.26 8.81" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  </g>
+</svg>

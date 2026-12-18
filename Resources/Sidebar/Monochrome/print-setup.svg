@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-print-setup-title">
+  <title id="lp-monochrome-print-setup-title">Print Setup</title>
+  <defs>
+    <clipPath id="lp-monochrome-print-setup-1" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M7.56 12.11H21.52Q23.54 12.11 23.54 14.13V22.09Q23.54 24.11 21.52 24.11H7.56Q5.54 24.11 5.54 22.09V14.13Q5.54 12.11 7.56 12.11Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-print-setup-2" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M9.7 10.08H20.28Q20.99 10.08 20.99 10.79V15.37Q20.99 16.08 20.28 16.08H9.7Q8.99 16.08 8.99 15.37V10.79Q8.99 10.08 9.7 10.08Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-print-setup-3" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M10.58 17.04H20.26Q21.13 17.04 21.13 17.91V22Q21.13 22.87 20.26 22.87H10.58Q9.71 22.87 9.71 22V17.91Q9.71 17.04 10.58 17.04Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="lp-monochrome-print-setup-4" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M21.05 15.04H21.05Q21.66 15.04 21.66 15.65V15.65Q21.66 16.26 21.05 16.26H21.05Q20.44 16.26 20.44 15.65V15.65Q20.44 15.04 21.05 15.04Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+  </defs>
+  <g id="lp-monochrome-print-setup" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g clip-path="url(#lp-monochrome-print-setup-2)">
+      <g clip-path="url(#lp-monochrome-print-setup-1)">
+        <rect x="1.83" y="1.57" width="17.15" height="17.91" rx="2.16" fill="none" stroke="currentColor" stroke-width="1.88"/>
+        <path d="M5.41 5.02H15.22" fill="none" stroke="currentColor" stroke-width="1.55"/>
+        <circle cx="8.19" cy="5.02" r="1.62" fill="currentColor" stroke="none"/>
+        <path d="M5.41 8.62H15.22" fill="none" stroke="currentColor" stroke-width="1.55"/>
+        <circle cx="12.52" cy="8.62" r="1.62" fill="currentColor" stroke="none"/>
+      </g>
+    </g>
+    <rect x="11.36" y="12.31" width="8.12" height="3.59" rx="0.4" fill="none" stroke="currentColor" stroke-width="1.57"/>
+    <g clip-path="url(#lp-monochrome-print-setup-4)">
+      <g clip-path="url(#lp-monochrome-print-setup-3)">
+        <rect x="7.68" y="14.18" width="15.48" height="5.99" rx="0.87" fill="currentColor" stroke="none"/>
+      </g>
+    </g>
+    <rect x="11.59" y="18.69" width="7.67" height="3.71" rx="0.23" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-projects-title">
+  <title id="lp-monochrome-projects-title">Projects</title>
+  <g id="lp-monochrome-projects" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1.61 5.49Q1.61 4.04 3.05 4.04H8.54Q9 4.04 9.44 4.47L10.88 5.86Q11.31 6.27 11.97 6.27H20.95Q22.39 6.27 22.39 7.72V18.67Q22.39 20.13 20.94 20.13H3.06Q1.61 20.13 1.61 18.67Z M1.89 9.43H22.1" fill="none" stroke="currentColor" stroke-width="1.88"/>
+  </g>
+</svg>
