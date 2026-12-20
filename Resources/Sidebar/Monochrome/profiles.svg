@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-profiles-title">
+  <title id="lp-monochrome-profiles-title">Profiles</title>
+  <g id="lp-monochrome-profiles" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1.87 7.37Q1.69 6.61 2.31 6.26L8.54 2.79Q8.98 2.56 9.5 2.77Q15.15 5.28 21.57 6.53Q22.42 6.72 22.14 7.57L19.55 15.69Q19.4 16.16 18.92 16.38Q14.04 18.38 8.94 20.99Q8.38 21.28 7.96 20.73Q3.66 14.52 1.87 7.37Z" fill="none" stroke="currentColor" stroke-width="1.88"/>
+    <path d="M6.41 9.79V14.03 M11.85 10.15C10.39 8.72 8.64 9.96 8.64 11.91C8.64 14 10.47 15.02 11.85 13.58 M17.15 10.15C15.69 8.72 13.94 9.96 13.94 11.91C13.94 14 15.77 15.02 17.15 13.58" fill="none" stroke="currentColor" stroke-width="1.55"/>
+  </g>
+</svg>

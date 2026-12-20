@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Set up a project and print a target · Lightpress Printer Profiler Help</title>
+  <style>
+    :root { font: 100%/1.58 system-ui, sans-serif; color-scheme: light dark; --ink: light-dark(#19232c, #f1f4f6); --muted: light-dark(#485a68, #b4c4cf); --line: light-dark(#d0d8de, #455059); --link: light-dark(#075d9b, #8acbff); }
+    body { margin: auto; max-width: 65rem; padding: 0 clamp(1rem, 5vw, 4rem) 4rem; color: var(--ink); }
+    header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .9rem; padding: 1.2rem 0; color: var(--muted); }
+    header { border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); margin-top: 3rem; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    h1, h2, h3 { line-height: 1.16; text-wrap: balance; letter-spacing: -.018em; }
+    h1 { font-size: clamp(2.3rem, 5.8vw, 4.1rem); margin: .85em 0 .4em; }
+    h2 { font-size: clamp(1.65rem, 3.5vw, 2.25rem); margin: 2.2em 0 .7em; border-top: 1px solid var(--line); padding-top: 1em; }
+    h3 { font-size: 1.25rem; margin: 1.8em 0 .4em; }
+    p, li, dd { max-width: 73ch; text-wrap: pretty; }
+    code { overflow-wrap: anywhere; }
+    .intro { font-size: 1.15rem; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: .7em 1.6em; margin: 1.5rem 0; font-weight: 600; }
+    ol, ul { padding-inline-start: 1.4rem; }
+    li { padding-left: .3rem; margin: .5rem 0; }
+    li::marker { font-weight: 650; color: var(--muted); }
+    figure { margin: 1.6rem 0 2rem; }
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: .45rem; box-shadow: 0 0 0 1px var(--line); }
+    figcaption { margin: .9rem auto 0; font-size: .94rem; max-width: 78ch; color: var(--muted); }
+    dl { display: grid; gap: .8rem 1.5rem; grid-template-columns: minmax(12rem, 1fr) 3fr; max-width: 56rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    @media (max-width: 40rem) { dl { display:block; } dt { margin-top: .75rem; } }
+    @media print { body { max-width: none; padding: 0; } nav { display:none; } figure, li { break-inside: avoid; } h2, h3 { break-after: avoid; } a { color: inherit; } img { max-height: 65vh; } }
+  </style>
+</head>
+<body id="top">
+<header><strong>Lightpress Printer Profiler Help</strong><a href="patch-design.html">Add colors to a target</a><a href="printed-sheet.html">Check a printed sheet</a></header>
+<main>
+  <h1>Set up a project and print a target</h1>
+  <p class="intro">A target pairs the pages you print with a reference file for the reader. Keep both in the project for the printer, ink, paper and driver settings you’re testing.</p>
+  <nav aria-label="In this guide">
+    <a href="#workspace">Choose a folder</a><a href="#profiles">Store profiles</a><a href="#import">Receive a project</a><a href="#layout">Check the layout</a><a href="#generate">Generate and print</a><a href="#log">Follow a job</a>
+  </nav>
+
+  <section aria-labelledby="workspace">
+    <h2 id="workspace">Choose where projects go</h2>
+    <p>On first launch, click <strong>Use Default</strong> to save in <code>~/Library/Application Support/Lightpress Printer Profiler/Projects</code>. To use another location, click <strong>Choose Folder…</strong> and select a writable local folder outside any existing project or backup. You can still save targets and exports to a cloud folder.</p>
+    <figure><a href="workspace.png"><img src="workspace.png" width="448" alt="The first launch dialog shows the default folder and offers Choose Folder and Use Default."></a>
+      <figcaption>The examples use the sample account Alex. Lightpress shows your own account’s path. Select any screenshot to see it at full size.</figcaption></figure>
+    <p>Use <strong>Project → New Project…</strong> in the toolbar. In <strong>Printer setup</strong>, record the print condition. If you start without a project, Lightpress keeps that draft in <strong>Current Work</strong>. Choose <strong>File → Add Current Work to Project…</strong> to file it later.</p>
+    <p>Change the destination for new projects in <strong>Settings → Workspace</strong>. Existing projects stay where they are. To move your work on an existing project, Control-click it in <strong>Projects</strong> and choose <strong>Transfer Project…</strong>. Lightpress verifies the new copy and keeps the original folder.</p>
+    <p>Lightpress checks saved project records at startup. If <strong>Issues</strong> appears in <strong>Projects</strong>, select it and click <strong>Details…</strong> beside a project to see the problem and the path to <code>project.json</code>. Use <strong>Locate Project…</strong> to reconnect an intact working folder for the same project, or restore the original folder from backup and click <strong>Check Again</strong>.</p>
+  </section>
+
+  <section aria-labelledby="profiles">
+    <h2 id="profiles">Where does my ICC profile go?</h2>
+    <dl>
+      <dt>Build a profile</dt><dd>The revision stays in the project or Current Work. Open <strong>Profiles</strong> to inspect it.</dd>
+      <dt>Import a profile</dt><dd>Choose <strong>File → Import → ICC Profile…</strong>. Select <strong>Copy files into project folder</strong> to keep a separate copy. Leave it off to link to the original. Keep the original file and its drive available.</dd>
+      <dt>Keep a separate library</dt><dd>Use <strong>Add Profiles to Library…</strong> for profiles outside a project. The library in Application Support can hold copies or links.</dd>
+      <dt>Use it in other apps</dt><dd>In <strong>Profiles</strong>, Control-click a single profile and choose <strong>Install for My Mac</strong> to place a copy in <code>~/Library/ColorSync/Profiles/Lightpress Printer Profiler</code>. Building a profile, importing one and copying a project leave the ColorSync folders alone.</dd>
+      <dt>Remove the installation</dt><dd><strong>Uninstall Lightpress Copy from My Mac</strong> moves the installed copy to the Trash. If a project links to that file, <a href="printed-sheet.html#projects">copy it into the project</a> first. Project revisions stay in place.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="import">
+    <h2 id="import">Receive a project by AirDrop</h2>
+    <p>On the sending Mac, use <strong>Project Actions → Export Portable Project…</strong>. Check for missing inputs, review the space required and send the whole exported folder. An ordinary project folder can still depend on links, external targets or calibration files on the sending Mac.</p>
+    <ol>
+      <li>On the receiving Mac, choose <strong>File → Import → Project…</strong>. Select the project folder in Downloads.</li>
+      <li>Check <strong>From</strong> and <strong>Working copy</strong>. If the destination is wrong, cancel and choose the working folder in <strong>Settings → Workspace</strong>.</li>
+      <li>Click <strong>Copy into Workspace</strong>. Lightpress copies and verifies the project. Reopen it from <strong>Projects</strong> and check the targets, readings and profiles before putting the received folder aside.</li>
+    </ol>
+    <figure><a href="copy-project.png"><img src="copy-project.png" width="260" alt="The original Metallic folder is in Downloads. The working copy goes in Alex’s Print Projects folder." loading="lazy"></a>
+      <figcaption>Here Alex is importing an ordinary project. Lightpress also looks for files the project references outside its folder. Only import projects you trust. The original stays in Downloads.</figcaption></figure>
+    <p>If <strong>Import and Relink Later</strong> appears, review the missing design files. You can open the rest of the project, then use <strong>Locate…</strong> in Patch Design, Target Layout or Revise Target before generating again. If a required file is missing from the package, ask for a complete portable export.</p>
+    <p>Already registered the received folder? <strong>Open in Place</strong>, when offered, keeps using that folder. Choose <strong>Copy into Workspace</strong> to work from the new location. If another folder with the same project ID is already registered, use <strong>Open Existing Project</strong> or <strong>Locate Original…</strong> to keep its history.</p>
+  </section>
+
+  <section aria-labelledby="layout">
+    <h2 id="layout">Check the count and paper together</h2>
+    <p>Open <strong>Generate Target</strong>. If you’re looking at an earlier chart, choose <strong>New Target Draft</strong> for a new design. To reuse the exact patches from a saved target, select it in <strong>Saved Targets</strong> and choose <strong>New Layout from This Target</strong>.</p>
+    <ol>
+      <li>In <strong>Target Layout → Media</strong>, set <strong>Start with</strong> to <strong>Patch count</strong>. Type <strong>3000</strong> here or in <strong>Patch Design</strong>. Both views update automatically. An empty field or a number below the minimum leaves the last valid plan intact.</li>
+      <li>Under <strong>Media feed</strong>, choose <strong>Sheets</strong> or <strong>Roll · cut sections</strong>. For a 36-inch roll, enter <strong>36</strong> in the inches field for <strong>Width</strong>. The metric field shows <strong>914.4 mm</strong>. Set <strong>Sheet / cut</strong> to the length of a full cut.</li>
+      <li>Choose the instrument and holder under <strong>Reader</strong>. Check the scan direction, spacers and order under <strong>Placement</strong>. The width of the roll and the distance you can scan in one pass are separate settings.</li>
+      <li>Use <strong>Patch Design</strong> to <a href="patch-design.html">add colors</a> or <a href="patch-design.html#duplicates">review duplicates across sources</a>. The total includes the patches you set aside for validation and repeats.</li>
+    </ol>
+    <figure><a href="roll-design.png"><img src="roll-design.png" width="1040" alt="Patch Design allocates 2,571 build patches, 343 validation patches and 86 repeats on the Studio matte draft." loading="lazy"></a>
+      <figcaption>Here the two swatch sources contain the same ten colors. The draft has 2,571 build patches but only 2,561 distinct build colors. Review the duplicates and coverage warning before printing.</figcaption></figure>
+    <figure><a href="roll-layout.png"><img src="roll-layout.png" width="1040" alt="Target Layout shows 3,000 patches, a roll width of 36 inches or 914.4 mm, and a shorter last cut." loading="lazy"></a>
+      <figcaption>With <strong>Shorten to fit</strong>, the final piece can be shorter than <strong>Sheet / cut</strong>. The preview gives the dimensions of the selected piece. Check coverage in Patch Design before printing.</figcaption></figure>
+    <h3>Why does the draft say A3?</h3>
+    <p>A project can have a sheet draft and a saved roll target. Check the selected export in <strong>Saved Targets</strong> before changing the draft. If there’s no saved draft, Lightpress can recover the paper, reader and placement from the selected target’s verified settings. A loose TI2 may lack this information. Choose the feed and enter the actual size before laying it out again.</p>
+  </section>
+
+  <section aria-labelledby="generate">
+    <h2 id="generate">Generate and print the pages</h2>
+    <ol>
+      <li>In <strong>Output</strong>, inspect the pages or cuts, file format, patch precision and any calibration curve. Choose <strong>Generate Targets…</strong>, then <strong>Generate in Project</strong> or <strong>Choose Folder…</strong>.</li>
+      <li>Wait for the saved location. Keep the contents of the target folder together. ArgyllCMS <code>printtarg</code> produces printable pages and a TI2 file that identifies the patches for the reader. When the final cut has its own TI2, keep both references.</li>
+      <li>Print the TIFF, PostScript or EPS pages at <strong>actual size</strong>. Turn off color correction in both the printing app and driver so they pass the chart values through. Mark the print so you can identify it later.</li>
+      <li>In <strong>Record print</strong>, confirm the files, mark and settings. Choose <strong>Record printed job</strong>. In <strong>Measure &amp; review</strong>, match each sheet to its TI2 before scanning.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="log">
+    <h2 id="log">Follow a job in the Task Log</h2>
+    <p>Watch the status bar for the current step, elapsed time and progress when available. Click <strong>Task Log…</strong> or choose <strong>View → Show Task Log</strong> for live output. Some stages report only their name. A quiet interval can occur while Lightpress prepares, writes or verifies files.</p>
+    <figure><a href="task-log.png"><img src="task-log.png" width="920" alt="Task Log shows live output from targen for Metallic study, with Current, Cancel Task and Save Full Log available." loading="lazy"></a>
+      <figcaption>In this small example ArgyllCMS <code>targen</code> has generated 96 patch values. Rendering, saving and adding the target to the project still follow. Wait for the job to finish before printing.</figcaption></figure>
+    <ul>
+      <li>Use the menu to inspect a recent job. Click <strong>Current</strong> to follow the active job again. <strong>Cancel Task</strong> appears when it’s safe to stop.</li>
+      <li>If Lightpress skips an import, choose the import task to see which files it couldn’t read and why. For a failed automatic save, keep the project open, check the reported folder, then choose <strong>Retry Save</strong> from the project menu.</li>
+      <li>If generation fails, choose <strong>Show Task Log</strong> in the alert to inspect that job. If the files were saved but registration failed, check the reported folder before generating again.</li>
+      <li>For a long job, the window may show only recent lines. Use <strong>Save Full Log…</strong> to keep the available transcript. Check filenames and personal paths before sharing it.</li>
+      <li>The Task Log is read-only. Answer instrument prompts in the scan or <strong>Spot Read</strong> console.</li>
+    </ul>
+    <p>Ready to check a profile? Follow <a href="printed-sheet.html">Check a profile against a printed sheet</a>.</p>
+  </section>
+</main>
+<footer><a href="#top">Back to the start</a><a href="sources.html">Technical references and credits</a></footer>
+</body>
+</html>

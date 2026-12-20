@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-color-dark-refine-title">
+  <title id="lp-color-dark-refine-title">Refine</title>
+  <defs>
+    <linearGradient id="lp-color-dark-refine-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="#ffbf54" stop-opacity="1"/>
+      <stop offset="0.2" stop-color="#ff7851" stop-opacity="1"/>
+      <stop offset="0.4" stop-color="#ed4c89" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#975ff0" stop-opacity="1"/>
+      <stop offset="0.8" stop-color="#428cff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#12c1c2" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g id="lp-color-dark-refine" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="1.49" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="#ffbf54" stroke="none"/>
+    <rect x="5.1133" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="#ff7851" stroke="none"/>
+    <rect x="8.7367" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="#ed4c89" stroke="none"/>
+    <rect x="12.36" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="#975ff0" stroke="none"/>
+    <rect x="15.9833" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="#428cff" stroke="none"/>
+    <rect x="19.6067" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="#12c1c2" stroke="none"/>
+    <rect x="1.49" y="13.76" width="21.02" height="6.08" rx="0.61" fill="url(#lp-color-dark-refine-1)" stroke="none"/>
+  </g>
+</svg>

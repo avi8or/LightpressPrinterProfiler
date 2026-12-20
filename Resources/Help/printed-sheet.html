@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Check a profile against a printed sheet · Lightpress Printer Profiler Help</title>
+  <style>
+    :root { font: 100%/1.58 system-ui, sans-serif; color-scheme: light dark; --ink: light-dark(#19232c, #f1f4f6); --muted: light-dark(#485a68, #b4c4cf); --line: light-dark(#d0d8de, #455059); --link: light-dark(#075d9b, #8acbff); }
+    body { margin: auto; max-width: 65rem; padding: 0 clamp(1rem, 5vw, 4rem) 4rem; color: var(--ink); }
+    header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .9rem; padding: 1.2rem 0; color: var(--muted); }
+    header { border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); margin-top: 3rem; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    h1, h2, h3 { line-height: 1.16; text-wrap: balance; letter-spacing: -.018em; }
+    h1 { font-size: clamp(2.3rem, 5.8vw, 4.1rem); margin: .85em 0 .4em; }
+    h2 { font-size: clamp(1.65rem, 3.5vw, 2.25rem); margin: 2.2em 0 .7em; border-top: 1px solid var(--line); padding-top: 1em; }
+    h3 { font-size: 1.25rem; margin: 1.8em 0 .4em; }
+    p, li, dd { max-width: 73ch; text-wrap: pretty; }
+    .intro { font-size: 1.15rem; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: .7em 1.6em; margin: 1.5rem 0; font-weight: 600; }
+    ol, ul { padding-inline-start: 1.4rem; }
+    li { padding-left: .3rem; margin: .5rem 0; }
+    li::marker { font-weight: 650; color: var(--muted); }
+    figure { margin: 1.6rem 0 2rem; }
+    img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: .45rem; box-shadow: 0 0 0 1px var(--line); }
+    figcaption { margin: .9rem auto 0; font-size: .94rem; max-width: 78ch; color: var(--muted); }
+    dl { display: grid; gap: .8rem 1.5rem; grid-template-columns: minmax(12rem, 1fr) 3fr; max-width: 56rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    @media (max-width: 40rem) { dl { display:block; } dt { margin-top: .75rem; } }
+    @media print { body { max-width: none; padding: 0; } nav { display:none; } figure, li { break-inside: avoid; } h2, h3 { break-after: avoid; } a { color: inherit; } img { max-height: 65vh; } }
+  </style>
+</head>
+<body id="top">
+<header><strong>Lightpress Printer Profiler Help</strong><a href="projects-and-targets.html">Set up a project</a><a href="patch-design.html">Add colors to a target</a><a href="sources.html">Technical references</a></header>
+<main>
+  <h1>Check a profile against a printed sheet</h1>
+  <p class="intro">A printer profile predicts the color of each patch. To see how well it predicts your next print, measure a separate sheet made with the same printer, ink, paper, and settings.</p>
+  <nav aria-label="In this guide">
+    <a href="#inputs">Choose the files</a><a href="#source-dialog">Identify the sheet</a><a href="#method">Read the results</a><a href="#saving">Save a check</a><a href="#projects">Share a target</a>
+  </nav>
+  <p>Have the profile, the printed sheet, and its chart reference ready. The <strong>TI2</strong> gives each patch a position and printer values. The <strong>TI3</strong> holds the readings from a particular print. One TI2 can go with several TI3 files.</p>
+  <p>The six readings here are calculated examples. For your own check, use instrument measurements and the print record. Select any screenshot to see it at full size.</p>
+
+  <section aria-labelledby="inputs">
+    <h2 id="inputs">1. Match the files to your sheet</h2>
+    <p>Open the project that holds the profile. For a new scan, go to <strong>Measure &amp; review</strong>. If the TI2 is missing, choose <strong>File → Import → Target…</strong>. Under <strong>Patch reference</strong>, select the TI2 that matches the sheet you printed. Check the layout and patch positions, especially if two charts have the same patch count. Then choose <strong>Actions → Scan Chart…</strong> and select the print and measurement condition.</p>
+    <p>For a partially scanned sheet, select its patch reference and the unfinished set under <strong>Readings</strong>. Choose <strong>Actions → Continue Scanning…</strong> to resume with the same printed sheet, instrument, measurement condition and calibration standard. If any of these changed, start a new scan.</p>
+    <p>If you already have a TI3, choose the shortest route that fits your files.</p>
+    <dl>
+      <dt>Both files are on disk</dt><dd>Choose <strong>File → Import → Verification Chart and Readings…</strong>. Select the TI2, then the TI3. Check <strong>Import into</strong> and choose <strong>Use These Readings</strong>.</dd>
+      <dt>The chart is in the project</dt><dd>Choose <strong>File → Import → Measurements…</strong>. If more than one chart matches, select the one you printed.</dd>
+      <dt>Another project has the files</dt><dd>Use <a href="#projects">Add from Another Project…</a>. Check the print settings before you use another project’s readings.</dd>
+    </dl>
+    <p><strong>Verification Chart and Readings…</strong> reserves those readings for checks. To use an ordinary characterization chart for a fit, select its complete measurement set in <strong>Build profile</strong> and choose <strong>Allow These Readings in Build…</strong>. Only the build rows become eligible. That print can no longer independently verify a profile built from it. Verification, diagnostic and refinement charts keep their original roles.</p>
+    <p id="validate">In <strong>Validate</strong>, check <strong>Patch reference</strong> and <strong>Readings</strong>. Confirm the patch count. Under <strong>Profile</strong>, choose the revision you want to test. The profile and chart must use the same printer channels, such as RGB.</p>
+    <figure><a href="select-sheet.png"><img src="select-sheet.png" alt="Validate pairs Sheet 02.ti2 with six readings in Sheet 02.ti3 and revision 1 of the printer profile."></a>
+      <figcaption>All six patches have readings, but the print run is still unknown. Check the TI3 filename and your job notes. Validate can use different readings from Build profile.</figcaption></figure>
+    <p>Click <strong>Validate Profile</strong>. In <strong>Profiles → Readings</strong>, check the profile revision and the readings filename above the results.</p>
+  </section>
+
+  <section aria-labelledby="source-dialog">
+    <h2 id="source-dialog">2. Identify the print you measured</h2>
+    <p>Two sheets can have the same patch layout. The mark on your sheet, your job log, or a saved print record tells you which one you measured.</p>
+    <ol>
+      <li>If you imported readings, open <strong>Overview → Measurements</strong> and check <strong>Origin</strong>. A <strong>Suggested</strong> print still needs confirmation. Choose <strong>Identify Print…</strong> to confirm a match or <strong>Print unknown</strong> to clear a mistaken choice.</li>
+      <li>In <strong>Profiles → Readings</strong>, choose <strong>Record Source for A…</strong> if the source dialog hasn’t opened. Describe how the sheet relates to the one used to build profile A.</li>
+      <li>Enter the sheet mark or job ID under <strong>Job reference</strong>. Click <strong>Record source</strong>. If you’re comparing profiles, use <strong>Record Source for B…</strong> to answer the same question for B.</li>
+    </ol>
+    <p>In <strong>Refine</strong>, choose <strong>Use as Original</strong> only for the TI3 that built the selected profile. If you copy it into the project, the copy keeps that measurement’s print and known measurement condition. If you correct a print assignment later, check the copy listed as the original too. Lightpress blocks a merge when recorded print settings or measurement conditions disagree.</p>
+    <figure><a href="record-source.png"><img src="record-source.png" alt="The operator has selected Separate print run · same condition and entered Metallic · sheet 02 as the job reference." loading="lazy"></a>
+      <figcaption>Choose <strong>Separate print run · same condition</strong> only when the print settings and measurement condition match. Check media, quality, and color correction in the driver.</figcaption></figure>
+    <p>Use <strong>Rereading the same printed spots</strong> for another pass over the original patches. Choose <strong>Other impression on the same run</strong> for another copy from that run. If the record is incomplete, choose <strong>Source not recorded</strong>.</p>
+  </section>
+
+  <section aria-labelledby="method">
+    <h2 id="method">3. Find the patches with the largest errors</h2>
+    <p>ΔE00 measures the difference between two colors. Here it compares the color the profile predicted with the color you measured. A smaller value means a closer match.</p>
+    <ol>
+      <li>Read the group label first. The <strong>median</strong> is the middle error in that group. The <strong>95th percentile</strong> shows how large the errors get near the upper end. <strong>Worst</strong> is the largest error.</li>
+      <li>Click the ΔE00 heading for the profile you’re checking until the largest values appear first. Select a row in the group you’re investigating.</li>
+      <li>Use <strong>Chart position</strong> to find the patch on your sheet. Compare measured and predicted Lab values. A higher measured L* means the patch printed lighter than predicted.</li>
+    </ol>
+    <figure><a href="inspect-patch.png"><img src="inspect-patch.png" alt="Patch 3 at A3 has the largest error, 3.783 ΔE00. Its measured L* is 46.9 and its predicted L* is 42.9." loading="lazy"></a>
+      <figcaption>A3 is lighter than predicted. Its a* and b* values match to one decimal place. The note above the table says the operator reported a separate run. The measurement conditions are unknown, so check the job records before drawing conclusions. On your own print, inspect the patch and measure it again if you suspect a smudge or a reading error.</figcaption></figure>
+    <h3>Compare the same RGB patches</h3>
+    <p>If you used a check to choose regions in <strong>Refine</strong>, keep it as a record of that decision. After building the revised profile, print and measure a new verification chart. Compare both profiles on that print. A repeat of the earlier test can help track a problem area, but it gives a less independent estimate of overall accuracy.</p>
+    <p>Sort <strong>Outside both fits</strong> to find holdouts and independent checks at printer values unseen by either profile. For one profile, use <strong>Outside fit</strong>. If Lightpress reports the profiles separately, check the measurement conditions and device encoding before comparing errors.</p>
+    <p>On an RGB face, one channel is at its minimum or maximum. On an edge or corner, at least two are. These counts describe printer values. A face can print inside the gamut and equal channels can print with a tint. <strong>Predicted C*ab &lt; 5</strong> counts each profile’s predictions near the neutral axis. It sets no tolerance for accuracy. With zero checks in a region, the overall score can’t tell you how well the profile works there.</p>
+    <p>For more boundary checks, choose <strong>Include faces, edges and grays</strong> under <strong>Allocation</strong> in Patch Design or <strong>Validation sampling</strong> in Target Layout. Reserve the same test colors outside both builds and check both profiles against one set of readings.</p>
+    <h3>What each group can tell you</h3>
+    <p>Compare groups of similar size. The 95th percentile appears for groups with at least 20 observations. For a smaller group, inspect its maximum and individual patches. A good forward prediction alone can’t tell you how perceptual mapping or the inverse transform will look in print.</p>
+    <dl>
+      <dt>Build fit</dt><dd>These readings helped build the profile. The errors describe how closely it fits its own data.</dd>
+      <dt>Characterization-chart holdout</dt><dd>These patches came from the original run. Their readings stayed out of the fit.</dd>
+      <dt>Independent check</dt><dd>You measured a separate run under matching conditions. Check whether the printer values were familiar or new to the fit.</dd>
+      <dt>Relationship unknown</dt><dd>Lightpress lacks the evidence to connect the readings to the original run.</dd>
+      <dt>Separate print · original readings unknown</dt><dd>You identified a separate run, but Lightpress can’t tell which readings built the profile.</dd>
+      <dt>Different print condition</dt><dd>The print settings or measurement conditions differ. Lightpress leaves these readings out of the summary.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="saving">
+    <h2 id="saving">4. Save the check with the revision</h2>
+    <p>Click <strong>Save Check…</strong> beside the results, or <strong>Save New Check…</strong> to keep a recalculation. Wait for the saved date before switching profiles. For a project check, choose <strong>Show in History</strong> to find the entry in <strong>Overview</strong>.</p>
+    <figure><a href="saved-check.png"><img src="saved-check.png" alt="The Metallic project has one entry in Validation and three completed steps for Keep a profile in check." loading="lazy"></a>
+      <figcaption>The example project now lists one saved check under <strong>Validation</strong>. Lightpress counts it toward the goal because the operator identified a separate run. The check applies to this revision. Use the same test colors and conditions to compare future runs.</figcaption></figure>
+    <p>To inspect an earlier check, click <strong>Validation</strong> and select it. Follow <strong>Related items</strong> to the profile or readings. Choose <strong>Open Saved Check</strong> to see the results.</p>
+    <p>When Lightpress can’t verify the exact inputs of an older check, its original entry stays in History. Save the recalculation to keep a dated result with the current settings.</p>
+    <p>For the goal <strong>Keep a profile in check</strong>, a saved fit appears in the history. To complete the goal, save an independent check of the current revision. Simulated instrument readings are for practice only.</p>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Use one target for two papers</h2>
+    <p>You can print the same patches on two papers. Here, <strong>Metallic</strong> holds the original TI2. You’ll link that file to <strong>Baryta</strong>, then record and measure a new print for Baryta.</p>
+    <h3>Add the chart from Metallic</h3>
+    <ol>
+      <li>Open <strong>Baryta</strong> and click <strong>Overview</strong>. Choose <strong>Project Actions → Add from Another Project…</strong>.</li>
+      <li>Check that the heading reads <strong>Add to Baryta</strong>. Choose <strong>Metallic</strong> from the <strong>From</strong> menu.</li>
+      <li>Select <code>Sheet 02.ti2</code> and review <strong>Included files</strong>. Leave <strong>Copy files into project folder</strong> off. Click <strong>Add</strong>.</li>
+    </ol>
+    <figure><a href="add-from-project.png"><img src="add-from-project.png" alt="Add to Baryta shows Metallic’s target, measurements, and profile. Only Sheet 02.ti2 is selected." loading="lazy"></a>
+      <figcaption>Only the patch reference appears under <strong>Included files</strong>. You can also add measurements or an ICC revision. If the paper or other print settings differ, use the readings for comparison only.</figcaption></figure>
+    <h3>Check the link and print the chart</h3>
+    <p>In <strong>Overview → Targets</strong>, select the target. Check <strong>Location</strong> and <strong>Added from</strong>. Under <strong>Related items</strong>, click the source project to preview the original record.</p>
+    <figure><a href="project-overview.png"><img src="project-overview.png" alt="Baryta lists Sheet 02.ti2 under Targets. Availability says Linked and Added from identifies Metallic." loading="lazy"></a>
+      <figcaption>Baryta now has one target. Its Prints, Measurements, and Profiles sections are still empty.</figcaption></figure>
+    <p>The TI2 describes the patches. Print the matching TIFF, PostScript, or EPS pages at actual size with color correction off in both the printing app and the driver. Click <strong>Open in Record Print</strong> to save your sheet mark and settings. Scan the new print in <strong>Measure &amp; review</strong>.</p>
+    <h3>Find or repair the original</h3>
+    <p>Choose <strong>Project Actions → Manage Files…</strong>. Select a file and check its location and the projects that use it. <strong>Show in Finder</strong> reveals the file on disk.</p>
+    <figure><a href="manage-files.png"><img src="manage-files.png" alt="Sheet 02.ti2 is Linked and Shared. Used by lists both Baryta and Metallic." loading="lazy"></a>
+      <figcaption><strong>Linked</strong> means Baryta uses a file outside its own folder. <strong>Shared</strong> means several projects use that original. Check <strong>Used by</strong> before moving it.</figcaption></figure>
+    <ul>
+      <li>If the drive is offline, reconnect it. For a missing file, choose <strong>Relink File…</strong> and select the original. If the folder moved, select <strong>Find other missing files in this folder</strong> when available. Check the verified matches before you click <strong>Relink</strong>.</li>
+      <li>For a missing target folder, choose <strong>Relink Folder…</strong>. Select the folder containing the TI2 and its pages. Click <strong>Check Folder</strong>, review the projects that use it, then click <strong>Relink</strong>.</li>
+      <li>If the file changed, locate a backup of the original or choose <strong>Add as New Version…</strong>. You can review saved results, but Lightpress can’t recreate overwritten files.</li>
+      <li>For a local copy, select the file and choose <strong>File Actions → Copy into Project…</strong>. To bring all remaining linked files into this project, choose <strong>Project Actions → Collect Files into Project…</strong>.</li>
+      <li>To take the project to another Mac, choose <strong>Export Portable Project…</strong>. Review the size and file count, then click <strong>Export</strong>. Take the entire folder to the other Mac and <a href="projects-and-targets.html#import">copy it into your workspace</a>. Your original project keeps its links.</li>
+    </ul>
+  </section>
+</main>
+<footer><a href="#top">Back to the start</a><a href="sources.html">Technical references and credits</a></footer>
+</body>
+</html>

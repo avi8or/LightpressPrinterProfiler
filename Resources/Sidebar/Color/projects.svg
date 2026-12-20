@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-color-projects-title">
+  <title id="lp-color-projects-title">Projects</title>
+  <defs>
+    <linearGradient id="lp-color-projects-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#28a4ed" stop-opacity="1"/>
+      <stop offset="1" stop-color="#1166c5" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lp-color-projects-2" x1="10%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0" stop-color="#64d2ff" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#3aa6f3" stop-opacity="1"/>
+      <stop offset="1" stop-color="#2170d7" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g id="lp-color-projects" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1.61 5.49Q1.61 4.04 3.05 4.04H8.54Q9 4.04 9.44 4.47L10.88 5.86Q11.31 6.27 11.97 6.27H20.95Q22.39 6.27 22.39 7.72V18.67Q22.39 20.13 20.94 20.13H3.06Q1.61 20.13 1.61 18.67Z" fill="url(#lp-color-projects-1)" stroke="#237fcb" stroke-width="0.93"/>
+    <rect x="2.83" y="7.61" width="18.34" height="8.6" rx="0.51" fill="#f5fbff" stroke="none"/>
+    <path d="M1.25 9.86Q1.25 9.2 2.07 9.2H21.93Q22.75 9.2 22.75 9.86V18.94Q22.75 20.35 21.34 20.35H2.66Q1.25 20.35 1.25 18.94Z" fill="url(#lp-color-projects-2)" stroke="#1388d4" stroke-width="0.58"/>
+  </g>
+</svg>

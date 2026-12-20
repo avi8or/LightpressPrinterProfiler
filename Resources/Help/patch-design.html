@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Add colors to a target · Lightpress Printer Profiler Help</title>
+  <style>
+    :root { font: 100%/1.58 system-ui, sans-serif; color-scheme: light dark; --ink: light-dark(#19232c, #f1f4f6); --muted: light-dark(#485a68, #b4c4cf); --line: light-dark(#d0d8de, #455059); --link: light-dark(#075d9b, #8acbff); }
+    body { margin: auto; max-width: 65rem; padding: 0 clamp(1rem, 5vw, 4rem) 4rem; color: var(--ink); }
+    header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .9rem; padding: 1.2rem 0; color: var(--muted); }
+    header { border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); margin-top: 3rem; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    h1, h2, h3 { line-height: 1.16; text-wrap: balance; letter-spacing: -.018em; }
+    h1 { font-size: clamp(2.3rem, 5.8vw, 4.1rem); margin: .85em 0 .4em; }
+    h2 { font-size: clamp(1.65rem, 3.5vw, 2.25rem); margin: 2.2em 0 .7em; border-top: 1px solid var(--line); padding-top: 1em; }
+    h3 { font-size: 1.25rem; margin: 1.8em 0 .4em; }
+    p, li, dd { max-width: 73ch; text-wrap: pretty; }
+    .intro { font-size: 1.15rem; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: .7em 1.6em; margin: 1.5rem 0; font-weight: 600; }
+    ol, ul { padding-inline-start: 1.4rem; }
+    li { padding-left: .3rem; margin: .5rem 0; }
+    li::marker { font-weight: 650; color: var(--muted); }
+    figure { margin: 1.6rem 0 2rem; }
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: .45rem; box-shadow: 0 0 0 1px var(--line); }
+    figcaption { margin: .9rem auto 0; font-size: .94rem; max-width: 78ch; color: var(--muted); }
+    dl { display: grid; gap: .8rem 1.5rem; grid-template-columns: minmax(12rem, 1fr) 3fr; max-width: 56rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    @media (max-width: 40rem) { dl { display:block; } dt { margin-top: .75rem; } }
+    @media print { body { max-width: none; padding: 0; } nav { display:none; } figure, li { break-inside: avoid; } h2, h3 { break-after: avoid; } a { color: inherit; } img { max-height: 65vh; } }
+  </style>
+</head>
+<body id="top">
+<header><strong>Lightpress Printer Profiler Help</strong><a href="projects-and-targets.html">Set up a project</a><a href="sources.html#chart">Technical references</a></header>
+<main>
+  <h1>Add colors to a target</h1>
+  <p class="intro">You can add colors from a photograph, reuse patches from an earlier chart or enter a single color. Lightpress shows how much paper each choice takes before you change the draft.</p>
+  <nav aria-label="In this guide">
+    <a href="#image">Sample an image</a><a href="#saved">Reuse patches</a><a href="#color">Enter a color</a><a href="#paper">Compare paper use</a><a href="#duplicates">Review duplicates</a><a href="#find">Find your patches</a>
+  </nav>
+  <p>Open <strong>Generate Target → Patch Design</strong>. If you see a saved chart, click <strong>New Target Draft</strong>. Set the patch count or paper allowance in the right sidebar, then choose a generator. <strong>Patch Recipes…</strong> controls how ArgyllCMS distributes the generated colors.</p>
+  <p>Type a valid total in Patch Design or Target Layout to update both views. For example, enter <strong>3000</strong> for a 3,000-patch chart. While the field is empty or below the required minimum, the last valid plan stays available. See how to <a href="projects-and-targets.html#layout">check the count and paper together</a>.</p>
+  <p>Try the workflow with 48 patches. For many RGB printers using lookup-table profiles, <a href="https://www.argyllcms.com/doc/targen.html">ArgyllCMS suggests about 500 to 3,000 patches</a>. Check the number of distinct build colors and where they fall in the RGB cube. At 3,000 patches, a new chart with <strong>Scale with total</strong> reserves 343 checks and 86 repeats, leaving 2,571 patches for the fit.</p>
+  <p>Click <strong>Add Source…</strong> beside <strong>Sources</strong> to add a group of colors. For one patch, use the row at the top of the <strong>Patch RGB table</strong>.</p>
+  <figure><a href="patch-design.png"><img src="patch-design.png" width="1040" alt="Sample ramps.tif is selected in Sources. The sheet and RGB cube outline its patches, and the table marks its rows with checkmarks."></a>
+    <figcaption>Here, 100 image samples replaced 100 generated patches. The chart still has 1,400 patches. Select a source and click <strong>Show patches</strong> to see where its colors landed. Click any screenshot to see it at full size.</figcaption></figure>
+
+  <section aria-labelledby="image">
+    <h2 id="image">Sample an image</h2>
+    <ol>
+      <li>Choose <strong>Add Source… → Image Samples…</strong>. Click <strong>Choose Image…</strong> or use <strong>Use Proof Image</strong> to copy the crop and marks from Proof.</li>
+      <li>Use <strong>Crop</strong> to limit where Auto looks. Mark a particular pixel with <strong>Point</strong>, drag a <strong>Line</strong> across a gradient or draw an <strong>Area</strong> to sample a grid.</li>
+      <li>Turn on <strong>Auto</strong> and enter the total you want under <strong>Requested</strong>. Auto keeps your marks and fills the remaining places from the crop. Turn it off to use only the pixels you marked.</li>
+    </ol>
+    <figure><a href="image-samples.png"><img src="image-samples.png" width="738" alt="A crop on a color ramp contains a point, a line of samples and a rectangular grid. Auto is on and Requested is 32." loading="lazy"></a>
+      <figcaption>The point, line and grid account for 18 samples. Auto adds 14 to reach 32. Check the usable count at the bottom of the window.</figcaption></figure>
+    <h3>Which RGB values should I use?</h3>
+    <dl>
+      <dt>Printer RGB</dt><dd>For colors from a photograph, select the Proof output for your printer and paper or click <strong>Choose ICC…</strong> to select its RGB profile. Lightpress applies the profile to the samples. Print the target with color correction off to avoid a second conversion.</dd>
+      <dt>Original RGB</dt><dd>Use this to send the image’s RGB numbers directly to the printer. The printed color depends on the printer, ink and paper.</dd>
+      <dt>Convert to sRGB</dt><dd>For grayscale or CMYK artwork, choose this to get RGB values without a printer profile.</dd>
+    </dl>
+    <p>Click <strong>Review samples…</strong>. Select a swatch to compare the source pixel with the values for the patch. Choose <strong>Exclude pixel</strong> to leave it out or <strong>Edit samples…</strong> to change the selection.</p>
+    <figure><a href="review-samples.png"><img src="review-samples.png" width="738" alt="The selected teal pixel at X 251, Y 151 has source and Original RGB values of 0, 125, 125. All 32 samples are usable." loading="lazy"></a>
+      <figcaption>In this example, click <strong>Use 32</strong> to <a href="#paper">compare paper use</a>. The button shows how many samples you can use.</figcaption></figure>
+    <p>Lightpress saves the accepted values with the draft. Keep the image and any printer profile you used if you want to sample again.</p>
+  </section>
+
+  <section aria-labelledby="saved">
+    <h2 id="saved">Reuse patches from an earlier target</h2>
+    <p><strong>To pick individual colors</strong>, choose <strong>Add Source… → Saved Patch Set…</strong>. Pick a chart in this project or choose <strong>Add from Another Project…</strong>. A new set starts with all build patches selected. To select a subset, click the first row you want without a modifier key, then Command-click each additional row. Click <strong>Select All Build Patches</strong> to restore the full selection. The <strong>Excluded</strong> tab explains which rows you can’t use. Click <strong>Review Paper Use…</strong>.</p>
+    <figure><a href="saved-patch-set.png"><img src="saved-patch-set.png" width="710" alt="A and F are selected in the four build rows of Portrait.ti2. Review Paper Use is enabled." loading="lazy"></a>
+      <figcaption>Click A, then Command-click F. Check the count at the bottom before continuing. The validation, repeat and diagnostic rows in this sample are on <strong>Excluded</strong>.</figcaption></figure>
+    <p><strong>To keep every color and its role</strong>, go to <strong>Target Layout → Start with → Saved patches…</strong>. Select a target and click <strong>New Layout</strong>. For a split roll, choose either cut to reuse the whole target. Keep both references, <code>patch-roles.csv</code> and <code>SHA256SUMS</code> together.</p>
+    <p>For a regular target with build patches, open <strong>Patch Design</strong> and click <strong>Extend as New Draft…</strong> to add colors to a copy. The saved target and its readings stay intact. For verification, refinement and diagnostic charts, <strong>New Layout</strong> keeps the patch set and its purpose intact. <strong>Extend</strong> is unavailable for those charts.</p>
+  </section>
+
+  <section aria-labelledby="color">
+    <h2 id="color">Enter one color</h2>
+    <p>At the top of the <strong>Patch RGB table</strong>, type three values or click <strong>Sliders…</strong>. The name is optional. Use <strong>RGB</strong> for exact device values from 0 to 255, <strong>HSB</strong> to adjust hue, saturation and brightness, or <strong>Lab (D50)</strong> to enter a measured color.</p>
+    <figure><a href="patch-sliders.png"><img src="patch-sliders.png" width="406" alt="Lab (D50) sliders show L* 45.16, a* 57.34 and b* 46.53. Device RGB is 196, 50, 32." loading="lazy"></a>
+      <figcaption>Lightpress converts Lab to sRGB and warns if the color falls outside that range. Check <strong>Device RGB</strong> for the numbers the chart will use. The conversion can’t predict the printed result.</figcaption></figure>
+    <p>Click <strong>Done</strong> if you used the sliders, then <strong>Add Patch…</strong>. To enter several colors together, choose <strong>Add Source… → Custom RGB…</strong>.</p>
+  </section>
+
+  <section aria-labelledby="paper">
+    <h2 id="paper">Add patches or keep the total?</h2>
+    <p>Compare the sheet counts or roll lengths. A larger chart can fit on the same number of sheets if there’s room on the last page.</p>
+    <figure><a href="patch-paper.png"><img src="patch-paper.png" width="587" alt="For a draft of 1,400 patches, adding 100 brings the total to 1,500. Replacing 100 keeps the total at 1,400. Both options use six sheets." loading="lazy"></a>
+      <figcaption>In this larger example, both choices fit on six sheets. The difference is which generated colors you keep.</figcaption></figure>
+    <dl>
+      <dt>Add 100 patches</dt><dd>Keep all 1,400 generated colors and add the 100 samples. Choose this if you want to preserve the colors already in the draft.</dd>
+      <dt>Replace 100 generated patches</dt><dd>Keep the total at 1,400. Lightpress recalculates the remaining 1,300 generated colors, so more than 100 colors can change.</dd>
+    </dl>
+    <p>Select an option and click <strong>Add Source</strong> or <strong>Add Patch</strong>. <strong>Cancel</strong> leaves the draft unchanged. After you apply a change, use <strong>Edit → Undo</strong> to reverse it.</p>
+  </section>
+
+  <section aria-labelledby="duplicates">
+    <h2 id="duplicates">Review repeated colors across sources</h2>
+    <p>In <strong>Patch Design</strong> or <strong>Target Layout</strong>, choose <strong>Review Duplicates…</strong>. Compare the source, role and output code within each group. The same RGB values can occur more than once. Different values can also match after calibration or rounding. A matching code tells you what you plan to send to the printer. Measurements can still vary.</p>
+    <p>The <strong>Removal</strong> column explains which patches must stay. If every match is protected, you can still inspect the sources. To reuse a subset of a saved target’s build patches, start another draft and choose <strong>Add Source… → Saved Patch Set…</strong>.</p>
+    <ol>
+      <li>Select the extras to remove or click <strong>Select All Eligible</strong>. To choose which source survives a match, select the rows to keep and click <strong>Keep Selected, Mark Others</strong>. Review the marked rows before continuing.</li>
+      <li>Include matches caused only by output encoding or intentional endpoint and <code>targen</code> repeats only if you want to remove those observations. Removing a repeated build patch changes its weight in the fit. You may want several paper-white and black readings to check variation.</li>
+      <li>For ten extras in a 3,000-patch chart, choose <strong>Reduce total to 2,990</strong> or <strong>Keep 3,000 with 10 new colors</strong>.</li>
+      <li>Click <strong>Check Layout</strong> after each change. If the generator, calibration or output precision leaves too few unique codes, the review reports the shortfall. The draft stays unchanged. Keep more patches or reduce the total and check again.</li>
+    </ol>
+    <figure><a href="review-duplicates.png"><img src="review-duplicates.png" width="1040" alt="Review Duplicates shows 10 eligible extras. Reducing the total leaves 2,990 patches and 2,561 distinct build colors." loading="lazy"></a>
+      <figcaption><strong>Reduce total</strong> removes ten extra occurrences. You keep the same set of distinct colors. A smaller count can still use the same amount of paper.</figcaption></figure>
+    <figure><a href="keep-total.png"><img src="keep-total.png" width="1040" alt="Keeping 3,000 patches gives 10 unique replacements and 2,571 distinct build colors." loading="lazy"></a>
+      <figcaption><strong>Keep 3,000</strong> fills the ten places with new output codes. The 343 validation patches and 86 repeat assignments stay in place.</figcaption></figure>
+    <p>Click <strong>Apply</strong> to update Patch Design and Target Layout together. Lightpress turns off <strong>Scale with total</strong> to preserve the checks and repeats you reviewed. Use <strong>Edit → Undo</strong> to restore the earlier plan.</p>
+  </section>
+  <section aria-labelledby="find">
+    <h2 id="find">Find your patches before printing</h2>
+    <p>Click a dot in the RGB cube to find its patch on the sheet and in the table. Choose <strong>Hide Settings</strong> to enlarge the previews and table. <strong>Show Settings</strong> brings the sidebar back. Under <strong>Sources</strong>, select a row and click <strong>Edit…</strong> to change it or <strong>Remove</strong> to review what happens if you leave it out.</p>
+    <p>Under <strong>Allocation</strong>, reserve <strong>Validation</strong> patches to check the profile on the same print run. Use <strong>Repeats</strong> to compare copies of a color in different positions. In <strong>Output</strong>, check the pages before generating the target.</p>
+    <p>In the RGB cube, use Option and the arrow keys to rotate. Press 0 to restore the view.</p>
+    <p>Check the feed and paper size before generating. A 36-inch roll measures 914.4 mm across. Your editable draft can use different paper from a saved target. If the draft is missing, Lightpress can recover the selected target’s paper, reader and placement settings from its verified preset. If the chart lacks paper information, choose the feed and dimensions.</p>
+    <p><strong>Saved i1Pro layout</strong> means the recorded <code>printtarg</code> command identifies the patch geometry only. Check the model and minimum patch size on your reader before printing.</p>
+    <p>Choose <strong>New Layout from This Target</strong> to reuse the printed patches and their calibration. Check the curve and how it was applied before printing.</p>
+    <p>Choose <strong>View → Show Task Log</strong> to <a href="projects-and-targets.html#log">follow generation</a> through saving and adding the target to the project. Click <strong>Current</strong> to return from a recent job to live output.</p>
+    <p>Already built a profile? To investigate a problem in a photograph, choose <strong>Refine → Patches from an Image…</strong> and measure a supplemental strip. Editing a draft leaves existing profiles unchanged.</p>
+  </section>
+</main>
+<footer><a href="#top">Back to the start</a><a href="printed-sheet.html">Check a profile against a printed sheet</a></footer>
+</body>
+</html>
