@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Technical references · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="https://github.com/avi8or/LightpressPrinterProfiler">Public project on GitHub</a>
+</header>
+<main>
+  <h1>Technical references</h1>
+  <p class="intro">Start with the file or result you want to understand. The <a href="index.html">illustrated guides</a> open locally. Links to ArgyllCMS, the ICC, and the current source on GitHub need an internet connection.</p>
+  <nav aria-label="Reference topics">
+    <a href="#setup">Install ArgyllCMS</a>
+    <a href="#tools">What each tool does</a>
+    <a href="#files">Project files</a>
+    <a href="#chart">Charts and scans</a>
+    <a href="#build">Profile builds</a>
+    <a href="#checks">Validation</a>
+    <a href="#proof">Soft proofs</a>
+    <a href="#spot">Spot readings</a>
+    <a href="#development">Development</a>
+    <a href="#credits">Credits and license</a>
+  </nav>
+
+  <h2 id="setup">Install and locate ArgyllCMS</h2>
+  <p>Choose <strong>Help → Set Up ArgyllCMS…</strong> to <a href="projects-and-targets.html#setup">check the tool folder</a>. See <a href="https://www.argyllcms.com/downloadmac.html">ArgyllCMS for macOS</a>, the <a href="https://www.argyllcms.com/doc/Installing_OSX.html">installation instructions</a>, and the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ArgyllInstallation.swift">Lightpress search and processor checks</a>. Graeme Gill’s <a href="https://www.argyllcms.com/doc/Scenarios.html">ArgyllCMS workflows</a> explain how the commands fit together.</p>
+
+  <h2 id="tools">Which tool did the work?</h2>
+  <p>Lightpress runs Graeme Gill’s ArgyllCMS tools on your Mac. Start with the task you were doing. Open the command name for ArgyllCMS’s reference or follow the example to see what Lightpress adds.</p>
+  <dl>
+    <dt>Choose patches</dt><dd><a href="https://www.argyllcms.com/doc/targen.html"><code>targen</code></a> generates device values for an ArgyllCMS spread. Lightpress can <a href="image-target.html">mix in colors from an image</a>, assign patch roles and review duplicates at the precision you’ll print.</dd>
+    <dt>Lay out the sheet</dt><dd><a href="https://www.argyllcms.com/doc/printtarg.html"><code>printtarg</code></a> places patches on pages and writes the TI2 reference. Lightpress <a href="target-options.html#placement">previews the layout</a> and connects a particular print with that reference.</dd>
+    <dt>Scan a chart</dt><dd><a href="https://www.argyllcms.com/doc/chartread.html"><code>chartread</code></a> talks to the instrument, checks rows and supports resuming a partial TI3. Lightpress can <a href="scan-recovery.html#retry">answer a retry prompt</a>, show which row to read next and keep separate attempts together.</dd>
+    <dt>Measure one color</dt><dd><a href="https://www.argyllcms.com/doc/spotread.html"><code>spotread</code></a> runs the instrument session. Lightpress <a href="spot-options.html">shows options for that session</a> and lets you keep, exclude, average and compare individual readings.</dd>
+    <dt>Prepare the measurements</dt><dd><a href="https://www.argyllcms.com/doc/spec2cie.html"><code>spec2cie</code></a> calculates color values from spectra for a light and observer. <a href="https://www.argyllcms.com/doc/average.html"><code>average</code></a> can combine repeated measurements. Lightpress tracks the <a href="build-options.html#fit">fitting rows and reserved checks</a> so you can trace a result back to its inputs.</dd>
+    <dt>Build the ICC file</dt><dd><a href="https://www.argyllcms.com/doc/colprof.html"><code>colprof</code></a> fits the printer model and writes the profile. Lightpress <a href="colprof-settings.html">explains the controls</a>, shows the proposed command and keeps named alternatives alongside earlier revisions.</dd>
+    <dt>Look up a color</dt><dd><a href="https://www.argyllcms.com/doc/xicclu.html"><code>xicclu</code></a> looks up values in an ICC profile. Lightpress uses it to check a mapping source and to <a href="spot-read.html#wanted">estimate printer values for wanted colors</a>.</dd>
+    <dt>Map a specific artwork</dt><dd><a href="https://www.argyllcms.com/doc/extracticc.html"><code>extracticc</code></a> extracts the profile embedded in a TIFF or JPEG. <a href="https://www.argyllcms.com/doc/tiffgamut.html"><code>tiffgamut</code></a> calculates the image gamut. Lightpress lets you <a href="profile-history.html#artwork">try that gamut in a variant</a> with the same fitting data as your baseline.</dd>
+  </dl>
+  <p>For a soft proof, Apple ColorSync applies the ICC transforms and reads the profile’s gamut check when available. Lightpress <a href="proof-warnings.html#try">filters the warning by predicted color shift</a> and reports the fraction of the crop that meets your criteria. You can also proof compatible profiles made outside Lightpress.</p>
+
+  <h2 id="files">Trace a file across projects</h2>
+  <p>Open <strong>Active Project Overview</strong> to trace a print, reading, or revision. Use <strong>Project Actions → Manage Files…</strong> for locations and availability. See <a href="printed-sheet.html#projects">Use one target for two papers</a>.</p>
+  <ul>
+    <li><a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProjectRelationships.swift">Project relationships</a> connect chart layouts, print records, and individual scans. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProjectReuse.swift">reuse plan</a> identifies which files and settings accompany an item.</li>
+    <li>The <a href="projects-and-targets.html#workspace">workspace</a> sets the destination for new work. When you <a href="projects-and-targets.html#import">receive a project</a>, the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProjectImportPlan.swift">import checks</a> distinguish the incoming folder from your working copy.</li>
+    <li><a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ImportOwnership.swift">Bookmarks and checksums</a> help locate and verify linked originals. Check the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/LinkedFileOperations.swift">effects of relinking and copying</a> before you change a shared file. A <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProjectFolderExport.swift">portable export</a> collects the files needed on another Mac.</li>
+    <li>A project profile, a library copy, and a <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProfileInstallation.swift">ColorSync installation</a> can exist separately. See <a href="projects-and-targets.html#profiles">Find or install a profile</a>.</li>
+  </ul>
+
+  <h2 id="chart">Generate a chart and read a print</h2>
+  <dl>
+    <dt>Patch values</dt><dd><a href="https://www.argyllcms.com/doc/targen.html">targen</a> generates device values. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/PatchBudget.swift">patch count</a> includes generated colors, added sources, validation patches, and repeats. <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/PatchImageSamples.swift">Image sampling</a> uses the original pixels. <a href="patch-design.html#duplicates">Review duplicates</a> before committing paper.</dd>
+    <dt>Pages and TI2</dt><dd><a href="https://www.argyllcms.com/doc/printtarg.html">printtarg</a> lays out printable pages and the patch reference. A <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/PrintJobSnapshot.swift">print record</a> identifies a particular impression. A <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkTables.swift">matching layout</a> can apply to several impressions.</dd>
+    <dt>Readings and TI3</dt><dd><a href="https://www.argyllcms.com/doc/chartread.html">chartread</a> drives the instrument. The <a href="https://www.argyllcms.com/doc/ti3_format.html">TI3 format</a> stores device values, measurements, and optional spectra. Lightpress records the <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ChartAcquisition.swift">scan attempt</a> separately.</dd>
+    <dt>Interrupted scan</dt><dd>The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ScanPage.swift">scan controls</a> let you <a href="measure-and-build.html#resume">save a partial reading</a>. <strong>Stop Scan</strong> discards the new work from that attempt. Answer instrument prompts in the console. The <a href="projects-and-targets.html#log">Task Log</a> shows <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/TaskConsole.swift">job progress and output</a>.</dd>
+  </dl>
+
+  <h2 id="build">Build an ICC profile</h2>
+  <p>Check the <a href="measure-and-build.html#build">selected reading and patch roles</a>. <a href="https://www.argyllcms.com/doc/colprof.html">colprof</a> fits a profile to measurements. For spectral data, <a href="https://www.argyllcms.com/doc/spec2cie.html">spec2cie</a> can recalculate color values for a chosen light and observer. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/PrinterBuildRecipe.swift">build recipe</a> describes the options. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkJobs.swift">build record</a> keeps the command and input checksums.</p>
+
+  <h2 id="checks">Understand a profile check</h2>
+  <p>Read the <a href="printed-sheet.html#source-dialog">print source</a> and the <a href="printed-sheet.html#method">patch group</a> first. A low error on fitting patches describes the fit. An independent check needs another print under matching conditions.</p>
+  <ul>
+    <li><a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkPatchRoles.swift">Patch roles</a> distinguish fitting patches, reserved checks, and controls. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkPatchActions.swift">source dialog</a> records the operator’s account of the print. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkPatchEvidence.swift">evidence rules</a> determine which observations contribute to each group.</li>
+    <li>The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkEvaluation.swift">readings comparison</a> uses the revision’s <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProfileBasis.swift">illuminant and observer</a>. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProjectOverview.swift">project overview</a> reports saved checks for the current revision.</li>
+  </ul>
+
+  <h2 id="proof">Compare soft proofs</h2>
+  <p>The International Color Consortium’s <a href="https://www.color.org/iccprofile/">introduction to ICC profiles</a> covers paper white and rendering intents. Its <a href="https://archive.color.org/files/BlackPointCompensation.pdf#page=6">black point compensation reference</a> describes shadow mapping.</p>
+  <ul>
+    <li>Lightpress uses Apple ColorSync for <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkColor.swift">proof transforms</a>. <a href="compare-profiles.html#analysis">Color analysis</a> shows the selected differences in the crop. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProofShiftRuler.swift">band controls</a> set cutoffs and ranges.</li>
+    <li>Changing <a href="compare-profiles.html#white">paper white in a proof</a> affects the preview. Writing a <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/PaperWhiteCorrection.swift">corrected ICC</a> is a separate operation.</li>
+    <li><a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/WorkProofSampling.swift">Proof sampling</a> reads the original pixels. <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/ProofAutoSamples.swift">Auto in Proof</a> adds points. In <a href="patch-design.html#image">Patch Design</a>, the requested total includes the points you already marked.</li>
+  </ul>
+  <p>The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/README.md#comparing-profiles-and-proofs">project manual</a> also covers print packages and experimental test sheets.</p>
+
+  <h2 id="spot">Read individual colors</h2>
+  <p><a href="https://www.argyllcms.com/doc/spotread.html">spotread</a> drives single measurements. See <a href="spot-read.html">the Spot Read guide</a> for averaging, comparing a patch, and matching a named color. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/SpotReadSession.swift">session model</a> groups observations and tracks exclusions. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/SpotReadPage.swift">Spot Read controls</a> handle comparisons and exports. For a wanted-colors chart, <a href="https://www.argyllcms.com/doc/xicclu.html">xicclu</a> converts the requested Lab colors to estimated printer values.</p>
+
+  <h2 id="development">Read or contribute to the source</h2>
+  <p>The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/CONTRIBUTING.md">contributor guide</a> covers building, tracing a workflow, choosing a focused check, and proposing a change. The public source can be newer than the app on your Mac. Include the version and build from About when you report a problem.</p>
+
+  <h2 id="credits">Credits and license</h2>
+  <p>Graeme Gill created <a href="https://www.argyllcms.com/">ArgyllCMS</a>. Lightpress Studios built Lightpress Printer Profiler as an independent Mac interface. The <a href="https://github.com/avi8or/LightpressPrinterProfiler/blob/main/Sources/main.swift">guide capture workflow</a> uses sample projects and calculated readings. The screenshots illustrate the controls and how to read the results. They provide no measurements of a particular printer’s accuracy.</p>
+  <p>Lightpress Printer Profiler uses the <a href="LICENSE.txt">GNU Affero General Public License, version 3 only (AGPL-3.0-only)</a>. ArgyllCMS and its components retain their own <a href="https://www.argyllcms.com/doc/ArgyllDoc.html">copyright and license notices</a>.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

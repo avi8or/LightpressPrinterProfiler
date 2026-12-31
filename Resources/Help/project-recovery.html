@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Find or recover a project · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Find or recover a project</h1>
+  <p class="intro">One project moved to a new folder. Another says “Can’t read”. A target never reached the studio drive. Start in Projects. The status tells you which part of the job needs attention.</p>
+  <nav aria-label="In this guide">
+    <a href="#find">Find the right job</a><a href="#folder">Unavailable folder</a><a href="#record">Unreadable record</a>
+    <a href="#files">Missing or changed files</a><a href="#export">Interrupted export</a><a href="#work">Recover Current Work</a>
+    <a href="#transfer">Move, copy or collect</a><a href="#removed">Return a removed project</a>
+  </nav>
+  <p>ArgyllCMS produces files such as a TI2 chart reference, TI3 measurements and ICC profiles. Lightpress keeps the connections among the chart, the printed job, the readings, the build settings and each revision. Those connections help you find the right original. Keep a separate backup of the project and any files it links to.</p>
+
+  <h2 id="find">Find the job you remember</h2>
+  <ol>
+    <li>In <strong>Projects</strong>, select <strong>All</strong> and clear the search. A completed job can disappear from the in-progress list.</li>
+    <li>Choose <strong>Edit → Find Project</strong>. Try two details, such as “cotton high”. Lightpress looks in the project name and print settings, so a paper and a quality setting can find a job you named after a client.</li>
+    <li>Open the project and check <strong>Active Project Overview</strong>. Match the printer, paper, recorded print and date. In <strong>Measurements</strong>, check the print associated with a reading. In <strong>Profiles</strong>, check the <a href="profile-history.html#current">current revision</a>.</li>
+  </ol>
+  <figure><a href="project-issues.png"><img src="project-issues.png" width="1040" alt="Projects shows Cotton rag in progress, Satin portraits with Can’t read and a Details button, and Studio matte as Unavailable with Locate."></a>
+    <figcaption>Three sample projects. Lightpress can see the Satin portraits folder and has a problem reading it. Studio matte has moved. You can still open Cotton rag.</figcaption></figure>
+
+  <h2 id="folder">The status says “Unavailable”</h2>
+  <p>Reconnect the drive first. If the project moved, click <strong>Locate…</strong> on its row or Control-click the row and choose <strong>Locate Project…</strong>. Select that project’s folder, the one containing <code>project.json</code>. Lightpress checks the identity before reconnecting it.</p>
+  <figure><a href="project-locate.png"><img src="project-locate.png" width="1040" alt="Studio matte is selected. The upper-right action reads Locate project and the row shows the previous folder." loading="lazy"></a>
+    <figcaption>Look at the previous location under the name. Use <strong>Locate project…</strong> for the whole folder. Use <a href="#files">Manage Files…</a> for an individual reading or profile.</figcaption></figure>
+  <p>You can also use <strong>Settings → Workspace → Projects to reconnect</strong>. Changing the working directory sets a destination for new work. Existing projects retain their registered locations.</p>
+
+  <h2 id="record">The status says “Can’t read”</h2>
+  <ol>
+    <li>Choose <strong>Issues</strong> in <strong>Projects</strong>. Click <strong>Details…</strong> alongside the project. Read the reason and check the path. <strong>Show in Finder</strong> reveals the affected folder.</li>
+    <li>Preserve that folder before attempting a repair. If another intact working copy of this project exists, use <strong>Locate Project…</strong> to reconnect it.</li>
+    <li>Otherwise, restore a known good copy of the original project folder from backup at its original location. Choose <strong>Check Again</strong>. Confirm that the project reappears under <strong>All</strong> and that the expected revision opens.</li>
+  </ol>
+  <figure><a href="project-check.png"><img src="project-check.png" width="452" alt="The issue sheet identifies a sample patch plan with no fitting patches, shows the record path and offers Locate Project and Check Again." loading="lazy"></a>
+    <figcaption>In this example, 28 validation patches and two repeats use up all 30 spaces. Lightpress explains why it can’t read the plan and leaves the saved record alone.</figcaption></figure>
+  <p><strong>Check Again</strong> rereads the record. It can’t recreate a lost project or restore overwritten measurements. If no intact copy exists, keep the original folder and any surviving files. You can <a href="projects-and-targets.html#import">import available files</a> into a separate project and identify the print from your records.</p>
+
+  <h2 id="files">The project opens, but one file is missing</h2>
+  <p>Choose <strong>Project Actions → Manage Files…</strong>. Select the file and check <strong>Used by</strong>. <strong>Linked</strong> means the project refers to a file elsewhere. <strong>Shared</strong> means other projects use this copy too. A shared file can live inside one of those projects.</p>
+  <figure><a href="manage-files.png"><img src="manage-files.png" width="1040" alt="Manage Files shows a linked Sheet 02 TI2 shared by the Baryta and Metallic projects." loading="lazy"></a>
+    <figcaption>Before relinking a file, check every project that uses it. <strong>File Actions → Get Info</strong> shows its recorded details.</figcaption></figure>
+  <dl>
+    <dt>One file moved</dt><dd>Choose <strong>Relink File…</strong> and select the original. If its companions moved too, select <strong>Find other missing files in this folder</strong>. Review the matches, then click <strong>Relink</strong>. Other projects sharing the link will use the repaired location.</dd>
+    <dt>A target folder moved</dt><dd>Select the folder and choose <strong>Relink Folder…</strong>. Choose the folder containing the TI2 and the printed pages. Click <strong>Check Folder</strong>, review the affected projects and choose <strong>Relink</strong>.</dd>
+    <dt>The name matches but the contents changed</dt><dd>Use <strong>Add as New Version…</strong> to keep the changed file separately. For an exact rebuild or a <a href="scan-recovery.html#continue">partial scan</a>, locate the matching original or backup. Renaming a replacement won’t make its contents match.</dd>
+    <dt>A source for a target is unavailable</dt><dd>When offered during import, <strong>Import and Relink Later</strong> lets you keep the rest. Use <strong>Locate…</strong> in Patch Design, Target Layout or Revise Target to reconnect the missing design file before generating again.</dd>
+    <dt>The profile opens, but a rebuild fails</dt><dd>Recover the original build package, its fitted TI3 and its source ICC. An installed ColorSync copy may be enough for a proof. A <a href="profile-history.html#variant">mapping variant</a> also needs the saved build inputs.</dd>
+  </dl>
+
+  <h2 id="export">An export stopped before it reached the drive</h2>
+  <ol>
+    <li>Reconnect the destination and check that you can write to the original folder. Open <strong>Settings → Workspace → Pending Exports…</strong>.</li>
+    <li>Select the job and read its destination. <strong>Show in Finder</strong> reveals the saved local copy. Keep that copy intact.</li>
+    <li>Choose <strong>Retry</strong>. Check the destination and the project’s <strong>Saved Targets</strong> if you were generating a target. If another folder occupies the destination, inspect it before changing anything.</li>
+  </ol>
+  <figure><a href="pending-exports.png"><img src="pending-exports.png" width="616" alt="Pending exports lists a Cotton rag target and the original destination on the example Studio drive, with Retry, Show in Finder and Close." loading="lazy"></a>
+    <figcaption>A pending export has a saved local copy and a recovery record. If the job isn’t listed, inspect the destination and <a href="projects-and-targets.html#log">Task Log</a> before trying to generate it again.</figcaption></figure>
+  <figure><a href="project-restored.png"><img src="project-restored.png" width="1040" alt="All three sample projects are available under All after restoring Satin portraits and reconnecting Studio matte." loading="lazy"></a>
+    <figcaption>After recovery, the Issues filter has disappeared. Open each project and confirm the sheet, reading and revision you expect.</figcaption></figure>
+
+  <h2 id="work">I started without a project</h2>
+  <p>Open a tool without a project to use <strong>Current Work</strong>. Opening a project sets that draft aside. Choose <strong>File → Close Project and Resume Work</strong> to get back to it. If no draft is waiting, the command reads <strong>Close Project</strong>. If you started another draft while the original drive was away, check <strong>Projects</strong> when it returns.</p>
+  <p>Choose <strong>File → Add Current Work to Project…</strong> to file the work. A new project takes your settings and patch plan. An existing project keeps its own. If both contain proofs you need, save Current Work as a new project. <strong>Undo Add to Project</strong> is available briefly, before the work changes. <a href="spot-read.html#save">Spot Read sessions</a> are separate for each project and Current Work.</p>
+
+  <h2 id="transfer">Keep a project usable on another drive or Mac</h2>
+  <dl>
+    <dt>Experiment in parallel</dt><dd><strong>Duplicate Project</strong> creates separate settings and selections. Both projects still use the same existing file versions. For a second mapping of the same measurements, you may only need a <a href="profile-history.html#choose">named alternative</a>.</dd>
+    <dt>Stop depending on a drive</dt><dd>In Manage Files, select a few files and use <strong>File Actions → Copy into Project…</strong>. For all linked items choose <strong>Project Actions → Collect Files into Project…</strong>. Reconnect missing originals first. Review the size and companion files.</dd>
+    <dt>Change the working location</dt><dd>Control-click the project row and choose <strong>Transfer Project…</strong>. Lightpress verifies the copy and leaves the original in place. Check any external links before disconnecting the old drive.</dd>
+    <dt>Send the job to another Mac</dt><dd>Choose <strong>Project Actions → Export Portable Project…</strong>. Review the files and size. On the other Mac use <strong>File → Import → Project…</strong>, check <strong>Working copy</strong> and choose <strong>Copy into Workspace</strong>. <a href="projects-and-targets.html#import">See the import choices</a>.</dd>
+    <dt>Reuse just one item</dt><dd>From the destination choose <strong>Import → Add from Another Project…</strong>. From the source, select the item in Overview and choose <strong>Use in Another Project…</strong>. Check the print condition before choosing whether to use the readings now or keep them for later.</dd>
+  </dl>
+  <p>Before you put the original drive away, open the copy. Check its targets and readings, inspect the current ICC and look in <strong>Manage Files…</strong> for any unresolved links. Keep both copies until you can account for the work you need.</p>
+
+  <h2 id="removed">I removed the project from the library</h2>
+  <p>If the removal still offers <strong>Undo Removal</strong> or <strong>Undo Move to Trash</strong>, use it. <strong>Remove from Library</strong> keeps the project folder in Finder. Import that folder again with <strong>File → Import Project or Files…</strong>. After <strong>Move to Trash</strong>, use Finder’s <strong>Put Back</strong> first if the folder is still there. Linked originals outside the folder stay where they were.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

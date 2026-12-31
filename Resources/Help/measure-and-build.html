@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Measure a chart and build a profile · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Measure a chart and build a profile</h1>
+  <p class="intro">Start with the dry print and its <code>.ti2</code> patch reference. Lightpress saves the measurements in a <code>.ti3</code> file. You’ll use those readings to make an ICC profile for this printer, paper, ink, and driver setup.</p>
+  <nav aria-label="In this guide">
+    <a href="#record">Identify the sheet</a>
+    <a href="#read">Read the chart</a>
+    <a href="#resume">Recover a scan</a>
+    <a href="#review">Review the readings</a>
+    <a href="#build">Build the profile</a>
+    <a href="#next">Check or refine it</a>
+  </nav>
+  <p>Need a chart? <a href="projects-and-targets.html#layout">Lay out and print a target</a> first. If you already have a TI3, <a href="#review">start with the readings</a>.</p>
+
+  <h2 id="record">Identify the sheet</h2>
+  <p>You can print a target more than once. Write a short mark such as <strong>Canvas 01</strong> in the margin, away from the patches and scan path. Use the same mark in Lightpress.</p>
+  <ol>
+    <li>In <strong>Record print</strong>, choose the chart and select <strong>New printed job</strong> under <strong>Print history</strong>.</li>
+    <li>Enter the mark and the settings you actually used. Check which files went to the printer. For another copy, create its own job.</li>
+    <li>Click <strong>Record printed job</strong>. To correct notes on an existing job, select it and click <strong>Save changes</strong> after editing.</li>
+  </ol>
+  <figure><a href="record-print.png"><img src="record-print.png" width="1040" alt="Record print shows Canvas 01, two checked TIFFs, Canvas media, High quality, and color correction off."></a>
+    <figcaption>Both TIFFs belong to one print job. The mark on the print is the easiest way to find it again when you scan.</figcaption></figure>
+
+  <h2 id="read">Read the chart</h2>
+  <p>ArgyllCMS <code>chartread</code> drives the reader. At the command line, an unreadable strip normally leaves you at a retry prompt. Lightpress answers that prompt up to three times by default. Wait for the same letter, then scan the row again. A wrong row or unexpected patch color still needs your attention by default.</p>
+  <p>For a real print, set <strong>Settings → Measuring → Simulated instrument</strong> to <strong>Off</strong>. To practice, choose a simulator. Simulated readings can’t build a profile or verify a print.</p>
+  <ol>
+    <li>In <strong>Measure &amp; review</strong>, match <strong>Patch reference</strong> to the printed chart. Click <strong>Read Chart</strong>. If you’ve measured it before, <strong>New Chart Reading</strong> keeps the earlier scan.</li>
+    <li>Choose <strong>Physical print</strong> by its mark. If you have no record, choose <strong>Measure Without a Print Record</strong>. Leave an uncertain match unresolved.</li>
+    <li>Check the reading name and measurement condition. For comparisons, match the reference. For a fresh chart viewed under D50, M1 is a useful starting point if your instrument supports it.</li>
+    <li>Click <strong>Start</strong> and follow the calibration prompt for your instrument.</li>
+  </ol>
+  <figure><a href="read-chart.png"><img src="read-chart.png" width="505" alt="Read Chart links the Canvas 01 print to a named M1 reading." loading="lazy"></a>
+    <figcaption>Check the print mark before you start. Two copies of the same chart share a reference file.</figcaption></figure>
+  <p>For a strip reader, match the row letter on screen to the label beside the first patch. Scan the indicated row. Wait for the next prompt before moving on. A patch reader may ask for one position at a time. Open <strong>Console</strong> to see the instrument’s exact instructions.</p>
+  <figure><a href="scan-row.png"><img src="scan-row.png" width="760" alt="A simulated i1 Pro 3 Plus asks for row A, ten patches in either direction, with B next." loading="lazy"></a>
+    <figcaption>This 80-patch practice chart is ready for its first strip. The banner identifies the simulated reader. Your chart and reader determine the instructions.</figcaption></figure>
+
+  <h2 id="resume">Recover a scan</h2>
+  <p>ArgyllCMS can resume a saved chart with <code>chartread -r</code>. Lightpress matches the reading to the chart, shows what’s missing and records each attempt. <a href="scan-recovery.html">Try the whole sequence on an 80-patch practice chart</a>, including a short pass, a wrong row and an interruption.</p>
+  <h3 id="wrong-row">The reader recognized a different row</h3>
+  <p>If the reader expected E but recognized G, line up with E and choose <strong>Retry</strong>. <strong>Keep as Row E</strong> assigns those readings to E. Use it only if you’re sure you scanned E.</p>
+  <figure><a href="scan-wrong-row.png"><img src="scan-wrong-row.png" width="590" alt="After 40 patches, the reader says the strip looked like G instead of E. Row E is outlined. Retry and Keep as Row E are available." loading="lazy"></a>
+    <figcaption>The letter above the chart identifies the position Lightpress will fill if you accept the reading.</figcaption></figure>
+  <h3 id="partial">One strip is unreadable</h3>
+  <p>Choose <strong>Skip Row</strong> before accepting the reading. Scan the good rows. Skipping preserves any readings you already accepted for that strip. When the skipped row comes back, scan it or save your progress.</p>
+  <div class="pair">
+    <figure><a href="scan-unread.png"><img src="scan-unread.png" width="590" alt="70 of 80 patches have readings. A red cross marks G, the only unread row. Save Partial is available." loading="lazy"></a>
+      <figcaption>Choose <strong>Save Partial…</strong> to keep the 70 readings. <strong>Stop Scan</strong> discards the new readings from this attempt.</figcaption></figure>
+    <figure><a href="scan-partial.png"><img src="scan-partial.png" width="282" alt="Finish with 1 row unread offers Save Partial Reading and Continue Scanning." loading="lazy"></a>
+      <figcaption>Choose <strong>Save Partial Reading</strong> to return later. To try G again now, choose <strong>Continue Scanning</strong>.</figcaption></figure>
+  </div>
+  <h3 id="continue">Finish the same sheet</h3>
+  <p>In <strong>Measure &amp; review</strong>, select the same <strong>Patch reference</strong> and saved <strong>Readings</strong>. Choose <strong>Continue Reading</strong>. Use the same print, instrument, measurement condition, and calibration standard. If any changed, start a new reading.</p>
+  <div class="pair">
+    <figure><a href="scan-retry.png"><img src="scan-retry.png" width="590" alt="The reader reports an uneven patch on G. The count remains at 70 of 80." loading="lazy"></a>
+      <figcaption>This scan uses a limit of one automatic retry. If a patch reads unevenly, check for a crease or mark. Keep the instrument flat and scan the indicated row again.</figcaption></figure>
+    <figure><a href="scan-complete.png"><img src="scan-complete.png" width="590" alt="All rows scanned shows 80 of 80 patches and a checkmark for G. The button now says Finish." loading="lazy"></a>
+      <figcaption>Once the count reaches 80 of 80, choose <strong>Finish</strong> to save the completed scan.</figcaption></figure>
+  </div>
+  <p>To correct an already completed scan, select the reading and click <strong>Reread Rows</strong>. For another print of the same target, choose <strong>New Chart Reading</strong>.</p>
+
+  <h2 id="review">Review the readings</h2>
+  <p>For an existing TI3, choose <strong>File → Import → Measurements…</strong>. Check the destination and select the correct layout if more than one matches. <strong>Use These Readings</strong> selects them for the named tool. <strong>Keep Current Selection</strong> stores them for later.</p>
+  <p>Check the number of measured patches. Then check <strong>Compare with</strong>. A chart estimate helps you spot a misplaced strip. An earlier reading of the same chart helps you see whether the print changed. To check a profile’s predictions, use <strong>Validate</strong>.</p>
+  <p>Color swatches appear beside the readings by default. Uncheck <strong>Color patches</strong> to hide the swatches. To leave a reading out of the profile, choose <strong>Omit Rows or Patches…</strong>.</p>
+  <figure><a href="review-readings.png"><img src="review-readings.png" width="1040" alt="Measure and review shows all 3,440 readings with Color patches checked and swatches beside the measured and estimated values." loading="lazy"></a>
+    <figcaption>These example readings cover every patch in Matte 01. The print run is unknown. Full coverage tells you how much you measured, but it can’t identify the sheet.</figcaption></figure>
+  <p>If <strong>Show repeat pairs</strong> appears, inspect the largest differences between patches printed with the same RGB values. Check for a misread or an uneven print before fitting a profile.</p>
+
+  <h2 id="build">Build the profile</h2>
+  <p>Lightpress checks the rows and prepares the fitting data. If you choose to average eligible repeats, ArgyllCMS <code>average</code> combines them. ArgyllCMS <code>colprof</code> fits the profile and writes the ICC file. <a href="build-options.html">Walk through the build choices</a> or <a href="colprof-settings.html">look up a command flag</a>.</p>
+  <ol>
+    <li>Open <strong>Build profile</strong>. Check the reference and reading again. Each tool remembers its own choices, so Validate can use a different print.</li>
+    <li>Check <strong>Mean ΔE00</strong> and <strong>Max ΔE00</strong> against the chart estimate. Click a blue patch label to inspect the measured and estimated colors side by side. If the sheet is damaged, <a href="build-options.html#omit">leave out the affected patches or row</a>.</li>
+    <li>Click <strong>Build Profile…</strong>. If the chart spans separate cut references, choose <strong>Build from All Cuts…</strong> and match each cut to its reading.</li>
+    <li>Under <strong>Save as</strong>, choose <strong>New Profile</strong> for an alternative, or choose a name under <strong>Revise Existing Profile</strong> to keep its history. Check the destination.</li>
+    <li>Review the quality, paper surface, and patch roles. If the readings include spectra, check the viewing illuminant and observer. Open <strong>Command preview</strong> to see the ArgyllCMS options.</li>
+    <li>Click <strong>Build profile</strong>. To find the ICC file, go to <strong>Build profile → Profiles and revisions</strong> and click <strong>Show Profile in Finder</strong> for that revision.</li>
+  </ol>
+  <p><strong>Build button dimmed?</strong> Read the message beside it and click <strong>Show field</strong> to reach the setting. For example, select the paper surface before starting the build.</p>
+  <figure><a href="build-profile.png"><img src="build-profile.png" width="990" alt="Build profile shows 3,440 measured patches, New Profile, High quality, Matte paper, D50, and the 1931 2° observer. The Build profile button is at the lower right." loading="lazy"></a>
+    <figcaption>Check the revision number before building. To compare two sets of settings later, give each profile a name that identifies the difference.</figcaption></figure>
+  <p><strong>Missing a row?</strong> Click <strong>Finish Measuring</strong> to accept the partial reading, then <strong>Build Profile…</strong>. You can still resume the scan. If you’ve already measured a damaged patch, <a href="build-options.html#omit">omit that color or its whole row</a>. The fit needs a measured paper-white patch. Missing colors can reduce accuracy.</p>
+  <p><strong>If you refit with reserved patches,</strong> those measurements become part of the fit. Use fresh readings to test that revision. Averaging repeats gives one fitting observation to each repeated RGB value. Keeping every observation gives repeated colors more weight.</p>
+
+  <h2 id="next">Check or refine the result</h2>
+  <p><a href="printed-sheet.html">Check the profile against another print</a> under the same conditions. In <strong>Profiles</strong>, Control-click the revision you want Project overview to track and choose <strong>Make Current</strong>. To use it in other Mac apps, choose <a href="projects-and-targets.html#profiles">Install for My Mac</a> separately.</p>
+  <p>When the largest errors cluster in a color range, open <strong>Refine</strong>. Check the baseline profile and its original readings. Add patches in the affected range, include repeats to check for a change between prints, and reserve fresh checks. Print and measure the refinement chart before you build another revision.</p>
+  <figure><a href="refine.png"><img src="refine.png" width="1040" alt="Refine lists fitted patches and errors by color range with separate counts for added, repeat, and fresh check patches." loading="lazy"></a>
+    <figcaption>Start with the errors in the range that matters to your print. If repeat patches have shifted, investigate the print conditions before combining the readings.</figcaption></figure>
+  <p>To test another mapping on the same readings, <a href="profile-history.html">keep a named variant alongside the original</a>. If you need more measurements, <a href="refinement.html">plan a strip or a refinement chart</a>.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

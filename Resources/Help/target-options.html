@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Choose patches, paper and output · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Choose patches, paper and output</h1>
+  <p class="intro">You have two sheets left. Which patches can you afford to add for the next job? Start with the paper and reader, then divide the available spaces among colors to fit, colors to check and repeats.</p>
+  <p>In <strong>Generate Target</strong>, <strong>Target Layout</strong> and <strong>Patch Design</strong> share one draft. ArgyllCMS <a href="https://www.argyllcms.com/doc/targen.html"><code>targen</code></a> generates the ArgyllCMS spread. Lightpress combines the colors you choose with the generated set, assigns patch roles and checks for duplicates. ArgyllCMS <a href="https://www.argyllcms.com/doc/printtarg.html"><code>printtarg</code></a> lays out the printable chart and writes the TI2 reference.</p>
+  <nav aria-label="In this guide">
+    <a href="#paper">Use two sheets or a roll</a><a href="#allocate">Divide the patch budget</a><a href="#generator">Choose a generator</a>
+    <a href="#fixed">Grays, ramps and grids</a><a href="#weights">Weight a region</a><a href="#reader">Fit the reader</a>
+    <a href="#placement">Spacing, order and labels</a><a href="#output">Files and calibration</a><a href="#check">Check the export</a>
+  </nav>
+
+  <h2 id="paper">Start with the amount of paper you have</h2>
+  <ol>
+    <li>Under <strong>Target Layout → Media</strong>, set <strong>Media feed</strong> to <strong>Sheets</strong>. Choose the paper size or enter <strong>Width</strong> and <strong>Sheet / cut</strong> for a custom sheet. Allow for the printer’s unprintable edges in <strong>Margin</strong>.</li>
+    <li>Under <strong>Reader</strong>, choose the actual instrument and ruler. Set the <a href="#reader">patch dimensions</a> before counting spaces. A layout that fits only with patches too small to read wastes both sheets.</li>
+    <li>In <strong>Start with</strong>, choose <strong>Sheet allowance</strong>. Set <strong>Sheets available</strong> to 2. Open <strong>Optimize paper use</strong> to compare your current count with the proposed count. Click <strong>Apply</strong> to change it.</li>
+    <li>For a fixed number of patches, use <strong>Patch count</strong> instead and check the sheets required. Typing a total in Patch Design returns to this mode. Choose <strong>Saved patches…</strong> if you need to rearrange the same colors and roles on different paper.</li>
+  </ol>
+  <h3>Work from a roll</h3>
+  <p>Choose <strong>Roll · cut sections</strong>. Enter the full width and one manageable cut length. With <strong>Roll allowance</strong>, enter the available length in feet. <strong>Shorten to fit</strong> ends the last cut after the final row and margin. <strong>Equal cuts</strong> counts only full lengths. Check how much room the ruler needs on your measuring table.</p>
+  <figure><a href="roll-layout.png"><img src="roll-layout.png" width="1040" alt="The roll preview shows a shorter final cut and the dimensions of each piece."></a>
+    <figcaption>Check the length of the cut as well as the printed area. A short final cut can have its own TI2 file.</figcaption></figure>
+
+  <h2 id="allocate">Divide the patch budget</h2>
+  <p>In <strong>Patch Design → Allocation</strong>, <strong>Scale with total</strong> reserves 4/35 of the total for validation and 1/35 for repeats, rounded to whole patches. Try 350 patches. Then compare the following ways to use the same space.</p>
+  <table>
+    <caption>Three plans for 350 spaces</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Fit</th><th scope="col">Validation</th><th scope="col">Repeats</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Scale with total</th><td>300</td><td>40</td><td>10</td></tr>
+      <tr><th scope="row">Add 20 image colors inside the fit</th><td>280 generated + 20 sampled</td><td>40</td><td>10</td></tr>
+      <tr><th scope="row">Keep more repeats</th><td>290</td><td>40</td><td>20</td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>For the second plan, use <strong>Add Source… → Image Samples…</strong>. Accept 20 and choose to replace generated patches. Review the <a href="image-target.html#duplicates">actual output codes</a> before approving the mix.</li>
+    <li>For the third plan, start from the first plan, turn off <strong>Scale with total</strong> and enter <strong>40</strong> and <strong>20</strong>. A repeat prints a fitting color at another location. A second reading of the same spot checks something different.</li>
+    <li>In <strong>Placement → Validation sampling</strong>, choose <strong>Broad RGB</strong> for general coverage. Choose <strong>Include faces, edges and grays</strong> to look for unused neutrals and values near the outside of the RGB cube. Here “faces” means the sides of the cube.</li>
+  </ol>
+  <p>Validation patches on this sheet test predictions on colors left out of the normal fit. To check another day’s printing, <a href="printed-sheet.html#inputs">measure a separate print run</a>. Setting both reserves to zero skips new checks and repeats. Extending a saved set preserves the roles it already has.</p>
+
+  <h2 id="generator">Choose how to fill the remaining spaces</h2>
+  <dl>
+    <dt>ArgyllCMS spread</dt><dd>Choose <strong>Patch Recipes…</strong> to set ramps, grids, reference files and weights for <code>targen</code>. Lightpress subtracts the colors you supplied from the fitting count and requests the remaining colors. If you see <strong>Preview uses placeholders.</strong>, wait for the generated result before judging the colors. The TI2 records what goes on the chart.</dd>
+    <dt>Lightpress mix</dt><dd>Lightpress generates the RGB values itself. Select a patch and move <strong>Boundary mix</strong>. A boundary color has at least one channel at its minimum or maximum. More boundary patches leave fewer for the interior. Click <strong>Set baseline</strong> to compare the counts. <strong>Restore mix</strong> restores the saved boundary count up to the space available.</dd>
+    <dt>A prepared set</dt><dd>If a saved set supplies all the colors, Lightpress can skip <code>targen</code>. ArgyllCMS <code>printtarg</code> still handles the layout. Use <a href="patch-design.html#saved">Saved Patch Set…</a> for selected fitting colors, or start with the whole saved chart to retain every role.</dd>
+  </dl>
+  <h3>Pick a spread method</h3>
+  <p>Start with <strong>Optimized full spread</strong> for a general profile. <strong>Higher-quality optimized points</strong> (<code>-G</code>) asks ArgyllCMS to spend longer evening out the distribution. <strong>Incremental far point</strong> (<code>-t</code>) adds points in gaps.</p>
+  <p>Other methods come in device and perceptual pairs. Device spacing follows the RGB numbers. Perceptual spacing uses a model to estimate how far apart the printed colors look. Try <strong>Device random</strong> or <strong>Perceptual random</strong> for random sampling, <strong>Device quasi-random</strong> or <strong>Perceptual quasi-random</strong> for more regular coverage, and <strong>Device body-centered</strong> or <strong>Perceptual body-centered</strong> for a grid.</p>
+
+  <h2 id="fixed">Save space for grays, ramps and grids</h2>
+  <p>A portrait printer might want extra grays to reveal a cast in the midtones. A studio testing a driver might want ramps for the individual channels. Check <strong>Fixed samples</strong> as you change the recipe. These counts come before filtering and coincident points can overlap.</p>
+  <div class="pair">
+    <figure><a href="patch-recipes.png"><img src="patch-recipes.png" width="420" alt="Patch Recipes showing Equal RGB gray steps, Spread method, endpoints and cube settings." loading="lazy"></a>
+    <figcaption>Set the fixed colors first. <strong>Cube steps</strong> has a menu for the full cube or just its surface.</figcaption></figure>
+    <figure><a href="generator-options.png"><img src="generator-options.png" width="420" alt="The lower half of Patch Recipes with weights, reference files and diagnostic controls." loading="lazy"></a>
+    <figcaption>Choose reference files and logging below the weights. In this example both references are set to None.</figcaption></figure>
+  </div>
+  <dl>
+    <dt>Equal RGB gray steps <code>-g</code></dt><dd>With ArgyllCMS spread, enter 0 to skip the ramp or at least 2. Five steps include black, three intermediate grays and white. Equal RGB values may print with a tint. Lightpress mix counts intermediate grays separately from its endpoints.</dd>
+    <dt>White patches and Black patches <code>-e</code>, <code>-B</code></dt><dd>Use deliberate copies to check variation at the extremes. The usual request is one white and, when space permits, one black. Keep measured paper white for the build.</dd>
+    <dt>Single-channel steps <code>-s</code></dt><dd>Five per channel request 15 steps across RGB before overlap. Use them to investigate how a particular channel responds.</dd>
+    <dt>Profile-derived neutral steps <code>-n</code></dt><dd>Use a suitable preconditioning profile to aim for printed neutrals. Compare these with equal RGB grays to see where the printer needs unequal channel values.</dd>
+    <dt>Cube steps <code>-m</code>, <code>-M</code></dt><dd><strong>Full cube</strong> with five steps on each axis gives 5 × 5 × 5 = 125 positions. <strong>Surface only</strong> leaves out the inner 3 × 3 × 3, giving 98. The respective limits are 47 and 131 steps.</dd>
+    <dt>Body-centered cube steps <code>-b</code></dt><dd>Five steps add the centers of 4 × 4 × 4 cells to the 125 grid points, for 189 positions before filtering. The limit is 38 steps.</dd>
+  </dl>
+
+  <h2 id="weights">Concentrate the samples where they matter</h2>
+  <p>To investigate a dark blue fabric, begin with a broad sheet and a few <a href="image-target.html#points">points from the fabric</a>. If an existing profile predicts the rest of the image well, a <a href="measure-and-build.html#next">refinement chart</a> can focus the next print on the weak area.</p>
+  <dl>
+    <dt>Neutral emphasis <code>-N</code></dt><dd>Concentrate samples near the neutral axis. Start within 0 to 1 as ArgyllCMS recommends. Lightpress accepts 0 to 10.</dd>
+    <dt>Dark emphasis <code>-V</code></dt><dd>Use 1 to 4. At 1 there’s no extra emphasis. This changes the patches you print. The <a href="colprof-settings.html#fit">build control with the same flag</a> changes the profile grid and has a different range.</dd>
+    <dt>Device power <code>-p</code></dt><dd>Use a positive value to redistribute device steps. Begin with 1 for an unmodified progression. Inspect where the intermediate values land.</dd>
+    <dt>Perceptual adaptation <code>-A</code></dt><dd>For optimized points, choose 0 to 1 to vary how strongly the spread follows the perceptual model. Use a profile for the same print condition if you have one.</dd>
+    <dt>Distribution angle <code>-a</code></dt><dd>Set the angle of the body-centered spread from 0 to 0.5. Leave it at the ArgyllCMS default unless you are comparing grids.</dd>
+    <dt>Lab sphere (L,a,b,r) <code>-F</code></dt><dd>Enter a Lab center and a positive radius, such as <code>50,0,0,15</code>. ArgyllCMS filters out colors outside the sphere. This needs a device model and can leave too few colors for a general profile.</dd>
+    <dt>Preconditioning profile <code>-c</code></dt><dd>Use <strong>Argyll default</strong>, an RGB ICC or ICM, or a print RGB (iRGB) MPP. <strong>None</strong> disables the model. The profile guides sampling. It doesn’t convert your printed target into a color-managed image.</dd>
+    <dt>Ink limit (%) and Spacer ink limit (%) <code>-l</code>, <code>-T</code></dt><dd>Enter 0.05 to 300 or leave blank for the default. The spacer limit follows the patch limit unless you change it. The generator’s limit applies before your extra image, saved and custom colors enter the chart. Review those separately.</dd>
+    <dt>Ink-limit calibration <code>-C</code></dt><dd>Use an embedded curve if available, ignore it with <strong>None</strong>, or choose a CAL file. This helps estimate ink limits. Set <a href="#output">output calibration</a> separately.</dd>
+  </dl>
+  <p><strong>Keep duplicate generated patches</strong> asks <code>targen</code> to preserve repeated positions. Planned verification repeats have their own role. <a href="patch-design.html#duplicates">Review Duplicates…</a> lets you decide which matches to keep after sources and output settings come together.</p>
+
+  <h2 id="reader">Make a row you can actually scan</h2>
+  <p>In <strong>Target Layout → Reader</strong>, select the <strong>Instrument</strong> you’ll use. Lightpress maps the i1Pro models, ColorMunki, SpectroScan and DTP20, 22, 41 and 51 to ArgyllCMS <code>printtarg</code> layouts. A layout choice alone can’t establish that a connected reader supports a particular measurement mode.</p>
+  <dl>
+    <dt>Measurement</dt><dd>On an i1Pro 3 Plus, select <strong>M3 polarized</strong> before layout if you will use the polarizer. Confirm <a href="printed-sheet.html#inputs">the M3 dimensions</a> and select M3 again when reading. M0, M1 and M2 use the standard adapter.</dd>
+    <dt>Ruler / holder and Pass span</dt><dd>Allow room to start and stop. Measure the travel you can use with the actual guide. The Argyll holder uses the tool’s limit. Use <strong>Experimental long pass</strong> only after checking the full travel.</dd>
+    <dt>Along scan and Across scan</dt><dd>Longer patches give the reader more time on each color. Wider patches make it easier to stay on the row. A <strong>Scale ×</strong> of 1.1 adds 10% to each adjustable dimension. Reader minimums still apply.</dd>
+    <dt>Packing and Holder clip</dt><dd>Start with <strong>Standard</strong>. <strong>Hex / double density</strong> uses hexagons on SpectroScan or closer rows on ColorMunki. Keep <strong>Reserve border</strong> if a clip covers the edge of the sheet.</dd>
+  </dl>
+
+  <h2 id="placement">Place and label the patches</h2>
+  <dl>
+    <dt>Scan direction</dt><dd>Compare <strong>Along feed</strong> and <strong>Across feed</strong>. Pick the direction that keeps an entire row within comfortable reach.</dd>
+    <dt>Spacers</dt><dd>Start with <strong>Instrument default</strong>. Where supported, try <strong>Color</strong> or <strong>Black and white</strong> to separate similar neighbors. <strong>Spacer scale ×</strong> changes the distance between patches. <strong>None</strong> removes the gaps. Keep spacers on long strips and ordered ramps.</dd>
+    <dt>Scan template</dt><dd><strong>Orientation strip</strong> adds an orientation mark and saves a recognition file. <strong>Compact</strong> saves the template without the wide strip. Choose <strong>None</strong> if you don’t need it, for SpectroScan hexagons or for DTP20 with ArgyllCMS 3.5.0.</dd>
+    <dt>Patch order and Seed</dt><dd>Use <strong>Randomized</strong> to let ArgyllCMS arrange the patches. <strong>Fixed seed</strong> gives the arrangement a repeatable starting point. <strong>Input order</strong> preserves a sequence such as a ramp. Always match the printed sheet to the exported TI2.</dd>
+    <dt>Patch labels</dt><dd>Choose <strong>Lettered rows (A1)</strong>, <strong>Numbered rows (1A)</strong> or <strong>Custom patterns</strong>. With a custom pattern, <strong>Row pattern</strong> names the strip and <strong>Patch pattern</strong> identifies one patch along it.</dd>
+  </dl>
+
+  <h2 id="output">Choose the files and calibration</h2>
+  <figure><a href="target-output.png"><img src="target-output.png" width="1040" alt="Output shows the target name, file settings, calibration and the destination for generation." loading="lazy"></a>
+    <figcaption>Give the target a name you can match to the physical sheet. Check the output bit depth before reviewing the final patch codes.</figcaption></figure>
+  <dl>
+    <dt>Format</dt><dd>Use <strong>16-bit TIFF</strong> if your print path preserves it. Choose <strong>8-bit TIFF</strong> for a path limited to 256 levels per channel. <strong>PostScript</strong> and <strong>EPS</strong> suit workflows that accept those formats. Check the CUPS CMM ticket for those jobs.</dd>
+    <dt>TIFF resolution and margins</dt><dd>Keep enough pixels inside each patch and spacer. <strong>Include</strong> retains the margins and placement. <strong>Crop</strong> leaves positioning to the print app. Choose <strong>Lossless</strong> compression or <strong>None</strong> for compatibility.</dd>
+    <dt>Patch precision and 8-bit dithering</dt><dd>Leave precision at <strong>Automatic</strong> or set 1 to 16 bits per channel. A higher reference precision can’t add levels to an 8-bit file. Dithering approximates intermediate values. Leave it off for solid patches.</dd>
+    <dt>Calibration and Curve file</dt><dd><strong>None</strong> leaves the values alone. <strong>Apply and Embed</strong> adjusts the values and records the curve. <strong>Embed Only</strong> records it for a print path that applies it elsewhere. Check that the curve will act once. Rerun duplicate review if you change it.</dd>
+  </dl>
+
+  <h2 id="check">Check what went to the printer</h2>
+  <p>Use <strong>Generate in Project</strong> and <a href="projects-and-targets.html#generate">print at actual size</a>. Keep the pages, the TI2, <code>patch-roles.csv</code> and <code>SHA256SUMS</code> together. If two references cover a split roll, read both before choosing <a href="build-options.html#readings">Build from All Cuts…</a>.</p>
+  <p>To investigate a count or a failed layout, check <strong>View → Show Task Log</strong>. <strong>targen log level</strong> uses 0 for off, 1 for normal and 2 or higher for more detail. <strong>Write Lab diagnostic plot</strong> and <strong>Write device RGB diagnostic plot</strong> record the spread in the two spaces. <strong>Verbose log</strong> controls layout and export detail. Compare <code>preset.json</code>, <code>commands.json</code> and <code>generation.log</code> in the exported folder.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

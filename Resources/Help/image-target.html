@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Build a target around one image · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Build a target around one image</h1>
+  <p class="intro">The printer needs a broad range of colors to learn from. You also want it to see the exact yellow in a small sail. Start with the spread from ArgyllCMS, add eight points from an image and turn two repeated yellows into room for two more colors.</p>
+  <nav aria-label="In this guide">
+    <a href="#start">Start with 96 patches</a>
+    <a href="#points">Sample eight pixels</a>
+    <a href="#budget">Choose how to fit them</a>
+    <a href="#duplicates">Remove or replace extras</a>
+    <a href="#photo">Try your own photograph</a>
+  </nav>
+
+  <h2 id="start">Start with ArgyllCMS spread</h2>
+  <p><a href="blue-hour.png" download="Blue hour.png">Save Blue hour, the sample image</a>. The sun, the light sail and one reflection use the same yellow. That makes it easy to tell whether your duplicate review worked.</p>
+  <figure><a href="blue-hour.png"><img src="blue-hour.png" width="760" alt="Blue hour, a sailboat on a lake. A pale yellow sun sits above a pale sail and a bright reflection. Blue and violet ridges surround the water."></a>
+    <figcaption>Use the original 1,200 × 800 pixel PNG for the exercise. If your browser opens the image, save it without resizing or converting it.</figcaption></figure>
+  <ol>
+    <li>In <strong>Generate Target</strong>, open <strong>Patch Design</strong>. If you see a saved chart, choose <strong>New Target Draft</strong>. Click <strong>Show Settings</strong> if needed.</li>
+    <li>Choose <strong>Patch count</strong>, enter <strong>96</strong> and choose <strong>ArgyllCMS spread</strong>. Use zero gray steps. Under <strong>Allocation</strong>, turn off <strong>Scale with total</strong> and set <strong>Validation</strong> and <strong>Repeats</strong> to zero.</li>
+    <li>Use the default patch recipe with no other sources. The example uses 16-bit TIFF output with no calibration curve. Wait for the layout before adding the image.</li>
+  </ol>
+  <p>ArgyllCMS <a href="https://www.argyllcms.com/doc/targen.html"><code>targen</code></a> supplies the starting colors. Lightpress keeps track of how many places you give to generated colors, image samples, checks and repeats. We’re using a small count to see the changes. For a real profile, <a href="target-options.html#allocate">plan enough coverage and checks</a>.</p>
+
+  <h2 id="points">Choose the colors you want to keep</h2>
+  <ol>
+    <li>Click <strong>Add Source… → Image Samples… → Choose Image…</strong> and open the PNG. Turn <strong>Auto</strong> off and choose <strong>Original RGB</strong>. This sends the file’s channel values to the chart.</li>
+    <li>Choose <strong>Point</strong>. Mark the sun, the light sail and the bright reflection. Add five points in the cooler parts of the scene. For the exact example, use <strong>Add drawing by coordinates…</strong> for each point and click <strong>Add drawing</strong>.</li>
+    <li>Check for eight usable samples. Choose <strong>Review samples…</strong>. Select the first three swatches in turn. Each should read <strong>255, 223, 147</strong>. Keep all three so you can review them on the chart.</li>
+  </ol>
+  <figure><a href="lake-samples.png"><img src="lake-samples.png" width="1035" alt="Image Samples shows eight numbered points across Blue hour. Auto is off and Original RGB is selected." loading="lazy"></a>
+    <figcaption>Use the inside of the sail. At its edge, a pixel may contain some of the sky. The coordinates below start at the top left of the original image.</figcaption></figure>
+  <table>
+    <caption>Eight points in Blue hour</caption>
+    <thead><tr><th scope="col">Point</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Original RGB</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 · Sun</th><td>829</td><td>158</td><td>255, 223, 147</td></tr>
+      <tr><th scope="row">2 · Sail</th><td>642</td><td>549</td><td>255, 223, 147</td></tr>
+      <tr><th scope="row">3 · Reflection</th><td>829</td><td>558</td><td>255, 223, 147</td></tr>
+      <tr><th scope="row">4 · Sky</th><td>203</td><td>88</td><td>93, 96, 169</td></tr>
+      <tr><th scope="row">5 · Mountain</th><td>530</td><td>273</td><td>85, 84, 149</td></tr>
+      <tr><th scope="row">6 · Teal hillside</th><td>455</td><td>416</td><td>20, 103, 130</td></tr>
+      <tr><th scope="row">7 · Violet ridge</th><td>999</td><td>361</td><td>81, 72, 137</td></tr>
+      <tr><th scope="row">8 · Dark shore</th><td>232</td><td>492</td><td>12, 37, 67</td></tr>
+    </tbody>
+  </table>
+  <p>Marking one pixel twice still gives one sample. Here you chose three different pixels with the same numbers. They’re separate samples until you decide how many copies to print.</p>
+
+  <h2 id="budget">Add the samples or keep the sheet count fixed</h2>
+  <p>Click <strong>Use 8 samples…</strong>. Lightpress checks both layouts. Compare the sheet count or roll length first, then the number of generated colors that would change.</p>
+  <figure><a href="lake-paper.png"><img src="lake-paper.png" width="740" alt="The two choices are 104 patches with all 96 generated colors, or 96 patches with 88 generated colors. Both fit on one sheet." loading="lazy"></a>
+    <figcaption>On this sheet, eight extra patches cost no extra paper. In the fixed-count alternative, recalculating the spread changed 88 generated colors. Your paper, reader and recipe determine the layout.</figcaption></figure>
+  <p>Choose <strong>Add 8 patches</strong> and click <strong>Add Source</strong>. For this exercise, leave the original 96 colors in place. If you had already filled the sheet, you could choose <strong>Replace 8 generated patches and keep the total at 96</strong> instead.</p>
+  <figure><a href="lake-chart.png"><img src="lake-chart.png" width="1040" alt="Patch Design lists ArgyllCMS spread with 96 patches and Blue hour.png with eight. Below Review Duplicates it reports 102 distinct build colors and two extra build observations." loading="lazy"></a>
+    <figcaption>Select Blue hour under <strong>Sources</strong> and click <strong>Show patches</strong>. Use the highlighted patch, dot in the RGB cube and row in the table to locate the yellow on the sheet.</figcaption></figure>
+
+  <h2 id="duplicates">Trade two yellow patches for two new colors</h2>
+  <ol>
+    <li>Click <strong>Review Duplicates…</strong>. Find the three Blue hour rows. They form one group with two extras. A 16-bit TIFF shows this yellow as <strong>65535, 57311, 37779</strong>. Each 8-bit channel value has been multiplied by 257.</li>
+    <li>Click <strong>Select All Eligible</strong> to mark the two extras. If you need to keep a particular pixel as the source, select it first and click <strong>Keep Selected, Mark Others</strong>. Check the selection across all groups.</li>
+    <li>Choose <strong>Reduce total to 102</strong> to free two positions. For this run, choose <strong>Keep 104 with 2 new colors</strong> instead. Click <strong>Check Layout</strong>.</li>
+    <li>Check the number of unique replacements, paper use and distinct build colors. Click <strong>Apply</strong>. <strong>Edit → Undo</strong> restores the previous draft.</li>
+  </ol>
+  <figure><a href="lake-duplicates.png"><img src="lake-duplicates.png" width="970" alt="Three matching rows from the image have the same 16-bit code. Two are marked for removal. Check Layout found two replacements and 104 distinct build colors." loading="lazy"></a>
+    <figcaption>The group contains three exact matches. Leaving one preserves the yellow. The other two positions can now teach the profile about different colors.</figcaption></figure>
+  <p>With ArgyllCMS spread selected, Lightpress asks <code>targen</code> for candidates. It discards candidates that would repeat an output code or exceed the applicable ink limit. After the change, the example has <strong>98 generated patches and six image patches</strong>.</p>
+  <figure><a href="lake-result.png"><img src="lake-result.png" width="1040" alt="The revised draft still has 104 patches. Sources now lists 98 generated and six from Blue hour. There are 104 distinct build colors and zero extra observations." loading="lazy"></a>
+    <figcaption>The total stayed at 104. The repeated yellow now appears once. In a real job you might keep a repeat on purpose to check for uneven printing.</figcaption></figure>
+  <p>Lightpress checks the values the output will carry. With a curve or lower precision, different inputs can land on the same code. Review <a href="patch-design.html#duplicates">encoding matches, protected rows and intentional repeats</a> separately. If you keep all three yellows and fit every observation, that color has more weight.</p>
+
+  <h2 id="photo">Choose the right route for your own image</h2>
+  <dl>
+    <dt>A portrait series</dt><dd>Mark a cheek and a shadow with <strong>Point</strong>. Draw a <strong>Line</strong> across the midtones. Use <strong>Area</strong> on a textured background. Turn on <strong>Auto</strong> to fill the rest of a requested total from the crop. Repeat with another image as a second source, then review duplicates across both.</dd>
+    <dt>Match a known print</dt><dd>If you already have a profile for this printer and paper, try <a href="patch-design.html#image">Printer RGB</a>. Choose the proof output or a printer ICC and match the rendering settings. Lightpress uses ColorSync to convert the pixels to printer values. Check the calibration before printing. Original RGB answers a different question about the raw channel numbers.</dd>
+    <dt>Investigate a warning</dt><dd>Open Blue hour or your photograph in <a href="proof-warnings.html#setup">Color Analysis</a>. Mark a few problem pixels. Use <strong>Use Proof Image</strong> in Image Samples to bring the crop and marks into a profiling draft. For a separate test print, choose <a href="compare-profiles.html#details">Create Target from Samples</a> in Proof. Those diagnostic patches stay outside the fit.</dd>
+    <dt>Change how an existing profile maps a particular image</dt><dd>Use a <a href="profile-history.html#artwork">mapping variant</a> with a tagged RGB TIFF or JPEG. This reuses the original measurements. A PNG works for Image Samples, but the image-gamut option needs the tagged TIFF or JPEG.</dd>
+  </dl>
+  <p>When you’re ready, <a href="projects-and-targets.html#generate">generate the printable chart</a>. ArgyllCMS <a href="https://www.argyllcms.com/doc/printtarg.html"><code>printtarg</code></a> lays out the patches and writes the TI2 reference. Keep the reference with the pages you print.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

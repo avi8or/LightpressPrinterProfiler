@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Measure a color with Spot Read · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Measure a color with Spot Read</h1>
+  <p class="intro">Use Spot Read to measure one area of a print. You can compare two samples, check a patch against an earlier print, or see how close you came to a specified Lab color.</p>
+  <nav aria-label="In this guide">
+    <a href="#connect">Set up the reader</a>
+    <a href="#average">Average a sample</a>
+    <a href="#patch">Compare two prints</a>
+    <a href="#wanted">Match a named color</a>
+    <a href="#save">Keep the results</a>
+  </nav>
+
+  <h2 id="connect">Set up the reader</h2>
+  <p>For a real measurement, Lightpress runs ArgyllCMS <code>spotread</code>. Lightpress keeps the individual readings and comparisons together. See <a href="spot-options.html">Choose Spot Read session options</a> to set the measurement condition, collect spectra or change the viewing light.</p>
+  <p><strong>To practice without hardware,</strong> select a reader under <strong>Settings → Measuring → Simulated instrument</strong>. Open <strong>Spot Read</strong> and try the first two sections. The simulator supplies example readings. It can’t measure your print or save a project check. Choose <strong>Off</strong> before connecting a real instrument.</p>
+  <figure><a href="measuring-settings.png"><img src="measuring-settings.png" width="600" alt="Measuring settings show X-Rite i1 Pro 3 Plus selected under Practice without a reader."></a>
+    <figcaption>The simulator is at the bottom of Measuring. To use hardware, set it to <strong>Off</strong>, connect the reader, and click <strong>Refresh</strong> beside Instrument port.</figcaption></figure>
+  <ol>
+    <li>In <strong>Spot Read</strong>, set <strong>Compare with</strong> to <strong>Nothing</strong> for a first sample.</li>
+    <li>Under <strong>Surface</strong>, choose the texture and what you know about optical brighteners. Check the suggested <strong>Condition</strong>. Match the measurement condition of the reference if you’re comparing two readings.</li>
+    <li>For prints, check <strong>Session Options…</strong> for <strong>Reflection</strong>, D50, and the 1931 2° observer. If you change the options, click <strong>Apply</strong> and reconnect.</li>
+    <li>Click <strong>Connect</strong>. Follow the calibration prompt. If the instrument stops responding, open <strong>Console</strong> and check the last message before reconnecting.</li>
+  </ol>
+  <figure><a href="spot-connect.png"><img src="spot-connect.png" width="790" alt="Spot Read is ready to connect with Nothing selected, a smooth surface, M1, and one reading per sample."></a>
+    <figcaption>Check the condition before you connect. One reading per sample gives each new spot its own row.</figcaption></figure>
+
+  <h2 id="average">Average a sample</h2>
+  <p>For a textured print, set <strong>Readings per sample</strong> to 2 for this exercise. Place the reader entirely inside one color. Click <strong>Read</strong>, press Space, or use the instrument button. Move to a nearby spot in the same color for the second reading.</p>
+  <p>With no reference selected, the next reading starts a new sample once you reach the count. Choose <strong>New Sample</strong> to start one early. With a patch or named color selected, readings of that color under the same conditions share an average.</p>
+  <figure><a href="spot-average.png"><img src="spot-average.png" width="790" alt="Sample 2 includes Reading 2 and excludes the much lighter Reading 3. The average uses one of the two readings." loading="lazy"></a>
+    <figcaption>Here the second spot fell outside the red area. Clearing <strong>Use</strong> keeps the reading in the table and leaves it out of the average. Check the count before you move on.</figcaption></figure>
+  <p>To compare two samples, click <strong>Compare Samples…</strong>. Each sample contributes its average. To use a single reading as your reference, Control-click the row and choose <strong>Use as Baseline</strong>.</p>
+
+  <h2 id="patch">Compare two prints</h2>
+  <ol>
+    <li>Under <strong>Compare with</strong>, choose <strong>Readings</strong> for the earlier chart or <strong>Other Readings…</strong> for a TI3 file.</li>
+    <li>Select a patch on screen. Check its position on the print and match the earlier measurement condition.</li>
+    <li>Measure the patch. Compare the baseline and measured Lab values. A smaller ΔE00 means a closer match.</li>
+  </ol>
+  <figure><a href="spot-patch.png"><img src="spot-patch.png" width="790" alt="Patch A2 is selected. The baseline lightness is 72.6 and the measured lightness is 71.6. The difference is 0.8 ΔE00." loading="lazy"></a>
+    <figcaption>A2 printed slightly darker this time. The lightness changed by one unit while a* and b* stayed the same. ΔE00 weights those differences, so the reported distance is 0.8.</figcaption></figure>
+  <p>If you already took a sample, select the chart position and choose <strong>Compare to Patch…</strong> to compare it without changing its original reference. To check that you’re reading the right patch, use <strong>Chart estimate</strong> or <strong>Open Chart Estimates…</strong> with a TI2. To test a profile’s predictions, <a href="printed-sheet.html">use Validate</a>.</p>
+
+  <h2 id="wanted">Match a named color</h2>
+  <p>Choose <strong>Compare with → Wanted Colors</strong>. Use <strong>Add Wanted Color…</strong> to enter a name, Lab values, and the measurement condition if supplied. To match a sample you just measured, choose <strong>Use Reading</strong>. It takes the latest sample’s average and condition. Editing the values clears the condition.</p>
+  <p>Select the color before you measure. If you forgot to select it, <strong>Assign Last Color Reading…</strong> lets you check the closest match before moving the latest reading. To move an earlier reading, select its row and check the number on the button. Confirm the color name before the next measurement.</p>
+  <figure><a href="spot-wanted.png"><img src="spot-wanted.png" width="790" alt="Wanted Colors shows the Crimson target on the left and the measured print on the right. They differ by 9.7 ΔE00." loading="lazy"></a>
+    <figcaption>The print is darker and less saturated than the specified crimson. These are example readings. Decide what difference is acceptable for your job before you sign off on a color.</figcaption></figure>
+  <h3>Print several named colors</h3>
+  <p>Choose <strong>Actions → New Chart from Wanted Colors…</strong>, select the printer profile, then choose <strong>Lay Out Chart…</strong>. ArgyllCMS <code>xicclu</code> estimates the printer RGB values from your Lab references and the chosen profile. Lightpress keeps the names with the patches and sends the layout to ArgyllCMS <code>printtarg</code>. Print at actual size with color correction off in both the printing app and driver. A color outside the printer’s range may still differ from the request.</p>
+  <p>When you return, choose <strong>Compare with → Wanted Colors Chart…</strong>, select its folder, and measure each named patch. If the chart belongs to more than one project, check which project will receive the result.</p>
+
+  <h2 id="save">Keep the results</h2>
+  <dl>
+    <dt>Return on this Mac</dt><dd>Lightpress remembers the session. Reopen the same project and choose <strong>Spot Read</strong>. If you worked without a project, open Spot Read with no project open.</dd>
+    <dt>Take a copy elsewhere</dt><dd>Choose <strong>Save Session…</strong>. To start over, choose <strong>Actions → New Session…</strong>.</dd>
+    <dt>Keep a project record</dt><dd>With no reference, <strong>Save to Project</strong> stores the readings in the open project. With a linked reference, check the destination named on <strong>Save Check to…</strong>. A standalone Wanted Colors list has no project destination.</dd>
+    <dt>Share a comparison</dt><dd>In <strong>Compare Samples…</strong>, use <strong>Add Files…</strong> to include saved sessions or chart readings. <strong>Save Comparison…</strong> keeps the baseline and results together. <strong>Export CSV…</strong> gives you a spreadsheet table.</dd>
+  </dl>
+  <p>Measuring blank paper? You can <a href="compare-profiles.html#white">try the sample as a paper white</a> on one proof before deciding whether to save a separate ICC.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Set defaults for your workspace · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Set defaults for your workspace</h1>
+  <p class="intro">Press ⌘, to open <strong>Settings…</strong>. If you split your time between a print station and a laptop, start with the working folder, the reader and where the proof controls appear. Set a file name pattern once you know how you want to identify each print.</p>
+  <nav aria-label="In this guide">
+    <a href="#preview">Preview</a><a href="#proof">Proof</a><a href="#workspace">Workspace</a>
+    <a href="#names">File Names</a><a href="#measuring">Measuring</a><a href="#profiles">Profiles</a><a href="#argyll">ArgyllCMS</a>
+  </nav>
+  <p>Most settings apply as you change them. In <strong>Proof</strong>, click <strong>Save Placement</strong> to keep the new position of the profile controls.</p>
+
+  <h2 id="preview">Preview a large target faster</h2>
+  <p>In <strong>Preview</strong>, choose <strong>Fast · 45 dpi</strong> while fitting a long roll. Try <strong>Balanced · 90 dpi</strong> for general work or <strong>Detailed · 150 dpi</strong> to read small row numbers. Compare the number and patch edges in the examples.</p>
+  <figure><a href="settings-preview.png"><img src="settings-preview.png" width="616" alt="The Preview tab compares the same row number and patch edge at 45, 90 and 150 dpi."></a>
+    <figcaption>A sharper screen preview costs more time to render. Set the saved image resolution separately in <a href="target-options.html#output">Generate Target → Output → Files → TIFF resolution</a>.</figcaption></figure>
+
+  <h2 id="proof">Give the proof more room</h2>
+  <p>Under <strong>Proof → Profile controls</strong>, choose <strong>Above artwork</strong> to see the profiles, intents, black point compensation and paper settings over both panes. This makes it easy to spot a mismatch before you compare papers.</p>
+  <p>On a small display choose <strong>In inspector</strong> and click <strong>Save Placement</strong>. Open the inspector’s <strong>Profiles</strong> tab when you need the settings. Hiding the inspector brings them back above the image. Use <strong>Revert Placement</strong> to abandon an unsaved change.</p>
+  <figure><a href="settings-proof.png"><img src="settings-proof.png" width="616" alt="Above artwork and In inspector illustrated side by side with Revert Placement and Save Placement below." loading="lazy"></a>
+    <figcaption>Placement affects where the controls appear. To change which colors trigger a warning, use <a href="proof-warnings.html#setup">Band display in Color Analysis</a>.</figcaption></figure>
+
+  <h2 id="workspace">Choose where new work goes</h2>
+  <p>In <strong>Workspace</strong>, check <strong>Working directory</strong>. Use <strong>Show in Finder</strong> to look inside or <strong>Choose Folder…</strong> to set a writable location for new projects and Current Work. Choose a folder outside any existing project or backup. If the folder is offline, reconnect it or use <strong>Locate Working Directory…</strong>.</p>
+  <figure><a href="settings-workspace.png"><img src="settings-workspace.png" width="616" alt="Workspace shows a sample working directory, Pending Exports and a Locate button for the missing Studio matte project." loading="lazy"></a>
+    <figcaption>The working directory is available in this example. One project has moved. The <strong>Locate…</strong> beside Studio matte reconnects just that folder.</figcaption></figure>
+  <p>To move an existing job use <a href="project-recovery.html#transfer">Transfer Project…</a>. To finish a copy interrupted by an unavailable destination, check <a href="project-recovery.html#export">Pending Exports…</a>.</p>
+
+  <h2 id="names">Recognize the print from the filename</h2>
+  <p>You read the same chart twice, once from a morning print and once from an afternoon print. The target name alone can’t tell you which TI3 belongs to which run.</p>
+  <ol>
+    <li>In <strong>File Names</strong>, choose <strong>Chart reading</strong> under <strong>File type</strong>. Click or drag variables into the pattern. Type ordinary text and separators between them.</li>
+    <li>Try <strong>Paper</strong>, an underscore, <strong>Print</strong>, an underscore, <strong>Condition</strong>, a hyphen and <strong>Sequence</strong>. Give each <a href="measure-and-build.html#record">recorded print</a> a distinct name. Check the preview with that print selected.</li>
+    <li>Without project values, the example uses sample data. Previewing a name leaves the next number available. Choose <strong>Restore Default</strong> to reset the selected file type.</li>
+  </ol>
+  <figure><a href="settings-file-names.png"><img src="settings-file-names.png" width="616" alt="File Names with Target selected, a five-variable pattern, an example name and four groups of variables." loading="lazy"></a>
+    <figcaption>Each file type has its own pattern. Here the printer model, paper, media, artifact and sequence identify a target.</figcaption></figure>
+  <dl>
+    <dt>Target and Chart reading</dt><dd>Include the printer <strong>Unit</strong> if two printers share a model. <strong>Target</strong> identifies the chart. <strong>Print</strong> identifies one run of that chart.</dd>
+    <dt>Spot readings and Spectrum</dt><dd>Use <strong>Condition</strong> and <strong>Instrument</strong> when comparing readers. Add <strong>Date</strong> and <strong>Sequence</strong> for repeated checks.</dd>
+    <dt>ICC profile</dt><dd>Include <strong>Paper</strong>, <strong>Media</strong>, <strong>Quality</strong> and <strong>Revision</strong>. Give alternatives distinct names in <a href="profile-history.html">Build profile</a>. Two alternatives can both have an r1.</dd>
+    <dt>Comparison and Proof</dt><dd>Use <strong>Project</strong> and <strong>Artifact</strong> to keep different outputs together. Add <strong>Time</strong> or <strong>Sequence</strong> when you save several versions in a day.</dd>
+  </dl>
+
+  <h2 id="measuring">Choose a reader and decide when to pause</h2>
+  <dl>
+    <dt>Instrument port</dt><dd>Connect the reader and click <strong>Refresh</strong>. Choose its name when you have more than one device. Check which device <strong>First listed</strong> will open after reconnecting.</dd>
+    <dt>Scan row letters</dt><dd>Choose <strong>Lime</strong>, <strong>System text</strong> or <strong>System accent</strong>. Pick the letter you can recognize from the measuring table.</dd>
+    <dt>When a scan has a problem</dt><dd>Choose separately for an unreadable row, a different row and an unexpected color. Lightpress can answer the retry prompt from ArgyllCMS <code>chartread</code> for you. <a href="scan-recovery.html#limits">Compare the three retry settings</a>.</dd>
+    <dt>Simulated instrument</dt><dd>Use a practice reader to <a href="scan-recovery.html#practice">try a short scan</a>. Turn it <strong>Off</strong> before measuring a real print. Simulated Spot Read values last only for that session.</dd>
+  </dl>
+  <figure><a href="measuring-settings.png"><img src="measuring-settings.png" width="616" alt="A practice instrument is selected, with three retries for unreadable rows and Ask each time for the other two warnings." loading="lazy"></a>
+    <figcaption>The simulated reader in this example stands in for a physical device. The retry menus are independent of that choice.</figcaption></figure>
+  <p>For a single color, <a href="spot-options.html">Spot Read → Session Options…</a> controls the ArgyllCMS <code>spotread</code> command for the next connection.</p>
+
+  <h2 id="profiles">Set the description for new ICC builds</h2>
+  <p>In <strong>Profiles</strong>, turn on <strong>Use the project’s printer manufacturer and model</strong> to fill those fields from Printer setup. Enter a <strong>Default copyright</strong> notice or leave it blank for the ArgyllCMS notice.</p>
+  <figure><a href="settings-profiles.png"><img src="settings-profiles.png" width="616" alt="New ICC profiles with the project printer details enabled and the copyright field left blank." loading="lazy"></a>
+    <figcaption>For one exception, change the <a href="colprof-settings.html#details">profile details</a> under All Argyll options. Saved recipes retain their own values.</figcaption></figure>
+  <p>These defaults supply text to ArgyllCMS <code>colprof</code>. To choose which revision the project tracks, use <a href="profile-history.html#current">Make Current</a>.</p>
+
+  <h2 id="argyll">Check which ArgyllCMS installation is active</h2>
+  <p>Open the <strong>ArgyllCMS</strong> tab or <strong>Help → Set Up ArgyllCMS…</strong>. Check the folder above <strong>Choose Folder…</strong>. If you have several installations, choose the one you mean to use and click <strong>Check Again</strong>. Keep the tools and their reference files together.</p>
+  <figure><a href="argyll-setup.png"><img src="argyll-setup.png" width="655" alt="ArgyllCMS settings report all ten tools found with the active folder and installation instructions." loading="lazy"></a>
+    <figcaption>This example uses a local installation. Your path may differ. <a href="projects-and-targets.html#setup">Follow the installation steps</a> if a tool is missing.</figcaption></figure>
+  <p>To trace a result, check <a href="sources.html#tools">which tool does what</a> and open <a href="projects-and-targets.html#log">View → Show Task Log</a>. Lightpress shows the command and the tool’s response so you can tell which step needs attention.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

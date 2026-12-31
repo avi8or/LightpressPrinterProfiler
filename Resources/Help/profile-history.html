@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Compare variants and keep revisions · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Compare variants and keep revisions</h1>
+  <p class="intro">You print exhibition work from Adobe RGB files. A client sends a set of sRGB photographs on the same stock. Can a second mapping help those photographs? Keep the exhibition profile current while you try it. You can use the readings you already have.</p>
+  <figure><a href="profile-history.png"><img src="profile-history.png" width="1040" alt="Build profile lists Studio Matte Adobe RGB revisions 1 and 2 and Studio Matte sRGB revision 1. The first Adobe RGB revision is still marked Current."></a>
+    <figcaption>One measured chart, two named alternatives and three ICC files. The original is still <strong>Current</strong>. Follow the example below to see why.</figcaption></figure>
+  <p>Need the ICC file for a print job? In <strong>Build profile</strong>, find the profile and revision under <strong>Profiles and revisions</strong>. If the window is narrow, click <strong>Profiles and Revisions</strong> beside <strong>Measurements</strong> to jump to the list. Click <strong>Show Profile in Finder</strong> under the filename. Finder selects that specific ICC, even when a different revision is current. Copy it to share it. Leave the original in the project.</p>
+  <nav aria-label="In this guide">
+    <a href="#choose">Variant, revision or project?</a><a href="#variant">Try sRGB</a><a href="#artwork">Map a specific photo</a>
+    <a href="#revision">Revise a build</a><a href="#result">Read the results</a><a href="#current">Choose or restore a favorite</a>
+  </nav>
+
+  <h2 id="choose">Decide what should stay together</h2>
+  <dl>
+    <dt>Same paper, different work</dt><dd>Choose <strong>New Profile · r1</strong> to keep two named alternatives side by side. Each has its own revision numbers. A mapping variant is a shortcut for trying another source with the same fitted data.</dd>
+    <dt>Same job, one change</dt><dd>Choose the existing name under <strong>Revise Existing Profile</strong> to add r2, r3 and so on. Each revision keeps its ICC and its own checks. A variant can also go here if it’s a candidate to replace the current mapping.</dd>
+    <dt>New paper or driver setting</dt><dd>Start a <a href="projects-and-targets.html">new project</a> for the changed print condition. Print and measure a sheet under those settings. A new mapping can’t tell you how the ink will behave on a different paper.</dd>
+    <dt>New evidence about this paper</dt><dd>Use <a href="measure-and-build.html#next">Refine</a> to add measurements where predictions were weak. For a shift in paper white alone, try a <a href="compare-profiles.html#white">temporary proof adjustment</a> before saving another ICC.</dd>
+  </dl>
+
+  <h2 id="variant">Try sRGB beside an Adobe RGB build</h2>
+  <ol>
+    <li><a href="build-options.html#start">Build a baseline</a> with a source ICC and <strong>Perceptual table</strong>. In this example it’s “Studio Matte - Adobe RGB”. In <strong>Profiles</strong>, Control-click that revision and choose <strong>Make Current</strong>.</li>
+    <li>Go to <strong>Build profile</strong> in the same project. Choose <strong>Mapping Variant…</strong> and check the exact revision under <strong>Baseline</strong>.</li>
+    <li>Set <strong>Save as</strong> to <strong>New Profile · r1</strong>. Enter “Studio Matte - sRGB” in <strong>Name</strong>. Set <strong>Mapping reference</strong> to <strong>sRGB</strong>. Click <strong>Build Variant</strong>.</li>
+    <li>In <strong>Project Actions → Compare Profiles</strong>, put the original on A and the variant on B. Open <strong>Proof</strong>, load one of the client’s pictures and set both panes to <strong>Perceptual</strong>. Match paper simulation and black point compensation. Inspect a saturated area and a neutral one.</li>
+  </ol>
+  <figure><a href="mapping-variant.png"><img src="mapping-variant.png" width="470" alt="Build a mapping variant with the Adobe RGB baseline, New Profile r1, Studio Matte sRGB name and sRGB reference." loading="lazy"></a>
+    <figcaption>The baseline identifies the exact fit to reuse. The name and destination tell Lightpress how to file the result.</figcaption></figure>
+  <p>ArgyllCMS <a href="https://www.argyllcms.com/doc/colprof.html"><code>colprof</code></a> builds the new mapping. Lightpress retrieves the fitted readings, checks their identity and carries over the paper surface and colorimetric settings. It keeps the link to the source build, even when that build averaged repeated patches.</p>
+  <p><strong>No eligible baseline?</strong> Use a saved build with its original inputs and an Adobe RGB (1998), sRGB or custom ICC source. A percentage-only build, an existing image gamut or an imported ICC on its own won’t supply that starting point. If files moved, <a href="project-recovery.html#files">recover the build package</a>.</p>
+
+  <h2 id="artwork">Try a mapping for one photograph</h2>
+  <p>Consider a foggy hillside with a few warm highlights. Its colors may occupy only a small part of the editing space. Compare the full-space profile with one that takes the actual image gamut into account.</p>
+  <ol>
+    <li>Save a copy of the finished picture as a TIFF or JPEG with its RGB profile embedded. Keep the original for comparison.</li>
+    <li>In <strong>Mapping Variant…</strong>, choose your full-ICC baseline. Use <strong>Gamut of tagged TIFF or JPEG…</strong> as the reference, name the variant after the image and choose the copy when prompted.</li>
+    <li>Compare the picture in both panes. Look at small differences in the mist and at the edges of the highlights. Then try an unrelated picture before using this mapping for an entire series.</li>
+  </ol>
+  <p>For a whole working space, you can also choose <strong>ProPhoto (ROMM RGB)</strong> or <strong>Other RGB source ICC…</strong>. Use an RGB source that describes the artwork. If the built-in space is unavailable, supply its ICC file.</p>
+  <p>For a tagged picture, Lightpress uses ArgyllCMS <a href="https://www.argyllcms.com/doc/extracticc.html"><code>extracticc</code></a> to retrieve the embedded profile, <a href="https://www.argyllcms.com/doc/xicclu.html"><code>xicclu</code></a> to check its forward lookup and <a href="https://www.argyllcms.com/doc/tiffgamut.html"><code>tiffgamut</code></a> to describe the colors. Lightpress matches the lookup and mapping space to the <code>colprof</code> build.</p>
+  <p><strong>If the image choice is dimmed</strong>, start from one perceptual table with the full ICC gamut. Leave <strong>ICC compression (%)</strong> blank. Absolute Jab choices <code>a</code> and <code>aw</code> are unavailable for this workflow. With separate tables, use the <a href="colprof-settings.html#mapping">colorimetric source</a> for both and match their mapping spaces.</p>
+  <p class="note">Want the printer to measure those colors? <a href="image-target.html">Put samples on a target</a> before printing. A mapping variant reuses the readings you already have. It adds no new measurements.</p>
+
+  <h2 id="revision">Try a second revision for deeper shadows</h2>
+  <ol>
+    <li>In <strong>Profiles</strong>, Control-click the original Adobe RGB build and choose <strong>Rebuild with Saved Settings…</strong>. Lightpress checks the saved files and restores that revision’s patch selection, even if you’ve since clicked <strong>Restore All</strong>. To try different patches, start in <strong>Build profile</strong> and match the original reading, quality, finish, mapping and observer.</li>
+    <li>Under <strong>Save as</strong>, choose the original profile’s name under <strong>Revise Existing Profile</strong>. Check that the menu offers r2. Give the ICC a distinct name, such as “Studio Matte - Adobe RGB shadows”.</li>
+    <li>In <strong>All Argyll options</strong>, search for <code>-V</code>. Set <a href="colprof-settings.html#fit">Dark-region emphasis</a> to 2. Check <strong>Command preview</strong> and click <strong>Build profile</strong>.</li>
+  </ol>
+  <figure><a href="revision-build.png"><img src="revision-build.png" width="1040" alt="Save as shows the existing Adobe RGB group at r2. The separate profile name ends in shadows." loading="lazy"></a>
+    <figcaption>The group tells you which build this revises. The ICC name tells you what changed when you see it in another app.</figcaption></figure>
+
+  <h2 id="result">What changed in these three profiles?</h2>
+  <p>For this example we built three real ICC files from the same 125 calculated RGB readings. We used ArgyllCMS 3.5.0, Low quality, Lab LUT and matte paper to keep the exercise small. We compared the ICC lookup tables directly. Your measurements and settings will give different results.</p>
+  <table>
+    <caption>Studio Matte, one sheet and three builds</caption>
+    <thead><tr><th scope="col">Build</th><th scope="col">One change</th><th scope="col">Result against Adobe RGB r1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Adobe RGB r1</th><td>Baseline</td><td>We marked this build current before making the others.</td></tr>
+      <tr><th scope="row">sRGB r1</th><td>Mapping source</td><td>The perceptual and saturation output tables (B2A0 and B2A2) changed. The colorimetric table stayed the same.</td></tr>
+      <tr><th scope="row">Adobe RGB r2</th><td>Dark-region emphasis 2</td><td>All six forward and inverse tables matched r1. We kept r1 current.</td></tr>
+    </tbody>
+  </table>
+  <figure><a href="chosen-overview.png"><img src="chosen-overview.png" width="1040" alt="Project overview lists three profiles with 125 fitted patches, median 0.26 and worst 1.01 ΔE00 each, above the project history." loading="lazy"></a>
+    <figcaption>All three report the same fit. The numbers describe the forward predictions on the fitting patches. The sRGB variant changed the output mapping a print would use.</figcaption></figure>
+  <p>Use <a href="proof-warnings.html#setup">Color Analysis</a> to locate changes in the artwork. Then compare actual prints and <a href="printed-sheet.html">check an independent sheet</a>. A fit score alone can’t pick the better rendering for the client.</p>
+
+  <h2 id="current">Choose a favorite or go back</h2>
+  <p>In <strong>Profiles</strong>, Control-click the revision you want and choose <strong>Make Current</strong>. Confirm its name under <strong>Active Project Overview</strong>. To go back, choose the earlier revision the same way. Saving another revision leaves that choice in place. A new project starts without a current profile.</p>
+  <p>Choose <strong>Install for My Mac</strong> to make a user ColorSync copy for other apps. Check the actual profile name in your print dialog. Changing the project’s current revision doesn’t change a profile already selected in another app.</p>
+  <p>Taking the work to another Mac? <a href="project-recovery.html#transfer">Bring the project and its evidence</a> so you can inspect the measurements and build another variant later.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

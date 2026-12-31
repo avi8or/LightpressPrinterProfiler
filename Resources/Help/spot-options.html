@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Choose Spot Read session options · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Choose Spot Read session options</h1>
+  <p class="intro">Two pieces of paper look alike in the print room but different beside a window. Start by measuring each under the same conditions. Then change the light you use to calculate color and compare again.</p>
+  <p>In <strong>Spot Read</strong>, open <strong>Session Options…</strong>. Graeme Gill’s ArgyllCMS <a href="https://www.argyllcms.com/doc/spotread.html"><code>spotread</code></a> talks to the instrument and reports each measurement. Lightpress builds the command, checks available options and keeps the sample groups and references together. Click <strong>Show Command</strong> to see the settings you’ll send. Click <strong>Apply</strong>, then <strong>Connect</strong> or <strong>Reconnect</strong>.</p>
+  <nav aria-label="In this guide">
+    <a href="#pair">Compare two stocks</a><a href="#capture">Capture</a><a href="#color">Color</a>
+    <a href="#white">Paper white</a><a href="#results">Results</a><a href="#timing">Timing</a><a href="#service">Service</a>
+  </nav>
+
+  <h2 id="pair">Compare two paper stocks</h2>
+  <ol>
+    <li>For an ordinary print check, use <strong>Reflection</strong>, D50, the 1931 2° observer and Lab. Choose the same measurement condition and backing for both pieces. Set <strong>Compare with</strong> to <strong>Nothing</strong>.</li>
+    <li>Choose <strong>Readings per sample</strong> of 3. Measure three clean, unprinted areas of one sheet. Repeat on the second sheet as a new sample. In <a href="spot-read.html#average">Compare Samples…</a>, compare the averages and look at the individual readings for variation.</li>
+    <li>With a spectral reader, try another pair with <strong>Illuminant</strong> set to D65. To use D65 as the Lab white point too, turn on <strong>Use illuminant for Lab white</strong>. Reconnect and measure both stocks again. Keep comparisons within each pair so the color values use the same reference.</li>
+    <li>Return to <strong>Reflection</strong>, D50, 1931_2 and standard Lab white before <a href="spot-read.html#patch">comparing a printed patch with its chart</a>. For a visual trial, <a href="compare-profiles.html#white">apply a compatible blank-paper reading to one proof</a>.</li>
+  </ol>
+  <p>These screenshots show a sample i1 Pro 3 connection using the option list from ArgyllCMS 3.5.0. A different reader or version can change which controls are available. An enabled control alone doesn’t confirm hardware support.</p>
+
+  <h2 id="capture">Capture the right kind of light</h2>
+  <figure><a href="spot-capture.png"><img src="spot-capture.png" width="660" alt="Capture with Reflection selected, Display type and Port override blank and the spotread command visible at the bottom."></a>
+    <figcaption>The sample command requests port 1, spectral output and M1. Check the actual reader and its adapter before starting.</figcaption></figure>
+  <dl>
+    <dt>Measurement mode</dt><dd>Use <strong>Reflection</strong> for printed stock, <strong>Transmission</strong> for film, <strong>Emission</strong> for a screen and <strong>Projector</strong> for a projected image. Choose <strong>Ambient</strong> or <strong>Ambient flash</strong> for light falling on the subject.</dd>
+    <dt>White reference modes</dt><dd>Measure white first for <strong>Paper-white relative</strong>, <strong>Display white relative</strong> or <strong>Projector white relative</strong>. The results adapt to that white. <strong>Display white normalized</strong> and <strong>Projector white normalized</strong> scale brightness only.</dd>
+    <dt>Display type</dt><dd>Leave blank for prints. For a display, enter the code <code>spotread</code> lists for that device and screen technology.</dd>
+    <dt>Port override</dt><dd>Usually leave this blank. If the wrong reader opens, check <a href="settings.html#measuring">Instrument port</a> first. For an override use a currently listed port number. Reconnecting a device can change the number.</dd>
+  </dl>
+
+  <h2 id="color">Match the reference before comparing numbers</h2>
+  <figure><a href="spot-color.png"><img src="spot-color.png" width="660" alt="Color shows the two illuminants, observer, Lab white, physical filter, calibration and correction files." loading="lazy"></a>
+    <figcaption>The physical filter is on the reader. The illuminant is the light used in the calculation. Confirm both when you compare a Lab value from someone else.</figcaption></figure>
+  <dl>
+    <dt>Illuminant</dt><dd>The default uses D50. Select A, C, D50, D50M2, D65, F5, F8 or F10, or supply a measured <code>.sp</code> file for a particular lamp. Reflected or transmitted spectra let ArgyllCMS estimate the color under that light.</dd>
+    <dt>Observer</dt><dd>The default is 1931_2. Match the lab’s model, including the angle. The menu also offers 1964_10, 2015_2, 2015_10, 1955_2, 1978_2 and shaw. A <strong>Custom observer (.cmf)</strong> overrides the menu until cleared.</dd>
+    <dt>Use illuminant for Lab white</dt><dd>Leave off for standard D50 Lab. Turn on for a Lab reference whose white point is the chosen illuminant. With Yxy or Yuv, Lightpress derives D50 Lab from XYZ.</dd>
+    <dt>Physical filter override</dt><dd>Keep <strong>Use M condition</strong> for normal print checks, including M3 with a suitable polarizer. The D65 filter choice requires the physical filter on a Spectrolino or SpectroScan.</dd>
+    <dt>XRGA calibration</dt><dd>Match a named calibration standard only when needed. A selects XRGA, X selects XRDI, G selects GMDI and N requests native calibration. Otherwise keep Default.</dd>
+    <dt>Colorimeter correction</dt><dd>For displays use a matched <code>.ccmx</code> matrix or a supported <code>.ccss</code> sample. Leave this blank for paper.</dd>
+    <dt>Emission filter spectrum</dt><dd>If you measure a screen, projection or ambient light through an extra filter, supply its transmission spectrum. Remove this override when the filter comes off.</dd>
+    <dt>Reference spectrum</dt><dd>Choose a previously saved <code>.sp</code> file for ArgyllCMS to report differences in the console. For a chart position use <a href="spot-read.html#patch">Compare with → Readings</a> instead.</dd>
+  </dl>
+
+  <h2 id="white">Check a paper with optical brighteners</h2>
+  <ol>
+    <li>For a supported spectral reader, set <strong>FWA simulated illuminant</strong>. Default follows <strong>Illuminant</strong>. To simulate M0, M1 or M2, leave Illuminant at Default and select the desired simulation here. Apply and reconnect.</li>
+    <li>Place the instrument on unprinted stock. Choose <strong>Store Paper White…</strong>, select a letter for this paper and choose <strong>Measure Paper White</strong>.</li>
+    <li>Place the reader on a printed color on the same stock. Choose <strong>Read With Compensation…</strong>, select the same letter and choose <strong>Read</strong>. Store the white again after reconnecting.</li>
+  </ol>
+  <p>ArgyllCMS uses that reference for fluorescent whitener compensation. A paper-white slot belongs to this connection. To model the effect in a new ICC, use the separate <a href="colprof-settings.html#fwa">profile build settings</a>.</p>
+
+  <h2 id="results">Decide what to report</h2>
+  <dl>
+    <dt>Reported coordinates</dt><dd>Use Lab to compare prints. Choose LCh to separate changes in lightness, chroma and hue. Use Yxy or Yuv to match luminance and chromaticity reports.</dd>
+    <dt>Plot spectrum</dt><dd>Ask ArgyllCMS to show the spectrum for each reading. Compare two inks that appear similar under one light to see where their spectra differ.</dd>
+    <dt>Reference statistics</dt><dd>Measure a patch, choose <strong>Set instrument reference</strong> and repeat without moving. Check the average and standard deviation in the console. This checks repeatability at a single spot.</dd>
+    <dt>Color temperature and rendering</dt><dd>Use <strong>Show</strong> to compare light sources. Mode default shows the report for ambient measurements. A spectral reader can also report how the light renders colors.</dd>
+    <dt>Density</dt><dd>Use for a press check that specifies a density standard. Match the reference standard before comparing numbers.</dd>
+  </dl>
+  <div class="pair">
+    <figure><a href="spot-results.png"><img src="spot-results.png" width="480" alt="Results with Lab and optional spectrum, reference statistics, temperature and density reports." loading="lazy"></a>
+    <figcaption>Results controls what ArgyllCMS reports.</figcaption></figure>
+    <figure><a href="spot-timing.png"><img src="spot-timing.png" width="480" alt="Timing with spectral resolution, calibration, display refresh, instrument averaging and integration." loading="lazy"></a>
+    <figcaption>Timing controls how the instrument takes a reading. Refresh options are dimmed in Reflection mode.</figcaption></figure>
+  </div>
+
+  <h2 id="timing">Handle noisy readings or display flicker</h2>
+  <dl>
+    <dt>High spectral resolution</dt><dd>Use standard resolution for routine checks. Try high resolution on a supported reader for narrow peaks in a lamp spectrum. Match resolutions across samples.</dd>
+    <dt>Suppress automatic calibration</dt><dd>Leave off for a new connection. Follow the reader’s calibration prompts. Skipping calibration can make a series of measurements harder to compare.</dd>
+    <dt>Display refresh and Override refresh (Hz)</dt><dd>Start with Automatic. For a screen or projector, choose Refresh or Non-refresh as appropriate. Enter a known refresh rate from 5 to 150 Hz only if needed.</dd>
+    <dt>Instrument averaging</dt><dd>Try <code>a</code>, <code>aa</code> or <code>aaa</code> for more averaging inside a supported reader. Higher levels can take longer. Use <strong>Readings per sample</strong> on the main page to average separate placements on textured stock.</dd>
+    <dt>Non-adaptive integration</dt><dd>Keep the normal adaptive timing for dark colors. Fixed timing can speed display checks at the cost of precision near black.</dd>
+  </dl>
+
+  <h2 id="service">Save evidence or diagnose a connection</h2>
+  <p>For an ordinary session, leave service options at their defaults. Choose a new output file for each connection and let the reader disconnect before you look for the saved files.</p>
+  <dl>
+    <dt>Serial flow control</dt><dd>Keep Default for USB. For a serial device match its connection settings. The codes are <code>h</code> for hardware, <code>x</code> for XON/XOFF and <code>n</code> for none.</dd>
+    <dt>Diagnostic level</dt><dd>Try 1 for a connection problem. Check the console and remove private paths or device numbers before sharing an excerpt.</dd>
+    <dt>One calibration or reading, then exit</dt><dd>For a single operation only. If ArgyllCMS has to calibrate, it can exit before taking a reading. Reconnect for the sample.</dd>
+    <dt>One-shot spectrum (.sp)</dt><dd>Choosing a file enables one-shot mode. For a series, use <strong>Save last spectrum…</strong> after each reading you want to keep.</dd>
+    <dt>Instrument service</dt><dd>Leave Off for measurements. Lamp test and Lamp remediation are maintenance operations for supported instruments. Check the reader’s guidance before using them.</dd>
+    <dt>Write white tile</dt><dd>Save the reader’s white tile spectrum for a calibration check. For blank printing stock use <strong>Store Paper White…</strong>.</dd>
+    <dt>Write sensitivity files</dt><dd>Save raw sensor curves and the companion calibrated curves for a supported colorimeter.</dd>
+    <dt>Write readings log</dt><dd>Choose a file for tab-separated readings from this connection. To reopen the groups and references in Lightpress, choose <a href="spot-read.html#save">Save Session…</a> on the main page.</dd>
+  </dl>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>What would you like to do?</h1>
+  <p class="intro">For your first printer profile, <a href="projects-and-targets.html">set up a project and print a chart</a>. If you already have a profile, <a href="compare-profiles.html#pair">open a photograph in Proof</a> to see what the paper can reproduce.</p>
+  <nav aria-label="Find a guide">
+    <a href="#examples">Try a worked example</a><a href="#profile">Make your first profile</a><a href="#build">Choose build options</a>
+    <a href="#check">Check a print or color</a><a href="#recover">Find files and recover work</a><a href="#help">Search Help and settings</a>
+  </nav>
+
+  <h2 id="examples">Try it without a printer</h2>
+  <p>Start with a sample picture, a practice chart or a pair of screenshots. The files and guides open offline. Select any screenshot to see it at full size.</p>
+  <div class="examples">
+    <figure>
+      <a href="lake-samples.png"><img src="lake-samples.png" width="440" alt="Eight numbered samples on the Blue hour lake scene in Image Samples."></a>
+      <figcaption><a href="image-target.html">Build a target around one image</a>Add eight samples to an ArgyllCMS spread. Find the yellow shared by the sun, sail and reflection. Trade two repeats for new colors.</figcaption>
+    </figure>
+    <figure>
+      <a href="scan-automatic.png"><img src="scan-automatic.png" width="440" alt="The reader is ready to retry row C with 20 of 80 practice patches measured."></a>
+      <figcaption><a href="scan-recovery.html">Retry a row and resume a scan</a>See Lightpress answer a retry prompt from ArgyllCMS. Save 70 of 80 patches, come back and finish the last row.</figcaption>
+    </figure>
+    <figure>
+      <a href="proof-outside-5.png"><img src="proof-outside-5.png" width="440" alt="Two sets of color ramps with different areas highlighted at the same 5 ΔE00 cutoff."></a>
+      <figcaption><a href="proof-warnings.html">Set a gamut warning for your print</a>Switch between all flagged pixels and only the ones likely to shift enough to matter. Compare two papers at the same cutoff.</figcaption>
+    </figure>
+  </div>
+  <p>Download the <a href="blue-hour.png" download="Blue hour.png">Blue hour picture (PNG)</a> or the <a href="practice-strips.ti2" download="Practice strips.ti2">eight-row practice chart (TI2)</a>. Use the simulated reader for the chart. To build and check a profile for your printer, measure a real sheet.</p>
+
+  <h2 id="profile">Make your first printer profile</h2>
+  <ol>
+    <li><a href="projects-and-targets.html">Set up the project.</a> <a href="projects-and-targets.html#setup">Locate ArgyllCMS</a>, record the printer and paper and decide how much space you have.</li>
+    <li><a href="target-options.html">Choose patches, paper and output.</a> Match the reader, leave room for a full pass and decide which colors to hold out for checking. You can <a href="patch-design.html">add custom colors or reuse a patch set</a>.</li>
+    <li><a href="projects-and-targets.html#generate">Print at actual size.</a> Keep each page with the correct TI2 reference. Give the physical print a name you’ll recognize.</li>
+    <li><a href="measure-and-build.html">Measure the chart and build the profile.</a> Match the sheet, check the rows and save a first ICC.</li>
+    <li><a href="printed-sheet.html">Check a profile against a printed sheet.</a> Look for the largest differences and save the result with the revision you tested.</li>
+  </ol>
+
+  <h2 id="build">Choose what to change on the next build</h2>
+  <dl>
+    <dt><a href="build-options.html">Choose profile build settings</a></dt><dd>Decide how much weight to give repeats, which light to use and how to map the colors of your artwork.</dd>
+    <dt><a href="colprof-settings.html">Look up an ArgyllCMS option</a></dt><dd>Find each advanced <code>colprof</code> control by name or flag, including shadow emphasis, CMYK ink limits, viewing presets and rendering intents.</dd>
+    <dt><a href="profile-history.html">Compare variants and keep revisions</a></dt><dd>Try sRGB beside Adobe RGB on one measured sheet. See how two builds can have the same fit and different print mappings.</dd>
+    <dt><a href="refinement.html">Investigate a color and refine a profile</a></dt><dd>Follow four pixels into a diagnostic strip, or add fresh measurements in a region such as the shadows.</dd>
+  </dl>
+
+  <h2 id="check">Choose a paper or check one color</h2>
+  <dl>
+    <dt><a href="compare-profiles.html">Compare profiles and soft proofs</a></dt><dd>Inspect a gamut in 3D, preview the same picture on two stocks and <a href="compare-profiles.html#white">try a measured paper white</a> on just one side.</dd>
+    <dt><a href="proof-warnings.html#lake">Inspect a problem area</a></dt><dd>Keep the picture visible inside an outline. Lower the cutoff for a delicate gradient or isolate a range of shifts.</dd>
+    <dt><a href="spot-read.html">Measure a color with Spot Read</a></dt><dd>Compare a print with an earlier run, a chart patch or <a href="spot-read.html#wanted">a client’s Lab reference</a>.</dd>
+    <dt><a href="spot-options.html">Choose Spot Read session options</a></dt><dd>Compare two papers under a different light, check instrument repeatability or save a spectrum.</dd>
+  </dl>
+
+  <h2 id="recover">Pick up where you left off</h2>
+  <ul>
+    <li><a href="scan-recovery.html#continue">Continue a partial scan</a> or <a href="projects-and-targets.html#saved-targets">match a roll cut to its reference</a>.</li>
+    <li><a href="project-recovery.html">Find or recover a project</a>, <a href="project-recovery.html#files">relink missing files</a> or <a href="project-recovery.html#export">retry an interrupted export</a>.</li>
+    <li><a href="printed-sheet.html#projects">Use one target for two papers</a> or <a href="project-recovery.html#transfer">take the whole job to another Mac</a>.</li>
+    <li><a href="projects-and-targets.html#log">Read the Task Log</a> if an import, export or profile build stops.</li>
+  </ul>
+
+  <h2 id="help">Find a setting or command</h2>
+  <p>In Lightpress, choose <strong>Help → Lightpress Printer Profiler Concepts</strong> and press ⌘F. Try “resume a scan”, “mapping variant” or “gamut cutoff”. Expand a result for instructions and a link to the relevant guide. The Help menu also lists the introductory guides and <strong>Detailed workflows</strong>.</p>
+  <p>Review the <a href="settings.html">workspace settings</a> for file names, previews, reader behavior and new ICC profiles.</p>
+  <figure><a href="help-concepts.png"><img src="help-concepts.png" width="560" alt="A Concepts search for resume a scan shows the expanded instructions and a button for the illustrated guide." loading="lazy"></a>
+    <figcaption>Select the guide button beneath an answer for the full walkthrough.</figcaption></figure>
+  <p>Lightpress uses Graeme Gill’s <a href="sources.html#tools">ArgyllCMS tools</a> to generate targets, take readings and build printer profiles. Lightpress keeps the job together, from the settings on the first sheet to the checks on each revision. Apple ColorSync handles the soft proof transforms. See <a href="sources.html">Technical references</a> for the division of work and links to the tools.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

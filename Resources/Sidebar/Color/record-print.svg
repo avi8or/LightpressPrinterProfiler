@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-color-record-print-title">
+  <title id="lp-color-record-print-title">Record print</title>
+  <defs>
+    <linearGradient id="lp-color-record-print-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#f6faff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lp-color-record-print-2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#dbe6f1" stop-opacity="1"/>
+      <stop offset="1" stop-color="#94a7bc" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lp-color-record-print-3" x1="10%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0" stop-color="#ffcf52" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffa024" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ed7617" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="lp-color-record-print-4" clipPathUnits="userSpaceOnUse">
+      <path d="M16.06 21.45L16.29 18.26L20.67 7.42Q21.01 6.62 21.86 6.95L22.98 7.41Q23.76 7.72 23.44 8.46L19.03 19.48L16.82 21.96Q15.99 22.72 16.06 21.45Z" fill="#fff" stroke="none"/>
+    </clipPath>
+    <clipPath id="lp-color-record-print-5" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M14.9 21.4L15.13 18.1L19.61 6.9Q20.4 5.11 22.29 5.86L23.45 6.34Q25.19 7.08 24.52 8.96L20.07 20.05L17.68 22.8Q14.56 25.43 14.9 21.4Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd"/>
+    </clipPath>
+  </defs>
+  <g id="lp-color-record-print" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(-.45 0)">
+      <g clip-path="url(#lp-color-record-print-5)">
+        <rect x="2.03" y="4.05" width="15.26" height="17.99" rx="1.15" fill="#c8e6fa" stroke="#62758e" stroke-width="1.61"/>
+        <path d="M2.03 18.86V5.24Q2.03 4.05 3.21 4.05H16.11Q17.29 4.05 17.29 5.24V9.16Q14.29 14.26 9.47 14.08Q9.51 18.6 2.03 18.86Z" fill="url(#lp-color-record-print-1)" stroke="#7386a1" stroke-width="1.35"/>
+        <rect x="6.42" y="1.96" width="6.46" height="3.67" rx="0.85" fill="url(#lp-color-record-print-2)" stroke="#455c77" stroke-width="1.35"/>
+        <g transform="translate(.06 -.26)">
+          <path d="M4.74 12.99L6.45 8.55H6.87L8.59 12.99M5.4 11.57H7.95" fill="none" stroke="#233c59" stroke-width="1.36"/>
+        </g>
+        <g transform="translate(-.05 .32)">
+          <path d="M11.01 15.11V19.36H12.61C14.67 19.36 14.57 17.19 12.61 17.19H11.08H12.6C14.5 17.19 14.37 15.11 12.56 15.11Z" fill="none" stroke="#155187" stroke-width="1.28"/>
+        </g>
+      </g>
+      <path d="M16.06 21.45L16.29 18.26L20.67 7.42Q21.01 6.62 21.86 6.95L22.98 7.41Q23.76 7.72 23.44 8.46L19.03 19.48L16.82 21.96Q15.99 22.72 16.06 21.45Z" fill="url(#lp-color-record-print-3)" stroke="#ba6515" stroke-width="0.56"/>
+      <g clip-path="url(#lp-color-record-print-4)">
+        <path d="M19.18 8.16L23.8 10.04L25 5.4L20.6 4.25Z" fill="#4b5f79" stroke="none"/>
+        <path d="M15.08 17.81L19.45 19.68L16.46 23.26H14.9Z" fill="#48596d" stroke="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

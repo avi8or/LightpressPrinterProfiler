@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Choose profile build settings · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Choose profile build settings</h1>
+  <p class="intro">Suppose you’ve measured a sheet of cotton rag. You want one profile for general printing and another to try on a series of night photographs. Start with the same measurements. Change one setting, proof the same image with both profiles and decide which one to keep using.</p>
+  <p>ArgyllCMS <a href="https://www.argyllcms.com/doc/colprof.html"><code>colprof</code></a> fits a model to the measurements and writes the ICC profile. Lightpress matches the sheet to its readings, separates test patches from the fit, checks which options apply and saves the settings with each build.</p>
+  <nav aria-label="In this guide">
+    <a href="#start">First photo profile</a><a href="#readings">Choose a sheet</a><a href="#omit">Omit rows or patches</a><a href="#name">Name and destination</a>
+    <a href="#quality">Quality and paper</a><a href="#mapping">Gamut mapping</a><a href="#fit">Repeats and held-out patches</a>
+    <a href="#light">Illuminant and observer</a><a href="#finish">Check the command and build</a><a href="colprof-settings.html">All advanced options</a>
+  </nav>
+  <h2 id="start">Build a first photo profile</h2>
+  <ol>
+    <li>In <strong>Build profile</strong>, check <strong>Patch reference</strong> and <strong>Readings</strong>. Check the patch count and click <strong>Build Profile…</strong> below it.</li>
+    <li>Choose <strong>New Profile · r1</strong>. Give it a name you’ll recognize in a print dialog, such as “P900 - Cotton Rag - Fine - Adobe RGB”.</li>
+    <li>Try <strong>Medium</strong> for a quick test or leave <strong>High</strong> for a finer table. Keep <strong>Lab LUT</strong>. Choose <strong>Matte</strong> for cotton rag with a flat finish.</li>
+    <li>Start with <strong>Perceptual table</strong>. For photographs edited in Adobe RGB, keep <strong>Adobe RGB (1998)</strong>. For an sRGB collection, choose <strong>sRGB</strong>.</li>
+    <li>Check the fit count. For an ordinary spectral build, use <strong>D50</strong> and <strong>1931_2</strong>. Click <strong>Build profile</strong>. In <strong>Build profile → Profiles and revisions</strong>, click <strong>Show Profile in Finder</strong> to select the ICC file. To see how it prints, <a href="proof-warnings.html#setup">proof a familiar image</a>.</li>
+  </ol>
+  <figure><a href="build-profile.png"><img src="build-profile.png" width="1040" alt="Build profile with the reading, destination, Lab LUT, paper surface and Adobe RGB mapping source."></a>
+    <figcaption>Check the reading and patch count at the top of the form. A different paper or driver setting calls for its own measured sheet.</figcaption></figure>
+
+  <h2 id="readings">Choose the readings that belong to this sheet</h2>
+  <p>The TI2 describes what you printed. The TI3 records what you measured. Match the layout and the printer values, even if the two files have similar names. Check the <a href="measure-and-build.html#review">readings and repeats</a> before spending time on a finer build.</p>
+  <dl>
+    <dt>Several cuts from a roll</dt><dd>Use <strong>Build from All Cuts…</strong> when the roll has a separate reference for each cut. Match each cut with its reading. Look for an unread cut or a sheet from a different run before combining them.</dd>
+    <dt>A damaged row</dt><dd>If the print is usable, <a href="scan-recovery.html#continue">continue reading</a> or reread the row. If a crease runs through the patches, leave those readings out. Check which colors you’ll lose. A missing strip of near-black patches matters if you’re judging shadows.</dd>
+    <dt>A verification sheet</dt><dd>Keep it separate if you want an independent test. If Lightpress offers <strong>Allow These Readings in Build…</strong>, use it only when you intend to fit those readings. Plan a fresh test sheet. A diagnostic chart belongs in <strong>Validate</strong>. A refinement chart belongs in <strong>Refine</strong>.</dd>
+    <dt>A practice scan</dt><dd>Use real readings for a printer profile. The <a href="scan-recovery.html#practice">simulated chart</a> teaches the controls and can’t tell you how ink behaves on your paper.</dd>
+  </dl>
+
+  <h2 id="omit">Check a row or patch before leaving it out</h2>
+  <p>In <strong>Build profile</strong>, Lightpress compares each reading in your TI3 with the color estimate in the matching ArgyllCMS TI2. <strong>ΔE00</strong> measures how far apart those colors are. A large difference can reflect the way your printer and paper reproduce a color. Check the sheet or reread the row before you discard a measurement.</p>
+  <p>Suppose you’ve read 4,180 of 4,200 patches. Row R is unread. Here’s how to check the other rows for a bad scan or a mark on the print.</p>
+  <ol>
+    <li>In <strong>Measure &amp; review</strong>, click <strong>Omit Rows or Patches…</strong>. This opens <strong>Build profile</strong> with the same reading. You can also start in <strong>Build profile</strong> and select the reading there.</li>
+    <li>Choose <strong>Unread</strong> to check row R. It’s already out of the fit. Return to <strong>All</strong>.</li>
+    <li>In <strong>Rows</strong>, click <strong>Max ΔE00</strong> to find the largest difference. Point to any color to see its reading and estimate. Click the blue patch label next to the maximum to see that patch beside its neighbors in print order.</li>
+    <li>In <strong>Patches</strong>, click <strong>ΔE00</strong> to bring the largest differences to the top. Compare the measured and estimated Lab values. In this example B2 stands out at 63.454. Several patches from row D follow it.</li>
+    <li>Switch back to <strong>Rows</strong> and click <strong>Mean ΔE00</strong>. Row D has the highest average at 11.057. Row B averages 4.137 despite the single large difference at B2. Click <strong>Row</strong> to return to print order.</li>
+  </ol>
+  <figure><a href="build-differences.png"><img src="build-differences.png" width="1040" alt="Patches sorted by ΔE00. B2 measured olive against a purple estimate. The next several patches are all in row D." loading="lazy"></a>
+    <figcaption>In this worked example, B2 differs in hue. The row D readings are consistently darker than their estimates. The first Lab number, L*, gives the lightness.</figcaption></figure>
+  <p>Lightpress keeps omitted readings in the comparisons so you can check your decision. An unread patch or a missing estimate gets a dash and doesn’t count toward the average. If the chart has no usable estimates, you can still choose patches by hand.</p>
+  <h3>Leave out damaged patches and keep the rest</h3>
+  <ol>
+    <li>Suppose you find a scratch across row D and a fingerprint on B2. In <strong>Rows</strong>, clear the checkmark for D. Click the second color in B to omit B2. The diagonal line identifies an omitted reading. Click the color again to restore it.</li>
+    <li>To work by label, switch to <strong>Patches</strong> and search for a printed location or sample ID. Command-click separate entries or Shift-click a range, then click <strong>Omit Selected</strong>. If the file has no row labels, use the sample IDs.</li>
+    <li>Choose <strong>Omitted</strong> to check the 21 readings you set aside. Use <strong>Restore Selected</strong> or <strong>Restore All</strong> to change your mind. The original TI3 stays intact.</li>
+    <li>Click <strong>Finish Measuring</strong> to accept this partial reading, then <strong>Build Profile…</strong>. You can also go straight to <strong>Build Profile…</strong> and confirm <strong>Use Measured Patches</strong>. Check the fit count at the top of setup before you start the build.</li>
+  </ol>
+  <figure><a href="build-selection.png"><img src="build-selection.png" width="1040" alt="Build profile with B2 and row D crossed out. The count shows 4,159 patches in the profile, 20 unread on row R and 21 omitted." loading="lazy"></a>
+    <figcaption>On this example chart, 4,200 minus 20 unread and 21 omitted leaves 4,159 fitting patches. If your chart also reserves patches for validation or controls, Lightpress lists those separately and leaves them out of the default fit.</figcaption></figure>
+  <p>Keep at least one measured paper-white patch in the fit. If you omit the last one, Lightpress identifies the patch to restore. If it’s unread, measure it before building. A smaller fit may predict some colors less accurately. Check the result with a fresh print.</p>
+  <p class="note"><strong>Finish Measuring</strong> accepts the partial reading for future builds. Click <strong>Undo Finish</strong> to ask for confirmation again. You can still click <strong>Continue Reading</strong> to resume the scan. Recheck omissions on a new scan. <strong>Mark Project Complete</strong> changes the project’s filing status. You can build with the inspector closed.</p>
+
+  <h2 id="name">Name the profile and choose where it belongs</h2>
+  <dl>
+    <dt>Save as</dt><dd>Choose <strong>New Profile · r1</strong> for an alternative you’ll want beside the original. To continue an existing profile, choose its name under <strong>Revise Existing Profile</strong>. The number shows the next revision. <a href="profile-history.html">Follow a project with three builds</a>.</dd>
+    <dt>Profile name</dt><dd>The name supplies the ICC description (<code>-D</code>) and the basis for the output filename (<code>-O</code>). Include the paper, print setting and what changed. Use plain characters and avoid a leading dash. Lightpress converts middle dots to hyphens for ICC text. Renaming a file later leaves the description inside it unchanged.</dd>
+    <dt>Save to</dt><dd>Check the destination before building. Saving a revision, choosing it as current and installing it for other Mac apps are <a href="profile-history.html#current">three separate decisions</a>.</dd>
+  </dl>
+
+  <h2 id="quality">Set the table size, color space and paper finish</h2>
+  <dl>
+    <dt>Quality <code>-q</code></dt><dd><strong>Low</strong> builds quickly. Use it to check a workflow. <strong>Medium</strong> is a practical first print. <strong>High</strong> is the Lightpress starting value and takes longer. Reserve <strong>Ultra (experimental)</strong> for comparisons. More grid points can’t fill a gap in the readings. You can set <a href="colprof-settings.html#fit">Inverse table quality</a> separately.</dd>
+    <dt>Profile connection space <code>-a</code></dt><dd><strong>Lab LUT</strong> (<code>-al</code>) and <strong>XYZ LUT</strong> (<code>-ax</code>) choose how the lookup tables describe colors on the device-independent side. Lab is a good starting point for unevenly sampled printer data. Try XYZ for a workflow that calls for it. The readings determine RGB or CMYK on the printer side.</dd>
+    <dt>Paper surface <code>-Z</code></dt><dd><strong>Not selected</strong> needs a choice. Choose <strong>Matte</strong> for a flat finish or <strong>Glossy / non-matte</strong> for gloss, satin and luster. This sets the media attribute in the ICC header. Keep using the driver’s original media setting when you print.</dd>
+  </dl>
+
+  <h2 id="mapping">Decide how to fit artwork into the printer’s gamut</h2>
+  <p>A sunset may contain oranges the paper can’t reproduce. Gamut mapping determines how ArgyllCMS brings a range of colors into reach. The <strong>Mapping source</strong> describes the range you expect to print. Later, the rendering intent in your print dialog selects which transform to use.</p>
+  <dl>
+    <dt>Perceptual table <code>-s</code></dt><dd>Start here for photographs. Saturation shares this mapping unless you supply an expansion percentage or a separate saturation intent. You can still choose relative colorimetric when you proof or print.</dd>
+    <dt>Perceptual and saturation tables <code>-S</code></dt><dd>Try this for a mix of photographs and graphics. It gives you a separate saturation mapping to test on the graphics. Compare the same logos and gradients with both intents.</dd>
+    <dt>None</dt><dd>Choose this for a colorimetric workflow. Lightpress disables the source, viewing and mapping controls that need a mapped table.</dd>
+  </dl>
+  <h3 id="source">Match the source to the work</h3>
+  <p>Pick <strong>Adobe RGB (1998)</strong>, <strong>sRGB</strong> or <strong>Custom ICC</strong>. For a custom working space use <strong>Choose source ICC…</strong> and supply the profile that describes the artwork. A much wider source than the pictures use can compress colors unnecessarily. A printer profile goes on the output side.</p>
+  <p>For a single difficult image, keep this first build as your baseline. You can <a href="profile-history.html#artwork">make a variant from a tagged TIFF or JPEG</a> without measuring again. <a href="image-target.html">Sampling the picture for a target</a> comes earlier and changes what you actually print and measure.</p>
+  <h3 id="percent">When you know a percentage</h3>
+  <dl>
+    <dt>Percentage</dt><dd>Choose this source when you have a compression estimate. A <strong>Mapping percentage</strong> of <strong>10</strong> tells ArgyllCMS to allow for colors extending 10% beyond the printer’s range. Use a whole number from 1 to 100 for compression alone, or 1 to 99 when the same value also drives expansion.</dd>
+    <dt>Optional expansion percentage</dt><dd>With <strong>Percentage</strong> and <strong>Perceptual table</strong>, leave this blank to share the mapping unless you override the saturation intent. Enter 1 to 99 to request a separate expansion for saturation.</dd>
+    <dt>ICC compression (%)</dt><dd>With a source ICC and separate tables, leave this blank to map the full source gamut. A whole number from 1 to 99 sets compression and expansion while the ICC still supplies the luminance reference. Two ICC sources can then produce identical tables. Clear this field to use an image gamut.</dd>
+  </dl>
+  <p class="note">These percentages shape the profile. The <a href="proof-warnings.html">ΔE cutoff in a proof</a> only changes which pixels Lightpress highlights. The cutoff leaves the ICC untouched.</p>
+
+  <h2 id="fit">Choose which patches shape the profile</h2>
+  <p>Read <strong>Patch roles</strong> before you choose <strong>Fit inputs</strong>. Fitting patches teach the model. Held-out patches let you compare its predictions with readings it never saw. Controls help you judge how consistently a repeated color printed or measured.</p>
+  <dl>
+    <dt>Keep each fitting observation, including repeats</dt><dd>If you printed a neutral gray four times to give it extra weight, keep all four. If they disagree, inspect the readings before you decide.</dd>
+    <dt>Average repeats</dt><dd>For eligible RGB charts, Lightpress sends repeated fitting values to ArgyllCMS <a href="https://www.argyllcms.com/doc/average.html"><code>average</code></a>. Each distinct fitting RGB value then contributes one observation. Lightpress withholds this choice if averaging could combine different values that happen to be close.</dd>
+    <dt>Include held-out patches and controls</dt><dd>Include reserved measurements when the chart allows it. Unread and omitted patches stay out. Once you use a patch to fit the profile, it can’t independently check that build. Use a <a href="printed-sheet.html#inputs">separate measured sheet</a> for the next check.</dd>
+  </dl>
+  <p>Removing a duplicate <a href="image-target.html#duplicates">before printing</a> frees a space on the sheet. Averaging repeats here changes their weight after you’ve measured them. Lightpress keeps the original readings.</p>
+
+  <h2 id="light">Set the light and observer for spectral readings</h2>
+  <p>Start with <strong>D50</strong> and <strong>1931_2</strong> for a standard ICC workflow. When a lab gives you a different reference, match both settings. Lightpress remembers the choice for the next spectral build in this project. Check it again when you switch jobs.</p>
+  <dl>
+    <dt>Viewing illuminant <code>-i</code></dt><dd>ArgyllCMS calculates colors from the spectrum under the chosen light. Choose D50, D65, D50M2, A, C, F5, F8 or F10. For a gallery lamp you’ve measured, click <strong>Choose measured illuminant…</strong> and supply its <code>.sp</code> spectrum.</dd>
+    <dt>Observer <code>-o</code></dt><dd>The observer defines how to turn the spectrum into color values. Match the exact model and field of view. The choices are 1931_2, 1964_10, 2015_2, 2015_10, 1955_2, 1978_2 and shaw. Use <strong>Choose observer file…</strong> for a custom <code>.cmf</code> file.</dd>
+  </dl>
+  <p>With Lab or XYZ readings alone the color values are already fixed. The measurement mode (M0 through M3) describes how the instrument read the print. The <a href="colprof-settings.html#viewing">source and destination viewing conditions</a> describe how you judge the image and print during gamut mapping. Check <a href="colprof-settings.html#fwa">whitener compensation</a> separately for papers with optical brighteners.</p>
+
+  <h2 id="finish">Check the command and save a revision</h2>
+  <ol>
+    <li>Expand <strong>All Argyll options</strong> to <a href="colprof-settings.html">look up an advanced field</a>. Use its info button for an example. If a choice needs attention, click <strong>Show field</strong>.</li>
+    <li>Expand <strong>Command preview</strong>. Check the source, table type and any overrides against what you intended. <strong>Installed colprof help</strong> shows what your copy of ArgyllCMS supports.</li>
+    <li>Click <strong>Build profile</strong>. Follow the run in <strong>Task Log…</strong>. If it stops, read the first error and check the named file or option before retrying.</li>
+    <li>In <strong>Profiles</strong>, inspect the saved revision. <a href="printed-sheet.html">Check it on paper</a> and <a href="profile-history.html#current">choose which revision to use</a>.</li>
+  </ol>
+  <figure><a href="colprof-command.png"><img src="colprof-command.png" width="1040" alt="Command preview with High quality, Lab LUT, matte paper, Adobe RGB and a D50 2° spectral build." loading="lazy"></a>
+    <figcaption>Read the command from left to right. Here <code>-qh</code> selects High, <code>-al</code> uses Lab, <code>-Zm</code> marks matte paper and <code>-s</code> points to the source profile. Lightpress adds <code>-v</code> for progress.</figcaption></figure>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

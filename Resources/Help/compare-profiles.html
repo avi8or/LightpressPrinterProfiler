@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Compare profiles and soft proofs · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Compare profiles and soft proofs</h1>
+  <p class="intro">Would the shadows in your photograph hold more detail on matte or satin paper? Put both papers on screen, check the same detail in each proof, then choose which one to print.</p>
+  <nav aria-label="In this guide">
+    <a href="#pair">Choose two profiles</a>
+    <a href="#proof">Compare the image</a>
+    <a href="#analysis">Read the color bands</a>
+    <a href="#white">Try another paper white</a>
+    <a href="#details">Inspect or sample a detail</a>
+    <a href="#output">Save and print</a>
+  </nav>
+
+  <h2 id="pair">Choose two profiles</h2>
+  <p>You can use profiles you already own or <a href="profile-history.html">compare revisions built with ArgyllCMS <code>colprof</code></a>. Apple ColorSync applies the ICC transforms. Lightpress keeps the crop and zoom in step so you can judge the same detail on both sides.</p>
+  <ol>
+    <li>Open <strong>Compare profiles</strong>. Choose a printer ICC for A and another for B. For a paper comparison, use profiles made for the same printer and ink.</li>
+    <li>If a profile is missing, go to <strong>Profiles → Add Profiles to Library…</strong> and select the ICC. Check the paper, quality, and driver settings in its description or your print record.</li>
+    <li>Open <strong>Gamut</strong> to compare the colors each profile can reproduce at one lightness. Drag the lightness slider to compare highlights and shadows. In <strong>3D</strong>, drag the shape to turn it.</li>
+  </ol>
+  <figure><a href="gamut-3d.png"><img src="gamut-3d.png" width="1040" alt="The solid Studio Matte gamut sits inside parts of the orange Satin wireframe. The inspector lists separate paper whites and device blacks."></a>
+    <figcaption>Set one profile to <strong>Solid</strong> and the other to <strong>Wireframe</strong>. Where the wireframe extends beyond the solid, B can represent colors outside A’s range. Your photo may use very few of them.</figcaption></figure>
+
+  <h2 id="proof">Compare the image</h2>
+  <p>Click <strong>Proof → Choose Image…</strong> and check the image profile under the filename. To try the example without a photograph, choose <strong>Reference ramps</strong> from the image menu.</p>
+  <ol>
+    <li>Choose <strong>Print proof</strong> and <strong>Side by side</strong>. Set the same rendering intent and black point compensation on A and B. To compare intents instead, use the same profile on both sides and change just the intent.</li>
+    <li>Turn on <strong>Simulate Paper</strong> for both sides to include the white of each paper and the depth of its black. Compare the neutral ramp first, then the saturated colors.</li>
+    <li>For a close comparison, switch to <strong>Split</strong> and drag the divider across a shadow or a face. <strong>Overlay</strong> blends the proofs. <strong>Single</strong> follows the selected output.</li>
+  </ol>
+  <figure><a href="proof-pair.png"><img src="proof-pair.png" width="1040" alt="The same reference ramps appear on A, Studio Matte, and B, Satin. Each uses Perceptual with paper simulation on." loading="lazy"></a>
+    <figcaption>Look at the dark end of the top ramp. The matte profile predicts a lighter black. The blue check next to A marks the output selected for printing.</figcaption></figure>
+  <p><strong>Can’t see the controls?</strong> Under <strong>Settings → Proof → Profile controls</strong>, choose <strong>Above artwork</strong> or <strong>In inspector</strong>. If you hide the inspector, the controls return above the image.</p>
+  <p><strong>Can’t preview a profile?</strong> In the affected pane, open <strong>Choose Profile…</strong> and pick a compatible entry under <strong>Printer profiles</strong>. If paper simulation alone fails, choose <strong>Show without paper simulation</strong>. Match that setting on both sides before you compare.</p>
+
+  <h2 id="analysis">Read the color bands</h2>
+  <p>Choose <strong>Color Analysis → Predicted color shift</strong>. Each color band marks a range of differences between the source and the predicted print, relative to paper white. The difference is measured in ΔE00. Larger values mean a larger change.</p>
+  <p>Want to see only the out-of-gamut areas that shift appreciably? In <strong>Band display</strong>, choose <strong>Outside profile gamut</strong> and try the 5 ΔE00 divider. The default <strong>All predicted shifts</strong> includes changes inside the gamut too. <a href="proof-warnings.html">Switch between the warnings on two example prints</a>.</p>
+  <figure><a href="proof-bands.png"><img src="proof-bands.png" width="1040" alt="With dividers linked at a cutoff of 5 ΔE00, the analysis highlights 82.7% of the ramps on A and 55.4% on B." loading="lazy"></a>
+    <figcaption>At the same cutoff, more of these ramps shift by at least 5 ΔE00 on matte paper. The percentages describe the pixels in this crop. Try the same comparison with your photo before choosing paper.</figcaption></figure>
+  <ul>
+    <li>Click a divider to set the cutoff. Drag it to change its value. To see only one range, click the band between two dividers. Click outside the band to clear that filter.</li>
+    <li><strong>Shown on A</strong> and <strong>Shown on B</strong> count the pixels that pass your filters. The <strong>Image</strong> inspector counts every shift that reaches the cutoff in the full crop. <a href="proof-warnings.html#counts">See why those numbers can differ</a>.</li>
+    <li>Control-click a band for a quick edit. Choose <strong>Edit A bands…</strong> to see all the boundaries, colors, and opacity together. Choose <strong>Apply</strong> to keep the edits.</li>
+  </ul>
+  <figure><a href="proof-quick-edit.png"><img src="proof-quick-edit.png" width="1040" alt="The quick editor is open above A’s pink band. It shows the 5 and 10 ΔE00 boundaries, sRGB hex value, and 75% opacity." loading="lazy"></a>
+    <figcaption>Control-click between two dividers to see both ends of the range. Here the pink band covers shifts of at least 5 and less than 10 ΔE00.</figcaption></figure>
+  <figure><a href="band-editor.png"><img src="band-editor.png" width="650" alt="Edit A bands shows a Large cutoff at 5 ΔE00, a Very large boundary at 10, and 75% opacity." loading="lazy"></a>
+    <figcaption>With the dividers linked, changing 5 to 4 changes both proofs. Changing the pink swatch affects only A. <strong>Color Schemes…</strong> lets you reuse a palette.</figcaption></figure>
+  <p>If you unlink the dividers, check both cutoffs before comparing percentages. <strong>Use A dividers for both</strong> copies A’s boundaries and cutoff to B. Undo restores B’s previous settings.</p>
+  <p>To see where the two prints would differ from each other, choose <strong>Difference between A and B</strong>. That comparison uses ΔE*ab. Check the unit beside the scale when you switch views.</p>
+
+  <h2 id="white">Try another paper white</h2>
+  <p>Use the edit button beside a paper swatch to try a different sheet on that side. You can also Control-click a printer profile in <strong>Profiles</strong> and choose <strong>Edit Paper White…</strong>.</p>
+  <ul>
+    <li>Choose <strong>Measure</strong> to take readings with ArgyllCMS <code>spotread</code> on several clean, unprinted areas of the sheet. Clear <strong>Use</strong> for a reading taken on a stain or printed mark.</li>
+    <li><strong>Spot Read</strong> lets you choose a reflective sample from the current session or a <a href="spot-read.html#save">saved session</a>.</li>
+    <li><strong>Enter Lab</strong> accepts D50 Lab values for the 2° observer. Enter the measurement condition if you know it.</li>
+  </ul>
+  <figure><a href="paper-white.png"><img src="paper-white.png" width="700" alt="Edit Paper White shows two M2 readings. Only the first contributes to the new paper white." loading="lazy"></a>
+    <figcaption>The second reading came from a colored area. Clearing its checkmark leaves one reading in the average. Match the profile’s measurement condition when you can.</figcaption></figure>
+  <dl>
+    <dt>Try it on screen</dt><dd><strong>Use in Proof</strong> changes the simulation on that side. Save the comparison to keep it. <strong>Reset to Profile</strong> restores the original white. The print conversion still uses the selected ICC.</dd>
+    <dt>Keep a separate ICC</dt><dd><strong>Save Profile…</strong> writes a new copy. Name it for the paper and choose that copy to print with it. The edit preserves the existing color tables. If the ink, coating, or printer behavior has changed, <a href="measure-and-build.html">measure a new chart</a>.</dd>
+  </dl>
+
+  <h2 id="details">Inspect or sample a detail</h2>
+  <p>Choose <strong>Inspect</strong> and then <strong>Pin Detail</strong> to keep a close-up. With the image focused, hold Space to see the original or H to hide the analysis.</p>
+  <p>To make test patches, place a <strong>Point</strong>, draw a <strong>Line</strong> across a transition, or draw an <strong>Area</strong> over a region. <strong>Auto</strong> adds up to 24 points by default. One Undo removes the batch.</p>
+  <figure><a href="proof-detail.png"><img src="proof-detail.png" width="1040" alt="The inspector shows a pinned detail from the original and both proofs. A separate line of blue points crosses the cyan ramp." loading="lazy"></a>
+    <figcaption>The rectangle marks the detail you’re comparing. The line marks pixels to sample. Pinning the detail adds no colors to the target.</figcaption></figure>
+  <p>Choose <strong>Review samples and target…</strong> to check the pixels. <strong>Create Target from Samples</strong> makes a <a href="refinement.html#strip">diagnostic chart</a> whose readings stay out of profile fitting. To include these colors in a profile, <a href="patch-design.html">add the proof image to a profiling target</a> instead.</p>
+
+  <h2 id="output">Save and print</h2>
+  <ol>
+    <li>Choose <strong>Save Comparison…</strong> to keep the pair, crop, drawings, and settings. For a single proof, choose <strong>Save Proof…</strong>.</li>
+    <li>Click <strong>A</strong> or <strong>B</strong> to select the output. <strong>Swap positions</strong> moves the panes. <strong>Swap A and B</strong> exchanges their settings. Check the letter, profile, and intent beside Print.</li>
+    <li>Choose <strong>Print A…</strong> or <strong>Print B…</strong>. Lightpress prints the full-resolution crop without the analysis overlays, drawings, or pins. To send the job elsewhere, choose <strong>Export Print Package…</strong>.</li>
+  </ol>
+  <p>After you inspect the physical prints, choose <strong>Record Printed Results…</strong> and match each print to its output. A job in the printer queue only confirms submission. To check prediction accuracy with an instrument, <a href="printed-sheet.html">validate a printed chart</a>.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

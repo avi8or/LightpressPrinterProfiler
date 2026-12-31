@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Retry a row and resume a scan · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Retry a row and resume a scan</h1>
+  <p class="intro">You lift the reader a little early at the end of row C. Keep the ruler in place. When Lightpress says to scan C again, make another pass. You can leave both hands on the instrument and ruler.</p>
+  <nav aria-label="In this guide">
+    <a href="#practice">Practice without a reader</a>
+    <a href="#retry">Watch an automatic retry</a>
+    <a href="#limits">Set retry limits</a>
+    <a href="#wrong">Check a wrong row</a>
+    <a href="#pause">Save halfway</a>
+    <a href="#continue">Continue a reading</a>
+    <a href="#blocked">If you can’t resume</a>
+  </nav>
+  <p>ArgyllCMS <a href="https://www.argyllcms.com/doc/chartread.html"><code>chartread</code></a> drives the instrument, reports scan problems and writes the <code>.ti3</code> measurements. At its ordinary strip misread prompt, the command waits for a key to retry. Lightpress recognizes that prompt and sends the retry key for you. You still make the physical pass.</p>
+
+  <h2 id="practice">Try an eight-row scan without a reader</h2>
+  <p><a download="Practice strips.ti2" href="practice-strips.ti2">Save the practice chart (TI2, 80 patches)</a>. If your browser shows the text, use Save Linked File As and keep the <code>.ti2</code> extension. This example contains invented color values for the simulator. You won’t need to print it.</p>
+  <ol>
+    <li>In <strong>Settings → Measuring</strong>, choose <strong>X-Rite i1 Pro 3 Plus</strong> under <strong>Simulated instrument</strong>. For this exercise, use the <a href="#limits">default retry settings</a>.</li>
+    <li>Choose <strong>File → Import → Target…</strong> and select the practice file. Use a separate practice project and choose <strong>Copy files into project folder</strong>.</li>
+    <li>In <strong>Measure &amp; review</strong>, select the practice reference. Click <strong>Read Chart</strong>, use <strong>Measure Without a Print Record</strong> and choose M1. Click <strong>Start</strong>. Check the simulated instrument banner, then continue through the calibration prompt.</li>
+    <li>Open <strong>Console</strong>. Each time the simulator is ready for a strip, type <kbd>x</kbd> in the response field and click <strong>Send</strong>. This stands in for moving the reader. Wait for the next prompt. Try A, B, then C.</li>
+  </ol>
+  <p>For a real chart, first turn simulation <strong>Off</strong>, <a href="measure-and-build.html#read">match the sheet and choose the measurement condition</a>. Use the real reader to scan. The console exercise below is for the simulator only.</p>
+
+  <h2 id="retry">Row C ends early</h2>
+  <p>After A and B, you have 20 patches. The first attempt on C is short. Lightpress answers the retry prompt with Space, leaves C selected and shows <strong>attempt 1 of 3</strong>. The count stays at 20. Once the reader is ready, sweep C again. In the exercise, send another <kbd>x</kbd>. A good pass brings you to 30 patches and row D.</p>
+  <figure><a href="scan-automatic.png"><img src="scan-automatic.png" width="1040" alt="Row C is marked red at 20 of 80. The first automatic retry is ready, and the simulated console has x in the response field."></a>
+    <figcaption>The red C tells you which strip to repeat. Start before its first patch and keep moving at a steady speed past the last one. The console shows the reader’s own prompt.</figcaption></figure>
+  <p>If the problem repeats, check that the ruler is straight, the head sits flat and the strip has no crease or ink mark. After the last automatic retry fails, Lightpress waits. Choose <strong>Retry</strong> or press Space when you’re ready for another pass.</p>
+
+  <h2 id="limits">Decide when the scan should pause</h2>
+  <p>In <strong>Settings → Measuring → When a scan has a problem</strong>, set each warning to <strong>Ask each time</strong>, <strong>Retry once</strong>, <strong>Retry twice</strong> or <strong>Retry three times</strong>. You can change these while a scan is open. The allowance applies separately to each kind of problem on a row. A successful strip resets the count.</p>
+  <dl>
+    <dt>A row could not be read</dt><dd><strong>Retry three times</strong> by default. If you often lift the reader early, this lets you get straight back to the start of the row.</dd>
+    <dt>A different row was scanned</dt><dd><strong>Ask each time.</strong> Check both ends of the ruler against the printed row before continuing. Moving down by one row is easy to miss on a long chart.</dd>
+    <dt>A patch is far from its expected color</dt><dd><strong>Ask each time.</strong> Confirm the row, then repeat the pass. If the same patch still differs, inspect the print. The estimate may be a poor match for this paper.</dd>
+  </dl>
+  <figure><a href="measuring-settings.png"><img src="measuring-settings.png" width="630" alt="Measuring settings show three retries for an unreadable strip and Ask each time for the other two warnings. A simulated reader is selected." loading="lazy"></a>
+    <figcaption>The three menus control retries. Keeping a flagged measurement always takes your confirmation. The lower menu selects a practice reader. Set it back to <strong>Off</strong> for real work.</figcaption></figure>
+  <p>Lightpress tries once after a communication error. If it loses contact again, check the cable and reader. A calibration prompt needs your attention. For an unfamiliar message, read the full prompt in <strong>Console</strong> before responding.</p>
+
+  <h2 id="wrong">The reader expected E and recognized G</h2>
+  <p>In the exercise, finish D and try E. ArgyllCMS can flag a strip whose colors look more like another row. The simulator recreates that warning here. Check the large letter against the print.</p>
+  <figure><a href="scan-wrong-row.png"><img src="scan-wrong-row.png" width="590" alt="The warning says the strip looked like G. Lightpress expected E. The choices are Retry and Keep as Row E." loading="lazy"></a>
+    <figcaption><strong>Keep as Row E</strong> puts these values in E, even if you actually scanned G. Use it only if you’ve confirmed E and can account for the warning.</figcaption></figure>
+  <p>For this run, choose <strong>Retry</strong>, then send <kbd>x</kbd> to read E again. Complete F. The first pass over G reports an uneven patch. We’ll skip that row so you can practice finishing later.</p>
+
+  <h2 id="pause">Save a partial reading</h2>
+  <ol>
+    <li>When G is ready again, choose <strong>Skip Row</strong>. This moves to the next unread strip. It preserves any earlier values you already accepted for the skipped row.</li>
+    <li>Read H. G comes back. Check for <strong>70 of 80</strong> with seven rows marked. If you want to pause earlier, you can save once you have readings. There’s no need to skip the remaining rows.</li>
+    <li>Choose <strong>Save Partial… → Save Partial Reading</strong>. Wait for the saved count in <strong>Measure &amp; review</strong> before closing the project.</li>
+  </ol>
+  <p class="note"><strong>Stop Scan</strong> discards new readings from this attempt. To take a break, choose <strong>Save Partial…</strong>. If the scan only needs a fresh calibration, <strong>Calibrate…</strong> saves progress and reopens the scan for calibration.</p>
+  <figure><a href="scan-continue.png"><img src="scan-continue.png" width="1040" alt="The practice reading shows 70 of 80 saved with a progress bar, Session history (1) and Continue Reading beside the selected reading." loading="lazy"></a>
+    <figcaption>The two reading buttons serve different purposes. <strong>Continue Reading</strong> works on the selected set. <strong>New Chart Reading</strong> creates a separate set for another print or another run.</figcaption></figure>
+
+  <h2 id="continue">Return to the same print</h2>
+  <p>ArgyllCMS supports saving an incomplete chart and loading it again with <a href="https://www.argyllcms.com/doc/chartread.html"><code>chartread -r</code></a>. Lightpress finds the selected scan, checks the reference, patch positions and recorded conditions, and shows the saved rows when you return.</p>
+  <ol>
+    <li>Open the project in <strong>Measure &amp; review</strong>. Match <strong>Patch reference</strong> and <strong>Readings</strong> to the original job. Check the physical sheet mark and use the same reader, adapter, measurement condition and calibration standard.</li>
+    <li>Choose <strong>Continue Reading</strong>. Confirm the condition and click <strong>Start</strong>. Follow the calibration instructions again. Check the completed rows before you move the ruler.</li>
+    <li>Read G. In the simulator the uneven-patch exercise starts again with each session, so send <kbd>x</kbd> again when the automatic retry is ready.</li>
+    <li>When the count reaches <strong>80 of 80</strong>, choose <strong>Finish</strong>. Check <strong>Session history</strong> to see both attempts. Turn the simulator <strong>Off</strong> when you finish practicing.</li>
+  </ol>
+  <div class="pair">
+    <figure><a href="continue-reading.png"><img src="continue-reading.png" width="500" alt="The saved M1 reading opens with its measurement condition fixed at M1." loading="lazy"></a>
+    <figcaption>Continue with the same condition. For another condition, start a new reading.</figcaption></figure>
+    <figure><a href="scan-resumed.png"><img src="scan-resumed.png" width="680" alt="Row G is highlighted for scanning. Seven green checks mark the 70 saved patches, including H." loading="lazy"></a>
+    <figcaption>The next row is G even though you already read H. Use <strong>Next Unread</strong> to return to a gap after inspecting another strip.</figcaption></figure>
+  </div>
+  <figure><a href="scan-finished.png"><img src="scan-finished.png" width="1040" alt="The completed practice chart shows 80 of 80 simulated, Session history (2), and Reread Rows." loading="lazy"></a>
+    <figcaption>The simulator exercises the controls. Its numbers can’t build a profile or serve as a saved print check. The caution about the reader and calibration standard means Lightpress couldn’t verify them across attempts.</figcaption></figure>
+
+  <h2 id="blocked">If you can’t pick up where you stopped</h2>
+  <dl>
+    <dt>Only Reread Rows appears</dt><dd>The selected chart is complete. To correct one strip, choose <strong>Reread Rows</strong>. When the reader is waiting for a strip, click the row or use ↑ and ↓, then scan it again. The accepted pass replaces that row’s values in the new result.</dd>
+    <dt>Continue Reading is missing</dt><dd>Choose the partial set beside <strong>Readings</strong>. Check the simulator setting. A comparison-only reading borrowed from another project cannot continue here. Open its original project.</dd>
+    <dt>The chart or readings changed</dt><dd>Find the <a href="project-recovery.html#files">original TI2 and TI3</a>. A matching filename alone is insufficient. If the sheet, filter or reader changed, choose <strong>New Chart Reading</strong> to keep those readings separate.</dd>
+    <dt>The reader disconnected</dt><dd>Look for a saved patch count and an entry in <strong>Session history</strong>. Resume from the last usable set. An interrupted process may never have written a TI3. If there’s no saved set, start a new reading.</dd>
+    <dt>A real strip is unusable</dt><dd>Save the partial reading. If reprinting is impractical, <a href="build-options.html#omit">review the omitted patches</a> before deciding to build. A missing white patch can block the fit.</dd>
+  </dl>
+  <p>Next, <a href="measure-and-build.html#review">check a real reading</a> for misplaced strips and disagreeing repeats before you build.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

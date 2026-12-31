@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Set a gamut warning for your print · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Set a gamut warning for your print</h1>
+  <p class="intro">A warning covers most of a blue jacket. Is the print likely to lose the folds, or will the blue shift just a little? Filter the warning by the size of the predicted change, then look at the folds with the overlay hidden.</p>
+  <nav aria-label="In this guide">
+    <a href="#try">Compare four views</a>
+    <a href="#setup">Set a cutoff</a>
+    <a href="#lake">Try the sample picture</a>
+    <a href="#counts">Read the percentages</a>
+    <a href="#subject">Choose a tolerance</a>
+    <a href="#ranges">Isolate a range</a>
+    <a href="#modes">Choose a comparison</a>
+    <a href="#missing">If a control is dimmed</a>
+  </nav>
+  <p>If you use <a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/identify-and-correct-out-of-gamut-colors.html">Photoshop’s View → Gamut Warning</a>, you’ll recognize the first view. Adobe’s command highlights colors outside the proof gamut. Its color and opacity settings change how the warning looks. In Lightpress, you can also decide which flagged pixels deserve a warning.</p>
+
+  <h2 id="try">Try it on the same image</h2>
+  <p>Switch between the screenshots. Watch the cyan and green bars on B. Both proofs use <strong>Reference ramps</strong>, Perceptual, black point compensation off and paper simulation on. Only the warning changes.</p>
+  <fieldset class="comparison">
+    <legend>Which pixels should light up?</legend>
+    <label><input type="radio" name="warning" checked> All flags</label>
+    <figure><a href="proof-flags.png"><img src="proof-flags.png" width="1040" alt="All flagged pixels appear magenta. The warning covers 94.1% of Studio Matte on A and 89.3% of Satin on B."></a>
+    <figcaption><strong>Show all gamut flags.</strong> The printer profiles flag most of these ramps. The solid tint gives every flagged pixel the same weight.</figcaption></figure>
+    <label><input type="radio" name="warning"> Flagged, ≥5 ΔE00</label>
+    <figure><a href="proof-outside-5.png"><img src="proof-outside-5.png" width="1040" alt="Only flagged pixels with a shift of at least 5 ΔE00 remain highlighted. A shows 78.3% and B shows 49.1%."></a>
+    <figcaption><strong>Outside profile gamut, ≥5 ΔE00.</strong> Some green and cyan on B reappear. The warning now covers 78.3% of A and 49.1% of B.</figcaption></figure>
+    <label><input type="radio" name="warning"> Flagged, ≥10 ΔE00</label>
+    <figure><a href="proof-outside-10.png"><img src="proof-outside-10.png" width="1040" alt="The pale upper band covers 52.5% on A and only 2.1% on B at 10 ΔE00."></a>
+    <figcaption><strong>Outside profile gamut, ≥10 ΔE00.</strong> B still flags 89.3% of the ramp pixels. Only 2.1% of the crop meets both conditions. On A the same filter still highlights 52.5%.</figcaption></figure>
+    <label><input type="radio" name="warning"> Any shift ≥5 ΔE00</label>
+    <figure><a href="proof-bands.png"><img src="proof-bands.png" width="1040" alt="All predicted shifts at or above 5 ΔE00 cover 82.7% of A and 55.4% of B."></a>
+    <figcaption><strong>All predicted shifts, ≥5 ΔE00.</strong> This view also catches changes inside the gamut. Compare B’s 55.4% here with 49.1% when you require a gamut flag.</figcaption></figure>
+  </fieldset>
+  <p><strong>Shown on A</strong> and <strong>Shown on B</strong> use all preview pixels in the crop as the denominator. The examples use two sample profiles and a deliberately saturated image. The numbers describe these previews. A smaller percentage can still hide a problem right on a face.</p>
+
+  <h2 id="setup">Warn only about larger shifts outside the gamut</h2>
+  <ol>
+    <li>Open <strong>Compare profiles → Proof</strong>. <a href="compare-profiles.html#pair">Choose printer profiles</a> for A and B. Choose <strong>Reference ramps</strong> or click <strong>Choose Image…</strong> and check the embedded image profile.</li>
+    <li>Choose <strong>Side by side</strong>. Match the intent, black point compensation and paper simulation on both sides. Choose <strong>Color Analysis</strong>, then <strong>Predicted color shift</strong>.</li>
+    <li>Open <strong>Band display</strong>. Choose <strong>Outside profile gamut</strong>, <strong>Each proof</strong> and <strong>Magnitude</strong>. Leave <strong>Include upper band</strong> on. Close the popover.</li>
+    <li>Check for <strong>Dividers linked</strong>. If they’re separate, <strong>Use A dividers for both</strong> copies A’s boundaries and cutoff to B. Undo restores B’s settings.</li>
+    <li>Click the divider at 5. Look for <strong>≥5 ΔE00</strong> under both scales. Click 10 and compare the same details. To try an intermediate value, drag a divider or Control-click the band to type the boundary.</li>
+    <li>With the image focused, hold <strong>H</strong> to see the proof without the warning. Hold <strong>Space</strong> for the original. Use <strong>Inspect → Pin Detail</strong> to keep the same detail in view.</li>
+  </ol>
+  <figure><a href="band-options.png"><img src="band-options.png" width="1040" alt="Band display shows Outside profile gamut, Each proof, Magnitude and Include upper band selected." loading="lazy"></a>
+    <figcaption>Open <strong>Band display</strong> above the right end of the scales. <strong>Each proof</strong> checks each profile separately. <strong>A on both</strong> puts A’s map over both previews so you can find the same problem areas on B. Switch back to Each proof before comparing percentages.</figcaption></figure>
+  <p class="note">A flag answers “Does the profile report this color outside its gamut?” The shift answers “How much does the predicted print differ from the source, relative to paper white?” The cutoff changes the overlay. It leaves the ICC profile, artwork and print conversion intact.</p>
+
+  <h2 id="lake">See what the cutoff hides in a picture</h2>
+  <p><a href="blue-hour.png" download="Blue hour.png">Save Blue hour</a> and open it with <strong>Choose Image…</strong>. This is the picture from the <a href="image-target.html#points">image sampling exercise</a>. Watch the sun, the ridges and the reflections. Try <strong>Show all gamut flags</strong> first. Then choose <strong>Outside profile gamut</strong> and <strong>Outline</strong> so you can see the picture inside each warning.</p>
+  <fieldset class="comparison">
+    <legend>How much of the lake still needs attention?</legend>
+    <label><input type="radio" name="lake" checked> All flags</label>
+    <figure><a href="lake-flags.png"><img src="lake-flags.png" width="1040" alt="A mint tint covers much of the lake and sky on both papers. A shows 81.1% and B shows 69.3%." loading="lazy"></a>
+    <figcaption><strong>All flags.</strong> The mint tint covers 81.1% of the preview on A and 69.3% on B. It’s hard to judge the colors of the picture under it.</figcaption></figure>
+    <label><input type="radio" name="lake"> Flagged, ≥5 ΔE00</label>
+    <figure><a href="lake-five.png"><img src="lake-five.png" width="1040" alt="Outlined areas include 47.2% of A and 23.6% of B. The sky, lake and hills are visible within the outlines." loading="lazy"></a>
+    <figcaption><strong>At 5 ΔE00</strong>, 47.2% of the crop on A and 23.6% on B meet both tests. Look along the ridges on B. Can you still tell where one starts and the next ends?</figcaption></figure>
+    <label><input type="radio" name="lake"> Flagged, ≥10 ΔE00</label>
+    <figure><a href="lake-ten.png"><img src="lake-ten.png" width="1040" alt="The same lake with less than 0.1% highlighted on either proof at 10 ΔE00." loading="lazy"></a>
+    <figcaption><strong>At 10 ΔE00</strong>, less than 0.1% of either proof passes both tests. On A the dark trees look almost unmarked. Try the next view.</figcaption></figure>
+    <label><input type="radio" name="lake"> Any shift ≥10 ΔE00</label>
+    <figure><a href="lake-ten-any.png"><img src="lake-ten-any.png" width="1040" alt="With the gamut filter off, a thin mint line traces the left bank and trees in A. Shown on A is 13.1%. Shown on B is less than 0.1%." loading="lazy"></a>
+    <figcaption><strong>All predicted shifts, ≥10 ΔE00.</strong> Look at the trees in the lower left of A. The thin outline follows the whole bank. B still shows less than 0.1%. The only change was to drop the requirement for a gamut flag.</figcaption></figure>
+  </fieldset>
+  <p>Return to 5, hold <strong>H</strong> and inspect the part of the image you care about. If a smaller shift spoils a subtle gradient, lower the cutoff. Your profiles will give different numbers.</p>
+
+  <h3 id="counts">Why does the inspector show a different percentage?</h3>
+  <p>Switch between the two 10 ΔE00 views above. In the <strong>Image</strong> inspector, look at <strong>Full crop</strong> for A, then at the number above A’s scale.</p>
+  <dl>
+    <dt>Qualifying · 13.1%</dt><dd>This much of the crop shifts by at least 10 ΔE00. The inspector counts every pixel that meets the cutoff, including colors inside the gamut.</dd>
+    <dt>Shown on A · &lt;0.1%</dt><dd>With <strong>Outside profile gamut</strong> selected, a pixel also needs a gamut flag. Very few pass both tests. Choose <strong>All predicted shifts</strong> at the same cutoff and A shows 13.1% again.</dd>
+  </dl>
+  <figure><a href="lake-ten-tint.png"><img src="lake-ten-tint.png" width="1040" alt="Magnitude fills the dark shore and trees on the left of Studio Matte. Satin has almost no overlay. The counts are the same as in the outlined view." loading="lazy"></a>
+    <figcaption>If you can barely see the outline, switch to <strong>Magnitude</strong>. The pale fill on A marks the same 13.1%. Hold <strong>H</strong> over the proof to judge how much separation remains between the trees and the hillside.</figcaption></figure>
+  <p>Read <strong>Median</strong> for the middle of the distribution and <strong>95th pct.</strong> for a sense of the largest shifts. On A, the median shift is 5.9 ΔE00. About 95% of the pixels shift by 12.0 ΔE00 or less. The final bar groups shifts of 15 or more. Use <strong>Inspect Detail</strong> to see whether a large shift falls on the part of the print that matters.</p>
+
+  <h2 id="subject">Choose a tolerance for the job</h2>
+  <p>Start with a part of the picture you can judge. These numbers are trial settings. Your subject, print size, lighting and client’s requirements determine which differences matter.</p>
+  <dl>
+    <dt>Portrait on matte paper</dt><dd>Choose <strong>All predicted shifts</strong> and try 2.5 ΔE00. Inspect the cheek and the shadow under the chin. If the tones merge, compare Relative and Perceptual on the same profile. Skin can shift even where the profile reports no gamut problem.</dd>
+    <dt>Saturated jacket or flower</dt><dd>Choose <strong>Outside profile gamut</strong>. Start at 5 and raise the cutoff to 10. If the largest shifts land on the seams or petals, hide the warning and look for texture. Try a second paper before editing the file.</dd>
+    <dt>A product label</dt><dd>Use <strong>Outline</strong> to keep the label visible. Place a <strong>Point</strong> on the ink color and <a href="compare-profiles.html#details">print a diagnostic patch</a>. Compare the measured sample with the agreed Lab value in <a href="spot-read.html#wanted">Spot Read</a>. A predicted shift from the image cannot certify a brand match.</dd>
+    <dt>Two papers for one edition</dt><dd>Choose <strong>Difference between A and B</strong> and pin a neutral highlight. A low difference between the predictions can coexist with a large change from the original. Check <strong>Print proof</strong> with <strong>Simulate Paper</strong> on to see how the paper whites affect the result.</dd>
+  </dl>
+
+  <p>If a small area matters enough to check on paper, <a href="refinement.html#image">turn points from the proof into a diagnostic strip</a>. Keep a sample just outside the warning to see whether detail survives across its edge.</p>
+
+  <h2 id="ranges">Inspect a narrow range</h2>
+  <p>Click the band between 5 and 10 on A. For predicted shift, that selects values from 5 up to, but excluding, 10 ΔE00. The cutoff stays in place. B keeps its own selection even when the dividers are linked. Click <strong>Clear</strong> or press Escape with the ruler focused to return to the cutoff.</p>
+  <figure><a href="proof-isolated.png"><img src="proof-isolated.png" width="1040" alt="A shows only the pink band from 5 to below 10 at 25.8%. B still shows shifts of 10 and above at 2.1%." loading="lazy"></a>
+    <figcaption>A’s 25.8% is the group that disappeared when you moved from 5 to 10. Check the text under each scale before you compare numbers. A and B are showing different ranges here.</figcaption></figure>
+  <ul>
+    <li><strong>Change the marks.</strong> Double-click to add a divider. Control-click to edit a band or choose <strong>Edit A bands…</strong> for the whole scale. Use up to eight bands. Linked dividers share values and cutoff. The colors stay independent.</li>
+    <li><strong>Change the view.</strong> <strong>Magnitude</strong> assigns each band a color. <strong>Flat</strong> uses one tint. <strong>Print color</strong> shades the surrounding image. <strong>Outline</strong> traces the selected edges. Opacity changes the appearance without changing the count. Clear <strong>Include upper band</strong> to leave out the open-ended range.</li>
+    <li><strong>Use the keyboard.</strong> With a scale focused, ↑ and ↓ select a divider. ← and → move it by 0.1. Space sets the cutoff. Return isolates the band. E opens its editor. Delete removes a divider when another can remain.</li>
+    <li><strong>Keep the decision.</strong> Clear temporary isolation, then choose <strong>Save Comparison…</strong> to keep the pair, crop and analysis settings. To reuse a palette, see <a href="compare-profiles.html#analysis">Color Schemes</a>. The warning never prints.</li>
+  </ul>
+
+  <h2 id="modes">Which comparison answers your question?</h2>
+  <dl>
+    <dt>Gamut Analysis</dt><dd>Choose A, B, <strong>Either side</strong> or <strong>Both sides</strong> to show the profile flags directly. Either includes a pixel if at least one profile flags it. Both requires a flag from each. For separate counts, switch to Predicted color shift and choose <strong>Show all gamut flags</strong> with Each proof.</dd>
+    <dt>Predicted color shift</dt><dd>Compares source and predicted print using ΔE00. The initial cutoff is ≥5. Intent and black point compensation can change the prediction. Band display controls whether the profile flag also matters.</dd>
+    <dt>Difference between A and B</dt><dd>Compares the two print predictions, each relative to its paper white. The initial cutoff is &gt;2 ΔE*ab. This measures disagreement between outputs.</dd>
+    <dt>Transform round-trip error</dt><dd>Checks the relative colorimetric trip through a profile and back. The initial cutoff is &gt;3 ΔE*ab. Use it to investigate the transform. Check the actual printer with a <a href="printed-sheet.html">measured print</a>.</dd>
+  </dl>
+  <p>Check the unit and the ≥ or &gt; sign on the scale. ΔE00 and ΔE*ab weigh color differences differently. Lightpress remembers settings, so a saved proof may open with other values.</p>
+
+  <h2 id="missing">If a control is dimmed</h2>
+  <p><strong>No usable gamut check</strong> means a profile lacks a usable ICC gamut tag or ColorSync couldn’t read its check. Lightpress uses all predicted shifts for the comparison. Try one profile at a time to find the missing check. A working check can also return zero flags.</p>
+  <p>If the rulers disappear, check for <strong>Show all gamut flags</strong> or <strong>Gamut Analysis</strong>. Both show flags without a threshold. For a failed preview, <a href="compare-profiles.html#proof">check the profile and paper simulation</a>.</p>
+  <p>When you <a href="build-options.html">build the printer profile</a> in Lightpress, ArgyllCMS <a href="https://www.argyllcms.com/doc/colprof.html"><code>colprof</code></a> creates the ICC tables. Lightpress can also use compatible profiles from elsewhere. On the Mac, ColorSync runs the proof transforms and reads the profile’s gamut check. Lightpress calculates the differences, combines the filters and counts the selected pixels.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

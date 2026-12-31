@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>All Argyll options for a printer profile · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>All Argyll options for a printer profile</h1>
+  <p class="intro">Start with a question you can check on a print. If two dark fabrics merge, for example, try a second build with more shadow detail. Keep the same sheet, mapping source and quality. Compare the fabrics and the highlights before you adopt the change.</p>
+  <p>In <a href="build-options.html">Build profile</a>, expand <strong>All Argyll options</strong>. These are controls for ArgyllCMS <a href="https://www.argyllcms.com/doc/colprof.html"><code>colprof</code></a>. Lightpress checks the installed tool, the printer channels and the measurements. A dimmed field tells you what’s missing. A blank override or <strong>Argyll default</strong> leaves that choice to ArgyllCMS.</p>
+  <nav aria-label="In this guide">
+    <a href="#find">Find a flag</a><a href="#details">Profile details</a><a href="#fit">Tables and fitting</a>
+    <a href="#ink">CMYK and ink limits</a><a href="#fwa">Fluorescent whitening</a><a href="#mapping">Gamut mapping</a>
+    <a href="#intent">Mapping intents</a><a href="#viewing">Viewing conditions</a><a href="#files">Gamut and abstract profiles</a>
+    <a href="#output">Calibration and output</a>
+  </nav>
+
+  <h2 id="find">Find the setting behind a command</h2>
+  <p>In <strong>Find an option</strong>, type <strong>inverse</strong> to see two settings. One sets the quality of the table that produces printer values. The other changes the reverse trip through the profile. Enter a flag with its dash for a precise match. Case matters. <code>-np</code> changes grid spacing. <code>-nP</code> changes how ArgyllCMS reads the mapping source.</p>
+  <figure><a href="colprof-inverse.png"><img src="colprof-inverse.png" width="1040" alt="Search results for inverse with Inverse table quality and Inverse gamut mapping in forward tables above the command preview."></a>
+    <figcaption>Use <strong>Clear Search</strong> to return to the groups. The command below the results includes the choices hidden by the search.</figcaption></figure>
+  <p>Looking for <code>-q</code>, <code>-a</code>, <code>-s</code>, <code>-S</code>, <code>-i</code> or <code>-o</code>? Use the <a href="build-options.html#quality">main build controls</a>. Lightpress supplies <code>-v</code> for progress and derives <code>-D</code> and <code>-O</code> from the profile name. <strong>Installed colprof help</strong> also lists options for other device classes. Input white scaling, matrix profiles and display black overrides don’t apply to this printer form.</p>
+
+  <h2 id="details">Profile details</h2>
+  <p>These fields describe the profile to another app or operator. To change how the profile maps a photo, go to <a href="#mapping">Gamut mapping</a>.</p>
+  <dl>
+    <dt>Manufacturer <code>-A</code></dt><dd>Enter the printer maker. You can bring it in from the <a href="settings.html#profiles">project’s printer settings</a>.</dd>
+    <dt>Model <code>-M</code></dt><dd>Identify the model that printed the chart. Use the profile name to distinguish media or print settings on the same printer.</dd>
+    <dt>Copyright <code>-C</code></dt><dd>Enter the notice to include in the ICC. Leave it blank for ArgyllCMS’s notice. Use plain text so the notice survives conversion to an ICC string.</dd>
+    <dt>Transparent media <code>-Zt</code></dt><dd>Mark material viewed by transmitted light. Leave this off for a reflective print, even on glossy paper.</dd>
+    <dt>Negative <code>-Zn</code></dt><dd>Use when the medium itself is a negative. This header flag leaves the measured colors unchanged.</dd>
+    <dt>Black and white <code>-Zb</code></dt><dd>Mark monochrome media. Leave it off for a monochrome photo printed through a color workflow.</dd>
+    <dt>Profile header intent <code>-Z</code></dt><dd>Suggest Perceptual (<code>p</code>), Relative colorimetric (<code>r</code>), Saturation (<code>s</code>) or Absolute colorimetric (<code>a</code>). The printing app can choose a different intent. This field doesn’t build a new table.</dd>
+  </dl>
+
+  <h2 id="fit">Lookup tables and fitting</h2>
+  <p>The forward tables (A2B) predict a color from the ink or RGB values sent to the printer. The inverse tables (B2A) supply printer values for a requested color. A good fit in the first direction still needs a print check in the second.</p>
+  <figure><a href="colprof-fit.png"><img src="colprof-fit.png" width="1040" alt="Profile details and lookup table controls including the curve switches and the two numeric fitting fields." loading="lazy"></a>
+    <figcaption>Try <strong>Dark-region emphasis</strong> on its own. Leave the curve switches off so ArgyllCMS can fit the channel response and place grid points.</figcaption></figure>
+  <dl>
+    <dt>Inverse table quality <code>-b</code></dt><dd>Choose Low, Medium, High or Ultra (experimental) to set B2A quality separately. For a quick trial, lower it and compare print-side gradients with the original.</dd>
+    <dt>Omit device shaper curves <code>-ni</code></dt><dd>Remove the curves that model individual printer channels. Try this only when testing how much of the channel response the grid can capture alone.</dd>
+    <dt>Omit grid-position curves <code>-np</code></dt><dd>Test a uniformly spaced input grid. Leave this off to let ArgyllCMS vary the spacing.</dd>
+    <dt>Omit PCS shaper curves <code>-no</code></dt><dd>Remove the curves on the Lab or XYZ side. Check neutral ramps and saturated gradients if you try it.</dd>
+    <dt>Omit embedded training data <code>-nc</code></dt><dd>Leave the input TI3 out of the ICC. Keep the project and original measurements if you plan to rebuild or refine. Someone with only the smaller ICC may have to ask you for the TI3.</dd>
+    <dt>Restrict white, black and primary values <code>-R</code></dt><dd>For a reader that rejects unusual XYZ values, limit white to 1.0 and keep black and primary values positive. Check the effect on accuracy before distributing that build.</dd>
+    <dt>Dark-region emphasis <code>-V</code></dt><dd>Enter 1 to 3. At 1 the grid has no extra emphasis. Try 2 on a chart with well-sampled shadows. A denser grid in the darks leaves less room elsewhere. <a href="profile-history.html#result">See a case where 2 made no difference</a>.</dd>
+    <dt>Average measurement deviation (%) <code>-r</code></dt><dd>Enter 0 to 100 only if you have an estimate of device and measurement variation. ArgyllCMS 3.5.0 defaults to 0.5%. A higher estimate smooths noisy data and may also hide real transitions. Resolve a bad row first.</dd>
+  </dl>
+  <p class="note">ArgyllCMS 3.5.0’s short help lists 4 for <code>-V</code>. That version rejects values above 3. Lightpress uses the accepted range.</p>
+
+  <h2 id="ink">Black generation and ink limits</h2>
+  <p>These controls need CMYK measurements. A printer with eight inks can still receive RGB through its driver. In that case the driver handles the separations. Check the channels shown at the top of the build form.</p>
+  <dl>
+    <dt>Black generation <code>-k</code></dt><dd>Set a target amount of black ink (K). Try <strong>Black ramp</strong> to increase K toward the shadows. Clear <strong>Black locus</strong> first.</dd>
+    <dt>Black locus <code>-K</code></dt><dd>Set a position within the range of black ink that can reproduce each color. Halfway can mean a different amount of K for two colors. Clear <strong>Black generation</strong> first.</dd>
+    <dt>Total ink limit (%) <code>-l</code></dt><dd>Use the TI3 limit or enter 0 to 400 for the sum of C, M, Y and K. Start with a limit you have tested on this stock. Examine dense patches for pooling, drying problems and loss of separation.</dd>
+    <dt>Black ink limit (%) <code>-L</code></dt><dd>Use the TI3 limit or enter 0 to 100 for K alone. Check the darkest usable step of a black ramp. A limit on K and a limit on the sum answer different questions.</dd>
+  </dl>
+  <h3>Read a custom black curve</h3>
+  <p>In either black field, open <strong>Presets</strong> for No black (<code>z</code>), Half black (<code>h</code>), Maximum black (<code>x</code>) or Black ramp (<code>r</code>). For a curve, type <code>p 0 0 1 1 1</code>. This example rises in a straight line from zero at white to full at black.</p>
+  <ol>
+    <li>The first number gives the level at white.</li>
+    <li>The next two give the start and end of the transition along the scale from white (0) to black (1).</li>
+    <li>The fourth gives the level at black. All four values run from 0 to 1.</li>
+    <li>The last sets the curve shape from 0 to 2. Below 1 is concave, 1 is linear and above 1 is convex.</li>
+  </ol>
+  <p>Enter the curve without the command flag. Check the <a href="#output">calibration override</a> before interpreting a limit for a calibrated press.</p>
+
+  <h2 id="fwa">Fluorescent whitening</h2>
+  <p>When brightened paper looks different under a booth and a gallery lamp, check the paper white under both lights. ArgyllCMS can model how the brightener responds to the ultraviolet part of the light. Lightpress checks for spectra, a compatible instrument and an identified M0 or M1 reading. M2, M3 and unknown conditions don’t qualify.</p>
+  <dl>
+    <dt>Fluorescent whitener compensation <code>-f</code></dt><dd>Leave <strong>Argyll default</strong> for no explicit compensation. Choose <strong>Use viewing illuminant</strong> to use the light under Measurements, or specify M0, M1, M2, A, C, D50, D50M2, D65, F5, F8 or F10. M2 here is a light to simulate. You still need an eligible source reading.</dd>
+    <dt>Custom FWA simulation illuminant <code>-f</code></dt><dd>Set the named choice back to <strong>Argyll default</strong> and choose a measured <code>.sp</code> file that includes UV. Keep the uncompensated build so you can compare the two on the same stock.</dd>
+  </dl>
+
+  <h2 id="mapping">Gamut mapping</h2>
+  <p>First select a mapped table under <a href="build-options.html#mapping">Gamut mapping</a>. The next three switches describe the path through the profiles. Use them only when you know how the application makes the conversion.</p>
+  <dl>
+    <dt>Colorimetric source gamut for perceptual <code>-nP</code></dt><dd>Use the source profile’s colorimetric lookup to define the range for the perceptual output table. This can match an application that reads the source colorimetrically before it prints perceptually.</dd>
+    <dt>Colorimetric source gamut for saturation <code>-nS</code></dt><dd>Do the same for a separate saturation table. If the control is dimmed, check whether saturation shares the perceptual mapping.</dd>
+    <dt>Inverse gamut mapping in forward tables <code>-nI</code></dt><dd>Apply the inverse mapping in the forward perceptual and saturation tables. Test this if your application’s black point compensation distorts shadows. Check any workflow that uses this printer profile as a source before adopting the change.</dd>
+  </dl>
+
+  <h2 id="intent">Which mapping should each table contain?</h2>
+  <dl>
+    <dt>Perceptual table mapping intent <code>-t</code></dt><dd>Start with Perceptual for photos. If a print changes the brightness relationships, compare Preserve luminance on a second build.</dd>
+    <dt>Saturation table mapping intent <code>-T</code></dt><dd>Try Saturation or Enhanced saturation for graphics. An explicit override creates a separate saturation table even if you started with just the perceptual one.</dd>
+  </dl>
+  <p>These choices tell ArgyllCMS how to construct the tables. Later you choose a table when proofing or printing. For separate tables, pick both mapping intents from the same row below. Jab is an appearance space that accounts for viewing conditions. Lab is a colorimetric space.</p>
+  <table>
+    <caption>Compatible groups for the two mapping menus</caption>
+    <thead><tr><th scope="col">Space</th><th scope="col">Choices and ArgyllCMS codes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Jab</th><td>Perceptual (p), Perceptual appearance (pa), Preserve luminance (lp), Saturation (ms), Enhanced saturation (s), Absolute appearance (aa), White-matched appearance (r), Luminance matched (la)</td></tr>
+      <tr><th scope="row">Absolute Jab</th><td>Absolute colorimetric · Jab (a), Absolute scaled to white (aw)</td></tr>
+      <tr><th scope="row">Lab</th><td>White-matched colorimetric · Lab (rl)</td></tr>
+      <tr><th scope="row">Absolute Lab</th><td>Absolute colorimetric · Lab (al)</td></tr>
+    </tbody>
+  </table>
+  <p>For a practical first comparison, pair <code>p</code> with <code>ms</code>. Keep the image, light and paper fixed. Look at a face, a saturated logo and a gradient. Decide which rendering you would actually deliver for each job.</p>
+
+  <h2 id="viewing">Describe where you judge the work</h2>
+  <dl>
+    <dt>Source viewing condition <code>-c</code></dt><dd>Choose the surroundings in which you judge the original. Try <strong>Monitor in typical surroundings</strong> for ordinary screen editing.</dd>
+    <dt>Destination viewing condition <code>-d</code></dt><dd>Choose how you’ll judge the output. Try <strong>Practical print viewing</strong> for a print in the hand or <strong>Critical print evaluation</strong> for a booth.</dd>
+  </dl>
+  <figure><a href="colprof-viewing.png"><img src="colprof-viewing.png" width="1040" alt="The viewing search shows source mt and destination pp with a Presets menu beside each." loading="lazy"></a>
+    <figcaption>The pair <code>mt</code> and <code>pp</code> describes a monitor and a print. The D50 setting higher up is the light used to calculate colors from spectra.</figcaption></figure>
+  <table>
+    <caption>Presets available on both sides</caption>
+    <thead><tr><th scope="col">Subject</th><th scope="col">Preset and code</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Print</th><td>Critical print evaluation (pc), Practical print viewing (pp), Print evaluation · CIE 116 (pe), Print with partial midtone adaptation (pm)</td></tr>
+      <tr><th scope="row">Display</th><td>Bright monitor in bright surroundings (mb), Monitor in typical surroundings (mt), Monitor in the dark (md)</td></tr>
+      <tr><th scope="row">Projection or studio</th><td>Projector in dim surroundings (jm), Projector in the dark (jd), TV or film studio (tv)</td></tr>
+      <tr><th scope="row">Scene or film</th><td>Photo CD outdoors (pcd), Bright outdoor scene (ob), Transparency on a light box (cx)</td></tr>
+    </tbody>
+  </table>
+  <p>You can append measured overrides after the preset. In <code>pp a:50 b:20</code>, <code>a</code> sets adaptation luminance to 50 cd/m² and <code>b</code> sets background luminance to 20% of image luminance. Switching presets preserves these overrides. To start clean, choose <strong>Argyll default</strong> first. Check the <a href="https://www.argyllcms.com/doc/colprof.html">ArgyllCMS reference</a> for surround, white point, flare and glare parameters.</p>
+
+  <h2 id="files">Gamut and abstract profiles</h2>
+  <p>An image gamut tells the mapper which colors the artwork uses. An abstract profile applies a color adjustment. Keep a plain build so you can tell which choice affected the result.</p>
+  <dl>
+    <dt>Image gamut <code>-g</code></dt><dd>Choose a <code>.gam</code> file from ArgyllCMS <a href="https://www.argyllcms.com/doc/tiffgamut.html"><code>tiffgamut</code></a>. Match the source ICC, lookup, space and viewing conditions. Use a full ICC source and clear <strong>ICC compression (%)</strong>. For a tagged photo, <a href="profile-history.html#artwork">Mapping Variant…</a> can prepare the gamut for you.</dd>
+    <dt>Abstract profile for all tables <code>-p</code></dt><dd>Choose a single abstract ICC to apply one adjustment to all output tables. Clear the three individual choices first.</dd>
+    <dt>Colorimetric abstract profile <code>-p</code></dt><dd>For a correction confined to the colorimetric table, clear the all-tables file and choose the correction here. Leave this empty for an unadjusted colorimetric check.</dd>
+    <dt>Perceptual abstract profile <code>-p</code></dt><dd>For example, try a warm adjustment on portraits printed with Perceptual. Check neutral grays in the same print.</dd>
+    <dt>Saturation abstract profile <code>-p</code></dt><dd>Apply an adjustment for graphics printed with Saturation. Keep a separate saturation table if photographs should use a different mapping.</dd>
+  </dl>
+  <figure><a href="colprof-intents.png"><img src="colprof-intents.png" width="1040" alt="Mapping intents, source and destination conditions, five file choices and calibration and output controls." loading="lazy"></a>
+    <figcaption>Choose an all-tables file or fill the individual slots. Lightpress assembles the individual files in colorimetric, perceptual, saturation order for ArgyllCMS.</figcaption></figure>
+
+  <h2 id="output">Calibration and output</h2>
+  <dl>
+    <dt>Calibration override <code>-Y</code></dt><dd>For CMYK, choose the <code>.cal</code> curves in effect when the chart printed if the TI3 lacks the correct calibration. ArgyllCMS uses them to interpret ink limits. Lightpress supplies the <code>c:</code> prefix.</dd>
+    <dt>Save gamut-mapping diagnostics <code>-P</code></dt><dd>Ask ArgyllCMS for 3D plots of the mapping. Use them to investigate where similar saturated colors end up. Leave this off for routine builds.</dd>
+    <dt>Characterization target tag <code>-H</code></dt><dd>Enter text only if the recipient needs a specific <code>targ</code> tag. This replaces the usual contents of that tag. Other tools may lose access to measurement data there. Keep the TI3.</dd>
+  </dl>
+  <p>Check <strong>Command preview</strong>, save a <a href="profile-history.html#revision">separate revision</a> and write down which change you expect to see. If the fit numbers agree, compare the appropriate print intent and <a href="printed-sheet.html">an independent sheet</a>.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

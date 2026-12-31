@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-color-dark-spot-read-title">
+  <title id="lp-color-dark-spot-read-title">Spot Read</title>
+  <defs>
+    <linearGradient id="lp-color-dark-spot-read-1" x1="10%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0" stop-color="#ffc352" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ff6579" stop-opacity="1"/>
+      <stop offset="1" stop-color="#c72392" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g id="lp-color-dark-spot-read" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="12" cy="12" r="8.41" fill="none" stroke="#a5b7ce" stroke-width="1.61"/>
+    <path d="M12 1.14V6.2 M12 17.8V22.86 M1.14 12H6.2 M17.8 12H22.86" fill="none" stroke="#e2ecf7" stroke-width="1.87"/>
+    <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="0.62" fill="url(#lp-color-dark-spot-read-1)" stroke="none"/>
+  </g>
+</svg>

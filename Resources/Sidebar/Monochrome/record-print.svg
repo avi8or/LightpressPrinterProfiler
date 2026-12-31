@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-record-print-title">
+  <title id="lp-monochrome-record-print-title">Record print</title>
+  <g id="lp-monochrome-record-print" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(-.45 0)">
+      <path d="M6.02 4.05H3.21Q2.03 4.05 2.03 5.24V20.85Q2.03 22.04 3.21 22.04H13.07 M17.29 9.16V5.24Q17.29 4.05 16.11 4.05H13.29" fill="none" stroke="currentColor" stroke-width="1.88"/>
+      <rect x="6.42" y="1.96" width="6.46" height="3.67" rx="0.85" fill="none" stroke="currentColor" stroke-width="1.58"/>
+      <g transform="translate(.06 -.26)">
+        <path d="M4.74 12.99L6.45 8.55H6.87L8.59 12.99M5.4 11.57H7.95" fill="none" stroke="currentColor" stroke-width="1.36"/>
+      </g>
+      <g transform="translate(-.05 .32)">
+        <path d="M11.01 15.11V19.36H12.61C14.67 19.36 14.57 17.19 12.61 17.19H11.08H12.6C14.5 17.19 14.37 15.11 12.56 15.11Z" fill="none" stroke="currentColor" stroke-width="1.28"/>
+      </g>
+      <path d="M2.49 18.86Q9.51 18.6 9.47 14.08Q14.29 14.26 17.29 9.16" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M16.06 21.45L16.29 18.26L20.67 7.42Q21.01 6.62 21.86 6.95L22.98 7.41Q23.76 7.72 23.44 8.46L19.03 19.48L16.82 21.96Q15.99 22.72 16.06 21.45Z" fill="currentColor" stroke="none"/>
+    </g>
+  </g>
+</svg>

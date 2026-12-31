@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Investigate a color and refine a profile · Lightpress Printer Profiler Help</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<header>
+  <strong>Lightpress Printer Profiler Help</strong>
+  <a href="index.html">All guides</a>
+  <a href="sources.html">Technical references</a>
+</header>
+<main>
+  <h1>Investigate a color and refine a profile</h1>
+  <p class="intro">The blue hills in a print run together. Is the profile predicting that loss, is the printer behaving differently today, or did the original chart miss these blues? Check the image, print a small strip and use the repeated colors to decide what to do next.</p>
+  <nav aria-label="In this guide">
+    <a href="#route">Choose a test</a><a href="#image">Follow four pixels</a><a href="#strip">Choose the strip’s purpose</a>
+    <a href="#regions">Add patches by region</a><a href="#review">Review both runs</a><a href="#compare">Judge the new revision</a>
+  </nav>
+  <h2 id="route">Choose a test that answers your question</h2>
+  <dl>
+    <dt>Does this print match the prediction?</dt><dd>Use a <strong>Diagnostic strip</strong> for a few colors, or <a href="printed-sheet.html">Validate</a> for a broader independent check. Keep those readings outside the fit.</dd>
+    <dt>Does the profile need more samples around a detail?</dt><dd>Choose <strong>Local characterization</strong>. Lightpress adds nearby colors and repeats from the original chart so you can judge whether you should combine the readings.</dd>
+    <dt>Do several prints lose shadow detail?</dt><dd>Use <strong>New Refinement Chart…</strong> to add samples across whole regions. Include controls and fresh checks.</dd>
+    <dt>Can I get a better rendering from the existing measurements?</dt><dd>Compare a <a href="profile-history.html#variant">mapping variant</a> first. This saves a print and a scan when the issue is how the source gamut maps to paper.</dd>
+  </dl>
+  <p>For a refinement you need the baseline RGB printer profile and the measurements used to fit it. In <strong>Refine</strong>, verify <strong>Baseline</strong> and <strong>Original readings</strong>. For an imported ICC, look for embedded measurements. If you need to supply the exact TI3, use <strong>Choose Original TI3…</strong> or <strong>Use as Original</strong> when offered. Review any conflicting check history before confirming. Keep a project copy if you’ll come back to the work.</p>
+
+  <h2 id="image">Follow four pixels from the picture to the printer</h2>
+  <ol>
+    <li>Choose <strong>Refine → Patches from an Image…</strong>. In Proof, open <a href="blue-hour.png" download="Blue hour.png">Blue hour</a> or your own image. Select a compatible RGB printer profile for the side you want to check.</li>
+    <li>Use <strong>Point</strong> to mark at least two colors. For this example use the sky, mountain, teal hillside and dark shore. They’re <a href="image-target.html#points">points 4, 5, 6 and 8</a> in the target exercise. Use <strong>Line</strong> when you want to follow a gradual change.</li>
+    <li>Select <strong>A</strong> or <strong>B</strong> and choose <strong>Inspect Sample Predictions…</strong>. Check the side, ICC, intent and source profile before reading the numbers.</li>
+  </ol>
+  <figure><a href="strip-points.png"><img src="strip-points.png" width="1040" alt="Four sample points follow the sky, mountain, hillside and shore in both proofs of Blue hour."></a>
+    <figcaption>Choose points on either side of the transition that disappears in print. A point inside a solid area is easier to reproduce than an antialiased edge.</figcaption></figure>
+  <figure><a href="strip-predictions.png"><img src="strip-predictions.png" width="1040" alt="Sample predictions for side A show four distinct printer RGB values and zero matches to independent readings. The prediction error cells contain dashes." loading="lazy"></a>
+    <figcaption>The sky at (203, 88) started as RGB 93, 96, 169. Apple ColorSync mapped it to printer values 18433, 14411, 40715 on a 16-bit scale for this sample profile. Those are the inputs to the profile before any separate calibration curve.</figcaption></figure>
+  <p>Read across from <strong>Original pixel</strong> to <strong>Predicted Lab</strong>. The prediction tells you what the profile expects. Here <strong>0 of 4</strong> means no independent readings match those codes. A dash under <strong>Prediction error</strong> means there’s no comparison yet. Use <strong>Open saved check…</strong> or <strong>Choose measurements…</strong> if you already have measurements for these values.</p>
+
+  <h2 id="strip">Choose the strip’s purpose before printing</h2>
+  <p>Click <strong>Design diagnostic strip for A…</strong> or the equivalent for B. Open <strong>Purpose</strong>. These two layouts use the same four positions and 16-bit output.</p>
+  <div class="pair">
+    <figure><a href="strip-layout.png"><img src="strip-layout.png" width="462" alt="Diagnostic strip selected with four positions, 32 patches and one sheet." loading="lazy"></a>
+    <figcaption><strong>Diagnostic strip.</strong> This example needs 32 patches. It includes nearby colors and repeats of the selected colors. Use it to check predictions.</figcaption></figure>
+    <figure><a href="strip-local.png"><img src="strip-local.png" width="462" alt="Local characterization selected with four positions, 35 patches and one sheet." loading="lazy"></a>
+    <figcaption><strong>Local characterization.</strong> The same selection now needs 35 patches. The three extra repeats come from the original fit and link the two print runs.</figcaption></figure>
+  </div>
+  <p>Lightpress looks for original colors it can reproduce at the chosen bit depth. If it can’t make a repeat for local characterization, try a 16-bit TIFF or return to a diagnostic strip. Check the reader, paper and scale. Click <strong>Make Chart…</strong>. ArgyllCMS <code>printtarg</code> produces the printable layout. Keep its TI2 with the pages.</p>
+  <p>Print at actual size with color correction off. <a href="measure-and-build.html#record">Record the print and measure it</a> with ArgyllCMS <code>chartread</code> through Lightpress. For a diagnostic strip, review the readings in <strong>Validate</strong>. For local characterization, go to <a href="#review">Review both runs</a>.</p>
+
+  <h2 id="regions">Add evidence for a range of colors</h2>
+  <p>When a problem shows up in several pictures, go to <strong>Refine → Patches to add</strong>. The table groups shadows, highlights, neutrals, near-neutrals and six hues. Lightpress counts each patch in one group. A very dark blue can land in Shadows.</p>
+  <p>Look for <strong>Fitted</strong> or <strong>Unseen</strong>. Fitted errors describe colors the model learned from. Unseen colors give you a separate check. The median needs five observations in a group. The 95th percentile needs twenty. A dash means the group has too few observations for that statistic.</p>
+  <ol>
+    <li>For a trial, enter 16 under <strong>Shadows</strong>, 6 under <strong>Near-neutrals</strong> and 10 under <strong>Blues</strong>. These 32 additions are an example budget. Use the evidence from your own job to choose the regions.</li>
+    <li>Set <strong>Repeat patches</strong> to 4 and <strong>Fresh check patches</strong> to 8. Check the total of 44. The four repeats compare print runs. The eight checks stay out of the new fit.</li>
+    <li>Choose <strong>New Refinement Chart…</strong>. Check <strong>Regional counts</strong>, paper use and TIFF bit depth, then click <strong>Make Chart</strong>. Record and measure the chart under the original print and measurement conditions.</li>
+  </ol>
+  <figure><a href="region-budget.png"><img src="region-budget.png" width="1040" alt="Refine shows 16 added shadows, 6 near-neutrals, 10 blues, 4 repeats and 8 checks. The original readings in this example came from the ICC." loading="lazy"></a>
+    <figcaption>The sample profile has fitting data only. Use the counts to practice budgeting. These low fitting errors alone give no reason to rebuild it.</figcaption></figure>
+  <figure><a href="region-layout.png"><img src="region-layout.png" width="482" alt="New refinement chart reports 44 patches on one sheet, broken down by region, repeats and held-out colors." loading="lazy"></a>
+    <figcaption>Check the count after adjusting paper use. Lightpress selects new device values while avoiding earlier charts and saved checks. ArgyllCMS lays out the result.</figcaption></figure>
+  <p>You can request up to 500 additions per region and 2,000 across all regions, with 1 to 100 repeats and up to 1,000 fresh checks. The printer, available controls and output precision can limit what fits.</p>
+
+  <h2 id="review">Review both runs before combining them</h2>
+  <ol>
+    <li>Return to <strong>Refine</strong> and match the baseline, new chart and readings. Check the recorded print jobs. If a measurement condition is missing, use <strong>Measured in</strong> only when you can confirm it. The two rounds must use the same condition.</li>
+    <li>Read the largest repeat difference and the average shifts in L*, a* and b*. A consistent shift across the repeats suggests the runs differ. Check paper, ink, driver settings, drying time, backing and calibration. Repeat the measurement or print if needed.</li>
+    <li>Compare the original profile’s median error on the additions with its median error on the fitting patches. Concentrated errors on new blues with stable repeats give you a reason to test a new fit.</li>
+    <li>Write what you found under <strong>Repeat patch review (required)</strong>. Record the evidence you would want when you reopen this project. For example, “Both charts were read in M1 on white backing. I reread the darkest repeat and confirmed the difference stayed below our tolerance.” Only use a note that describes your own check.</li>
+    <li>Choose <strong>Build Refined Profile…</strong>. Lightpress combines the eligible new readings with the originals. ArgyllCMS <a href="https://www.argyllcms.com/doc/colprof.html"><code>colprof</code></a> builds the profile. Save it as <a href="profile-history.html#revision">a new revision</a> so you can compare it with the first.</li>
+  </ol>
+
+  <h2 id="compare">Decide whether the revision earned its place</h2>
+  <p>Compare both revisions against the same <a href="printed-sheet.html#validate">independent measurements</a>. Proof the hills again with <a href="proof-warnings.html#setup">the same cutoff</a>. Compare a real print of that crop and a second picture with neutral highlights. If the extra shadow detail holds without introducing a cast, choose <strong>Make Current</strong> for the revision you prefer.</p>
+</main>
+<footer><a href="#top">Back to top</a><a href="index.html">All guides</a><a href="sources.html#credits">Credits and license</a></footer>
+</body>
+</html>

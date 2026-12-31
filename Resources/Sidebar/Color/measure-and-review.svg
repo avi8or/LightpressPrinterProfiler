@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-color-measure-and-review-title">
+  <title id="lp-color-measure-and-review-title">Measure &amp; review</title>
+  <defs>
+    <linearGradient id="lp-color-measure-and-review-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#f7faff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lp-color-measure-and-review-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="#485f79" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#31425b" stop-opacity="1"/>
+      <stop offset="1" stop-color="#1c2b40" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lp-color-measure-and-review-3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#60e7f3" stop-opacity="1"/>
+      <stop offset="1" stop-color="#16a2df" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="lp-color-measure-and-review-4" clipPathUnits="userSpaceOnUse">
+      <path d="M-300 -300V300H300V-300Z M6.82 3.78Q6.82 -1.1 12 -1.1Q17.18 -1.1 17.18 3.78L16.95 12.56Q16.94 13.56 16.2 14.06V15.09Q16.2 16.89 14.39 16.89H9.61Q7.8 16.89 7.8 15.09V14.06Q7.06 13.54 7.05 12.54Z" fill="#000" stroke="none" clip-rule="evenodd" fill-rule="evenodd" transform="translate(13.49 16.67) rotate(25) scale(1.09) translate(-12 -15.4)"/>
+    </clipPath>
+  </defs>
+  <g id="lp-color-measure-and-review" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g clip-path="url(#lp-color-measure-and-review-4)">
+      <g transform="translate(-2.06 0)">
+        <rect x="3.85" y="1.85" width="16.3" height="20.3" rx="0.85" fill="url(#lp-color-measure-and-review-1)" stroke="#62758e" stroke-width="1.5"/>
+        <rect x="6.45" y="4.43" width="3.18" height="3.18" rx="0.245" fill="#007fae" stroke="none"/>
+        <rect x="10.37" y="4.43" width="3.18" height="3.18" rx="0.245" fill="#c52981" stroke="none"/>
+        <rect x="14.29" y="4.43" width="3.18" height="3.18" rx="0.245" fill="#f5b32c" stroke="none"/>
+        <rect x="6.45" y="8.38" width="3.18" height="3.18" rx="0.245" fill="#0caa98" stroke="none"/>
+        <rect x="10.37" y="8.38" width="3.18" height="3.18" rx="0.245" fill="#6653c8" stroke="none"/>
+        <rect x="14.29" y="8.38" width="3.18" height="3.18" rx="0.245" fill="#ef7543" stroke="none"/>
+        <rect x="6.45" y="12.33" width="3.18" height="3.18" rx="0.245" fill="#77b44b" stroke="none"/>
+        <rect x="10.37" y="12.33" width="3.18" height="3.18" rx="0.245" fill="#2664ac" stroke="none"/>
+        <rect x="14.29" y="12.33" width="3.18" height="3.18" rx="0.245" fill="#d94565" stroke="none"/>
+        <rect x="6.45" y="16.28" width="3.18" height="3.18" rx="0.245" fill="#243342" stroke="none"/>
+        <rect x="10.37" y="16.28" width="3.18" height="3.18" rx="0.245" fill="#7a8b9b" stroke="none"/>
+        <rect x="14.29" y="16.28" width="3.18" height="3.18" rx="0.245" fill="#c8d2dc" stroke="none"/>
+      </g>
+    </g>
+    <g transform="translate(13.49 16.67) rotate(25) scale(1.09) translate(-12 -15.4)">
+      <path d="M8.12 3.79Q8.12 .65 11.03 .36Q12 .22 12.97 .36Q15.88 .65 15.88 3.79L15.65 12.54Q15.65 13.06 14.9 13.48V15.09Q14.9 15.58 14.39 15.58H9.61Q9.1 15.58 9.1 15.09V13.48Q8.35 13.06 8.35 12.54Z" fill="url(#lp-color-measure-and-review-2)" stroke="#2c4058" stroke-width="0.36"/>
+      <rect x="9.88" y="2.85" width="4.24" height="2.88" rx="0.36" fill="url(#lp-color-measure-and-review-3)" stroke="none"/>
+      <circle cx="12" cy="8.45" r="1.48" fill="#dce6ef" stroke="none"/>
+    </g>
+  </g>
+</svg>

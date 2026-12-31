@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="lp-monochrome-refine-title">
+  <title id="lp-monochrome-refine-title">Refine</title>
+  <defs>
+    <linearGradient id="lp-monochrome-refine-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.33"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g id="lp-monochrome-refine" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="1.49" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="currentColor" stroke="none" opacity="0.33"/>
+    <rect x="5.1133" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="currentColor" stroke="none" opacity="0.464"/>
+    <rect x="8.7367" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="currentColor" stroke="none" opacity="0.598"/>
+    <rect x="12.36" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="currentColor" stroke="none" opacity="0.732"/>
+    <rect x="15.9833" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="currentColor" stroke="none" opacity="0.866"/>
+    <rect x="19.6067" y="4.16" width="2.9033" height="6.08" rx="0.36" fill="currentColor" stroke="none"/>
+    <rect x="1.49" y="13.76" width="21.02" height="6.08" rx="0.61" fill="url(#lp-monochrome-refine-1)" stroke="none"/>
+  </g>
+</svg>
